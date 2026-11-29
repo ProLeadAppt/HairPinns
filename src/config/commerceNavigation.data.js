@@ -81,11 +81,14 @@ export const FEATURED_BRANDS = [
   { name: "Wet Brush", shortName: "Wet Brush", handle: "wet-brush-detanglers", href: "/collections/wet-brush-detanglers", description: "Detangling brushes for wet or dry hair.", image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Accessories-016.jpg?v=1746738998" },
   { name: "Island Vibes", shortName: "Island Vibes", handle: "island-vibes-tanning", href: "/collections/island-vibes-tanning", description: "Self-tanning foams, mists and tools for an even glow.", image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/IslandVibesTanningDeepBangingBronzeDIYFoam.webp?v=1742170894" },
   { name: "Poppet Locks", shortName: "Poppet Locks", handle: "poppet-locks-reuseable-hair-extension-ponytails", href: "/collections/poppet-locks-reuseable-hair-extension-ponytails", description: "Reusable coloured ponytails and playful hair extensions.", image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/98599680-F876-44FB-8AF2-687C0FC9176F.jpg?v=1746739385" },
+  { name: "The Perfect Pony", shortName: "Perfect Pony", handle: "the-perfect-pony-hair", href: "/collections/the-perfect-pony-hair", description: "Ponytail pieces and styling options.", image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/A96B9D56-5A54-458F-9D5C-DAF26AF03C8C.jpg?v=1753072697" },
+  { name: "Brushworx", shortName: "Brushworx", handle: "brushworx-mystique-round-brush", href: "/products/brushworx-mystique-round-brush", description: "Round brushes for blow-drying and styling, in four sizes.", image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/20882.jpg?v=1794968199" },
+  { name: "Silver Bullet", shortName: "Silver Bullet", handle: "untitled-sep30_09-20-43", href: "/products/untitled-sep30_09-20-43", description: "City Chic straightening and heated styling tools.", image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/3E48B843-2196-4CBA-9AE2-D8FDC70D1F46.png?v=1790724950" },
+  { name: "Rose Sunkiss", shortName: "Rose Sunkiss", handle: "rose-sunkiss-fix-hands-feet-face-tan-mist", href: "/products/rose-sunkiss-fix-hands-feet-face-tan-mist", description: "Tanning mist for hands, feet and face.", image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/IMG-0232.webp?v=1769558542" },
 ];
 
-export const SECONDARY_BRANDS = [
-  { name: "The Perfect Pony", shortName: "Perfect Pony", handle: "the-perfect-pony-hair", href: "/collections/the-perfect-pony-hair", description: "Ponytail pieces and styling options.", image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/A96B9D56-5A54-458F-9D5C-DAF26AF03C8C.jpg?v=1753072697" },
-];
+export const SECONDARY_BRANDS = [];
+
 
 export const SHOP_TAXONOMY = [
   { id: "hair-need", label: "Hair Need", heading: "Shop by hair need", description: "Start with what you want your hair care to help with.", destinations: SHOP_BY_HAIR_NEED },
@@ -116,7 +119,7 @@ export const HIDDEN_COLLECTION_HANDLES = [
 
 export const PUBLIC_COLLECTION_HANDLES = [
   ...new Set(SHOP_TAXONOMY.flatMap((group) => [
-    ...group.destinations.map((destination) => destination.handle),
+    ...group.destinations.filter(destination => destination.href.startsWith("/collections/")).map((destination) => destination.handle),
     ...(group.secondaryDestinations || []).map((destination) => destination.handle),
   ]).concat(DIY_KIDS_GIFTS.handle)),
 ];

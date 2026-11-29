@@ -319,6 +319,10 @@ test('featured brand catalogue remains visible and responsive', async ({ page })
     'Wet Brush',
     'Island Vibes',
     'Poppet Locks',
+    'The Perfect Pony',
+    'Brushworx',
+    'Silver Bullet',
+    'Rose Sunkiss',
   ];
 
   for (const viewport of viewports) {
@@ -330,16 +334,20 @@ test('featured brand catalogue remains visible and responsive', async ({ page })
     await expect(brandPanel.locator('h3')).toHaveText(expectedBrands);
     await expect(brandPanel.getByRole('link', { name: /Hair Pinns/i }).first()).toHaveAttribute(
       'href',
-      '/collections/hair-pinns-accessories',
+      '/collections/hair-pinns-accessories/',
     );
     await expect(brandPanel.getByRole('link', { name: /Island Vibes/i }).first()).toHaveAttribute(
       'href',
-      '/collections/island-vibes-tanning',
+      '/collections/island-vibes-tanning/',
     );
     await expect(brandPanel.getByRole('link', { name: /Poppet Locks/i }).first()).toHaveAttribute(
       'href',
-      '/collections/poppet-locks-reuseable-hair-extension-ponytails',
+      '/collections/poppet-locks-reuseable-hair-extension-ponytails/',
     );
+    await expect(brandPanel.getByRole('link', { name: /Brushworx/i })).toHaveAttribute('href', '/products/brushworx-mystique-round-brush/');
+    await expect(brandPanel.getByRole('link', { name: /Silver Bullet/i })).toHaveAttribute('href', '/products/untitled-sep30_09-20-43/');
+    await expect(brandPanel.getByRole('link', { name: /Rose Sunkiss/i })).toHaveAttribute('href', '/products/rose-sunkiss-fix-hands-feet-face-tan-mist/');
+    await expect(brandPanel.getByRole('link', { name: /Brushworx/i }).locator('img')).toHaveAttribute('src', /20882.jpg/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
   }
 });

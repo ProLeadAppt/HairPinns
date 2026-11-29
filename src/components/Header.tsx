@@ -220,7 +220,7 @@ const Header = () => {
                                   aria-label={`Shop ${destination.name.toLowerCase()}`}
                                   className="inline-flex min-h-11 items-center border-b border-[hsl(var(--after-hours-plum)/0.18)] pr-2 text-sm font-medium text-[hsl(var(--hp-ink))] transition-colors hover:text-brand-600 even:pl-3"
                                 >
-                                  <span className="mr-2 text-[0.62rem] text-[hsl(var(--after-hours-copper))]">0{index + 1}</span>
+                                  <span className="mr-2 text-[0.62rem] text-[hsl(var(--after-hours-copper))]">{String(index + 1).padStart(2, "0")}</span>
                                   {destination.shortName}
                                 </Link>
                               ))}

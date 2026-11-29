@@ -19,7 +19,7 @@ const ShopDropdown = () => (
     <DropdownMenuContent
       align="start"
       sideOffset={10}
-      className="w-[48rem] rounded-none border border-[hsl(var(--after-hours-plum)/0.2)] bg-[hsl(var(--after-hours-cream))] p-0 text-[hsl(var(--hp-ink))] shadow-none"
+      className="w-[48rem] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto rounded-none border border-[hsl(var(--after-hours-plum)/0.2)] bg-[hsl(var(--after-hours-cream))] p-0 text-[hsl(var(--hp-ink))] shadow-none"
     >
       <div className="grid grid-cols-3">
         <div className="border-r border-[hsl(var(--after-hours-plum)/0.18)] p-5">

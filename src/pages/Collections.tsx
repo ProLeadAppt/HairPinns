@@ -71,7 +71,7 @@ const DestinationCard = ({ destination, index }: { destination: CommerceDestinat
 );
 
 const Collections = () => {
-  const { artwork, loading: artworkLoading } = useCollectionArtwork(SHOP_TAXONOMY.flatMap(group => group.destinations.map(destination => destination.handle)));
+  const { artwork, loading: artworkLoading } = useCollectionArtwork(SHOP_TAXONOMY.flatMap(group => group.destinations.filter(destination => destination.href.startsWith("/collections/")).map(destination => destination.handle)));
   const [activePath, setActivePath] = useState<ShopPath>("hair-need");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const selectAndFocusTab = (index: number) => {
@@ -183,7 +183,7 @@ const Collections = () => {
                 </div>
                 <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-7 lg:grid-cols-4">
                   {group.destinations.map((destination, index) => (
-                    <DestinationCard key={destination.handle} destination={{ ...destination, image: artwork[destination.handle]?.url || '/placeholder.svg' }} index={index} />
+                    <DestinationCard key={destination.handle} destination={{ ...destination, image: destination.href.startsWith('/products/') ? destination.image : artwork[destination.handle]?.url || '/placeholder.svg' }} index={index} />
                   ))}
                 </ul>
                 {group.secondaryDestinations?.length ? (
