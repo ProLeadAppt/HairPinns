@@ -39,8 +39,17 @@ describe("commerce navigation taxonomy", () => {
       "Wet Brush",
       "Island Vibes",
       "Poppet Locks",
+      "The Perfect Pony",
+      "Brushworx",
+      "Silver Bullet",
+      "Rose Sunkiss",
     ]);
-    expect(SECONDARY_BRANDS.map((brand) => brand.name)).toEqual(["The Perfect Pony"]);
+    expect(SECONDARY_BRANDS).toEqual([]);
+    expect(SHOP_TAXONOMY.find(group => group.id === "brand")?.destinations).toEqual(FEATURED_BRANDS);
+    for (const [name, handle] of [["Brushworx", "brushworx-mystique-round-brush"], ["Silver Bullet", "untitled-sep30_09-20-43"], ["Rose Sunkiss", "rose-sunkiss-fix-hands-feet-face-tan-mist"]]) {
+      expect(FEATURED_BRANDS.find(brand => brand.name === name)).toMatchObject({ href: `/products/${handle}`, image: expect.stringContaining("cdn.shopify.com") });
+      expect(PUBLIC_COLLECTION_HANDLES).not.toContain(handle);
+    }
   });
 
   it("keeps the existing Hair Pinns collection route public", () => {

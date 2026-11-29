@@ -21,10 +21,10 @@ const ProductCategories = () => {
 
     const fetchCollections = async () => {
       try {
-        const artwork = await getCollectionArtwork(FEATURED_BRANDS.map(brand => brand.handle));
+        const artwork = await getCollectionArtwork(FEATURED_BRANDS.filter(brand => brand.href.startsWith("/collections/")).map(brand => brand.handle));
         const filtered = FEATURED_BRANDS.map(brand => ({
           id: brand.handle, handle: brand.handle, title: brand.name,
-          description: brand.description, image: artwork[brand.handle]?.url || '/placeholder.svg',
+          href: brand.href, description: brand.description, image: brand.href.startsWith('/products/') ? brand.image : artwork[brand.handle]?.url || '/placeholder.svg',
         }));
 
         if (!isMounted) return;
@@ -74,7 +74,7 @@ const ProductCategories = () => {
         {collections.map((collection) => (
           <Link
             key={collection.id}
-            to={`/collections/${collection.handle}`}
+            to={collection.href}
             className="group bg-card border border-border rounded-card overflow-hidden hover:shadow-lg transition-all duration-base"
           >
             <div className="aspect-[4/3] bg-muted relative overflow-hidden">

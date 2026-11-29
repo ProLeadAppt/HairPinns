@@ -9,7 +9,7 @@ export const collectionIndexSchema = () => {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Shop Hair Pinns hair care collections",
+    name: "Shop Hair Pinns hair care collections and brands",
     numberOfItems: distinctDestinations.length,
     itemListElement: distinctDestinations.map((destination, index) => ({
       "@type": "ListItem",
