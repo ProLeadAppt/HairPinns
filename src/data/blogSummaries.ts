@@ -447,7 +447,7 @@ export const blogSummaries: BlogSummary[] = [
   {
     slug: 'how-long-does-keratin-smoothing-last',
     title: 'How Long Does Keratin Smoothing Actually Last?',
-    excerpt: 'A direct answer to how long keratin smoothing lasts, by treatment type, aftercare, and the single biggest factor that determines whether you get 4 weeks or 12.',
+    excerpt: 'Learn what affects the lifespan of a smoothing treatment, which aftercare questions to ask and when to speak to your stylist about a refresh.',
     category: 'Treatments',
     date: 'April 19, 2026',
     readTime: '4 min read',

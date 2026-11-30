@@ -3,67 +3,69 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "how-long-does-keratin-smoothing-last",
     title: "How Long Does Keratin Smoothing Actually Last?",
-    excerpt: "A direct answer to how long keratin smoothing lasts, by treatment type, aftercare, and the single biggest factor that determines whether you get 4 weeks or 12.",
+    seoTitle: "How Long Does Keratin Smoothing Last? | Hair Pinns Bangor",
+    metaDescription: "Learn what affects the lifespan of a smoothing treatment, which aftercare questions to ask and when to speak to your stylist about a refresh.",
+    excerpt: "Learn what affects the lifespan of a smoothing treatment, which aftercare questions to ask and when to speak to your stylist about a refresh.",
     category: "Treatments",
     date: "April 19, 2026",
     readTime: "4 min read",
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-064.jpg?v=1744178553",
     author: "Jena Pinn",
     content: {
-      introduction: "'How long does keratin smoothing last?' is asked before almost every booking. The honest answer: anywhere from 4 weeks to 5 months, it varies more than any other treatment category. Here's what actually controls it, and how to maximise your result.",
+      introduction: "How long a smoothing treatment lasts depends on the exact service, the condition of your hair and your routine. Before booking, discuss the desired finish, the treatment's directions and a realistic maintenance plan with your stylist.",
       sections: [
         {
-          heading: "By Treatment Type",
-          content: "Straight Up Smoothing (amino-acid based): 8 to 12 weeks. QIQI Vega / traditional keratin: 3 to 4 months. Nanoplasty: up to 5 months. Brazilian Blowout: 2 to 3 months. These are maximums with proper aftercare, realistic averages are often 20 to 30% shorter. If someone tells you 'keratin lasts 6 months', they're describing the absolute best case, not the average."
+          heading: "Does the type of smoothing treatment matter?",
+          content: "Yes. Different smoothing services use different formulas and application methods. Ask your stylist about the exact treatment offered, whether it suits your hair history and what maintenance is realistic. Read about [Straight Up Smoothing](/services/smoothing/mid-length-straight-up-smoothing/) at Hair Pinns in Bangor."
         },
         {
-          heading: "The Single Biggest Factor: Aftercare Shampoo",
-          content: "Sulfate shampoos dissolve smoothing treatments. Every wash with a sulfate shampoo shortens treatment life by days. Using a drugstore shampoo can turn a 12-week treatment into a 4-week treatment. The difference between clients who love their smoothing and clients who feel ripped off is almost always aftercare shampoo. Use QIQI Bare Repair, Pure Sacred, or any genuinely sulfate-free option."
+          heading: "Which shampoo should you use after a smoothing treatment?",
+          content: "Follow the aftercare instructions for the exact service, rather than choosing a shampoo from its marketing claims alone. Our [sulphate-free shampoo guide](/blog/sulfate-free-shampoo-australia/) explains how to read labels. If your routine includes a clarifying or colour-care product, ask your stylist whether it is compatible."
         },
         {
-          heading: "Other Factors That Shorten Treatment Life",
-          content: "Chlorine pool water (wear a swim cap or wet hair with clean water first). Sun exposure (UV breaks down treatment, use a UV filter leave-in). Heat styling above 200°C (cumulative damage to the treatment layer). Saltwater swimming (rinse thoroughly after). Check your local water information before assuming mineral build-up. Sydney Water classifies its average supply as soft; follow your smoothing aftercare instructions before using a clarifying treatment. Daily washing (stretch to every 3 to 4 days minimum)."
+          heading: "What else can affect the result?",
+          content: "Your hair condition, washing routine, swimming and styling habits can all matter. Ask about heat protection and the treatment-specific guidance before changing your routine. Sydney Water classifies its average supply as soft; local supplies can vary, so check local information rather than assuming mineral build-up."
         },
         {
-          heading: "Factors That Extend It",
-          content: "Washing every 3 to 4 days instead of daily. Sulfate-free shampoo only. A leave-in conditioner (Pure Precious Ends or similar) after each wash. Silk pillowcase to reduce friction. Heat protection spray before any hot-tool styling. Weekly bond-repair mask (Juuce Bond Repair) to keep the treatment layer intact. Clients who follow all six get the advertised duration. Clients who skip most get a fraction."
+          heading: "How should you care for a smoothing treatment?",
+          content: "Use the products and styling methods recommended for the exact service. Check product directions before adding a leave-in, mask or heat protectant. Browse our [hair care collections](/collections/) or [ask Jena](/contact/) if you need help choosing compatible products."
         },
         {
-          heading: "When to Book Your Refresh",
-          content: "Signs you need a refresh: frizz returning in humidity, hair feeling less manageable at the mid-lengths, blow-dry time increasing back to pre-treatment levels. Don't wait until it's completely gone, book when you're 70 to 80% to that point so you never fully lose the result. Most Hair Pinns clients book refreshes at the 10-week mark for Straight Up, 14-week mark for QIQI Vega."
+          heading: "When should you ask about a refresh?",
+          content: "If your hair starts feeling less manageable or takes more effort to style, ask your stylist to assess your regrowth, condition and current routine. A consultation can help you decide whether a refresh is suitable instead of booking by a fixed timetable."
         }
       ],
       quickAnswer: {
         question: "How long does keratin smoothing last?",
-        answer: "Keratin smoothing lasts 2 months to 5 months depending on treatment type: Straight Up Smoothing 8 to 12 weeks, traditional keratin or QIQI Vega 3 to 4 months, Nanoplasty up to 5 months, and Brazilian Blowout 2 to 3 months. The single biggest factor determining duration is whether you use sulfate-free shampoo, sulfates dissolve the treatment and cut results by up to 70%."
+        answer: "Smoothing results vary by treatment, hair condition and aftercare. Follow the instructions for the exact treatment you received and ask your stylist when a refresh is appropriate."
       },
       keyTakeaways: [
-        "Straight Up 8 to 12 weeks, QIQI Vega 3 to 4 months, Nanoplasty up to 5 months",
-        "Sulfate-free shampoo is the #1 factor, drugstore shampoo kills treatments fast",
-        "Chlorine, sun, heat above 200°C, and hard water all shorten results",
-        "Leave-in + silk pillowcase + weekly bond mask = advertised duration",
-        "Book your refresh at 70 to 80% fade, not 100%, never fully lose the result"
+        "Check which treatment is suitable for your hair history and desired finish",
+        "Follow the exact treatment's aftercare directions",
+        "Ask about shampoo compatibility, swimming and heat styling",
+        "Choose additional products for a specific need",
+        "Discuss a refresh with your stylist when your hair changes"
       ],
       faqSection: [
         {
           question: "What is keratin smoothing?",
-          answer: "A chemical service that uses keratin protein to fill gaps in the cuticle and seal the hair shaft. Hair comes out frizz-free, smoother, and easier to blow-dry. Lasts 3-6 months.",
+          answer: "Smoothing services are designed to help make hair easier to manage. The exact formula, application and expected finish depend on the treatment.",
         },
         {
-          question: "How much does keratin smoothing cost in Sydney?",
-          answer: "From $200 (short) to $450 (long), depending on hair length, density, and the specific treatment. Hair Pinns publishes prices online and offers free in-salon consultations.",
+          question: "How much does smoothing cost in Sydney?",
+          answer: "Pricing depends on the service and your hair. Check the current Hair Pinns smoothing service page and discuss your hair history and desired result before booking.",
         },
         {
           question: "Is keratin smoothing the same as a Brazilian Blowout?",
-          answer: "Brazilian Blowout is a specific brand of keratin treatment. They're a subset of keratin smoothing, not a separate service. Jena offers both Brazilian Blowout and in-house keratin treatments.",
+          answer: "Smoothing service names can refer to different formulas and methods. Ask your stylist which exact treatment is available and suitable for your hair.",
         },
         {
-          question: "Does keratin smoothing damage hair?",
-          answer: "Modern formulas don't, the keratin actually adds protein to the hair shaft. The only damage risk is from over-processing, which is why Jena does a strand test before the full service.",
+          question: "Can a smoothing treatment damage hair?",
+          answer: "Suitability and risk depend on the formula, your hair history and the application. Discuss previous chemical treatments and your hair condition with your stylist before proceeding.",
         },
         {
           question: "How long does keratin smoothing last?",
-          answer: "3 months on fine hair, 6 months on coarse or virgin hair. The treatment grows out with your natural curl, so it doesn't 'end', it gradually returns at the root.",
+          answer: "Smoothing results vary by treatment, hair condition and aftercare. Ask your stylist what to expect from the exact service and how to plan a refresh.",
         }
       ],
     },
