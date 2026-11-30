@@ -3,8 +3,8 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "best-shampoo-colour-treated-hair-australia",
     title: "Best Shampoo for Colour-Treated Hair in Australia (2026 Guide)",
-    seoTitle: "Best Shampoo for Colour-Treated Hair (AU) | Hair Pinns",
-    metaDescription: "Compare the best shampoos for colour-treated hair in Australia. See what protects colour, how to read labels, and Jena's salon picks at Hair Pinns.",
+    seoTitle: "Best Colour-Safe Shampoo for Coloured Hair in Australia | Hair Pinns",
+    metaDescription: "Jena explains how to choose a colour-safe shampoo, what to check on the label and how to build a routine for coloured hair. Shop salon-picked hair care Australia-wide.",
     excerpt: "A stylist's guide to the best shampoos for colour-treated hair in Australia, what actually keeps colour vibrant, what strips it, and what to buy.",
     category: "Products",
     date: "April 19, 2026",
@@ -12,11 +12,11 @@ const post = {
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-050.jpg?v=1744178399",
     author: "Jena Pinn",
     content: {
-      introduction: "Choosing a shampoo for coloured hair starts with the exact formula, your colour service and how your hair feels between washes. This guide explains what to compare and links to current Hair Pinns products. For advice specific to your colour and routine, [ask Jena](/contact) before adding another product to the bathroom shelf.",
+      introduction: "Choosing a colour-safe shampoo starts with the exact formula, your colour service and how your hair feels between washes. This guide explains what to compare and links to current Hair Pinns products. For advice specific to your colour and routine, [ask Jena](/contact) before adding another product to the bathroom shelf.",
       sections: [
         {
-          heading: "Start with colour-care directions and the full formula",
-          content: "Check whether the manufacturer recommends the exact shampoo for colour-treated hair, then read the current ingredient list and your salon aftercare instructions. Sulphate-free is one formulation detail, not a guarantee of suitability or a fixed number of extra weeks of colour. Our [sulphate-free shampoo guide](/blog/sulfate-free-shampoo-australia) explains why the complete formula matters."
+          heading: "What makes a shampoo suitable for coloured hair?",
+          content: "Choose a shampoo specifically recommended for colour-treated hair and compatible with your salon aftercare instructions. Check the current ingredient list too. Sulphate-free wording alone does not guarantee a formula is right for your hair. Our [sulphate-free shampoo guide](/blog/sulfate-free-shampoo-australia) explains why the complete formula matters."
         },
         {
           heading: "A current colour-care option: Juuce Radiant Colour",
