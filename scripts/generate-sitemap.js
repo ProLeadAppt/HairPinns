@@ -28,6 +28,13 @@ import {
   isPublicCollectionHandle,
   PUBLIC_COLLECTION_HANDLES,
 } from '../src/config/commerceNavigation.data.js';
+import {
+  assertCommittedCatalogue,
+  missingStorefrontTokenWarning,
+  parseCommittedCatalogueSnapshot,
+  readStorefrontToken,
+} from './catalogue-snapshot.js';
+import { removeCatalogueFallback, writeCatalogueFallback } from './write-catalogue-fallback.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');
@@ -75,10 +82,24 @@ function url(loc, changefreq = 'weekly', priority = 0.8, lastmod, images = []) {
   return { loc: canonicalSiteUrl(loc), changefreq, priority, lastmod: normaliseLastmod(lastmod), images };
 }
 
+let snapshotCatalogue;
+
+function committedCatalogue() {
+  if (snapshotCatalogue) return snapshotCatalogue;
+  const snapshotPath = resolve(root, 'public', 'sitemap.xml');
+  if (!existsSync(snapshotPath)) {
+    throw new Error('[sitemap] Missing Shopify Storefront token and committed catalogue snapshot public/sitemap.xml');
+  }
+  console.warn(missingStorefrontTokenWarning('sitemap'));
+  console.warn('[sitemap] Collection membership was not refreshed from Shopify. Keeping the committed uncategorised product list.');
+  snapshotCatalogue = assertCommittedCatalogue(parseCommittedCatalogueSnapshot(readFileSync(snapshotPath, 'utf8')));
+  return snapshotCatalogue;
+}
+
 async function fetchShopify(query, variables = {}) {
-  const domain = process.env.VITE_SHOPIFY_MYSHOPIFY_DOMAIN || 'femtat-zu.myshopify.com';
-  const token = process.env.VITE_SF_STOREFRONT_TOKEN || '';
-  const version = process.env.VITE_SF_API_VERSION || '2026-07';
+  const domain = process.env.VITE_SHOPIFY_MYSHOPIFY_DOMAIN || process.env.SHOPIFY_MYSHOPIFY_DOMAIN || 'femtat-zu.myshopify.com';
+  const token = readStorefrontToken();
+  const version = process.env.VITE_SF_API_VERSION || process.env.SF_API_VERSION || '2026-07';
   if (!token) throw new Error('[sitemap] Missing Shopify Storefront token');
   const endpoint = `https://${domain}/api/${version}/graphql.json`;
   const res = await fetch(endpoint, {
@@ -98,6 +119,18 @@ async function fetchShopify(query, variables = {}) {
 }
 
 async function getShopifyProducts() {
+  if (!readStorefrontToken()) {
+    const products = committedCatalogue().products.filter((product) => !isRetiredProductHandle(product.handle));
+    if (products.length === 0) throw new Error('[sitemap] Shopify returned no products; refusing an incomplete sitemap');
+    const missingChristmasProducts = CHRISTMAS_PRODUCTS
+      .map((product) => product.handle)
+      .filter((handle) => !products.some((product) => product.handle === handle));
+    if (missingChristmasProducts.length > 0) {
+      throw new Error(`[sitemap] Required Christmas products are missing: ${missingChristmasProducts.join(', ')}`);
+    }
+    return products;
+  }
+
   // Fetch handle + title + first 5 images per product so we can embed
   // <image:image> entries in the sitemap. Google uses these for Image
   // search discovery and faster indexing of product photos.
@@ -157,6 +190,18 @@ async function getShopifyProducts() {
 }
 
 async function getShopifyCollections() {
+  if (!readStorefrontToken()) {
+    const collections = committedCatalogue().collections
+      .filter((entry) => entry.handle && isPublicCollectionHandle(entry.handle));
+    if (collections.length === 0) throw new Error('[sitemap] Shopify returned no collections; refusing an incomplete sitemap');
+    const missingRequiredCollections = PUBLIC_COLLECTION_HANDLES
+      .filter((handle) => !collections.some((collection) => collection.handle === handle));
+    if (missingRequiredCollections.length > 0) {
+      throw new Error(`[sitemap] Required Shopify collections are missing: ${missingRequiredCollections.join(', ')}`);
+    }
+    return collections;
+  }
+
   const query = `
     query sitemapCollections($after: String) { collections(first: 100, after: $after) {
       edges { node { handle updatedAt } }
@@ -180,6 +225,11 @@ async function getShopifyCollections() {
 }
 
 async function getShopifyUpdates(blogHandle = 'updates') {
+  if (!readStorefrontToken()) {
+    const snapshot = committedCatalogue();
+    return blogHandle === 'blogs' ? snapshot.blogArticles : snapshot.updates;
+  }
+
   const query = `
     query sitemapUpdates($after: String, $blogHandle: String!) {
       blog(handle: $blogHandle) {
@@ -205,6 +255,9 @@ async function getShopifyUpdates(blogHandle = 'updates') {
 }
 
 async function main() {
+  if (readStorefrontToken()) removeCatalogueFallback(root);
+  else await writeCatalogueFallback(root);
+
   const urls = [];
 
   // Lastmod from git for static page files

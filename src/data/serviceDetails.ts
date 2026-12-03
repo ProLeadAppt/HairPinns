@@ -1032,7 +1032,7 @@ export const serviceDetailData: ServiceCategoryData[] = [
           title: 'Make wash day easier for everyone',
           intro: 'Kids hair gets tangled fast and nobody enjoys morning brush fights. These three are the ones I send home with every kid client.',
           products: [
-          { name: 'Wet Brush Kids Detangler', link: 'https://hairpinns.com/products/wet-brush-kids-detangler', reason: 'Detangles wet hair without breaking. The end of brush-time tears.' },
+          { name: 'Wet Brush Original Detangler', link: 'https://hairpinns.com/products/wet-brush-original-detangler', reason: 'Detangles wet hair without breaking. The end of brush-time tears.' },
           { name: 'Juuce Knot Knotty Detangler', link: 'https://hairpinns.com/products/juuce-knot-knotty-detangler', reason: 'Spray-in detangler. Spritz it on wet or dry hair before the brush comes out.' },
           { name: 'Pure hair care', link: 'https://hairpinns.com/collections/pure-certified-organic-hair-care', reason: 'Browse the current Pure range for leave-in care through the ends.' }
           ]

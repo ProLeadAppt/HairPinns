@@ -29,6 +29,7 @@ dist-ssr
 .env.*.local
 # Local Netlify folder
 .netlify
+public/catalogue-fallback.json
 img-audit/
 
 # Browser test output

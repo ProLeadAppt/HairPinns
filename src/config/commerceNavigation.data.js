@@ -99,7 +99,6 @@ export const SHOP_TAXONOMY = [
 export const CHRISTMAS_PRODUCTS = [
   { name: "Juuce Christmas Packs", handle: "christmas-packs", href: "/products/christmas-packs" },
   { name: "Pure Christmas Packs", handle: "pure-christmas-packs-2025", href: "/products/pure-christmas-packs-2025" },
-  { name: "Festive Finish Gift Set Duo", handle: "festive-finish-gift-set-duo", href: "/products/festive-finish-gift-set-duo" },
 ];
 
 export const DIY_KIDS_GIFTS = {

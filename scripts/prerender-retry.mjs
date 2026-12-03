@@ -2,7 +2,7 @@ const TRANSIENT_BROWSER_ERROR_RE = /Connection closed|Target\.closeTarget timed 
 const TRANSIENT_NAVIGATION_ERROR_RE = /Navigation timeout of \d+ ms exceeded/i;
 const TRANSIENT_COMMERCE_FALLBACK_RE = /published (?:product|collection) rendered noindex|published product missing Product schema/i;
 
-export function commercePrerenderIssue(route, html) {
+export function commercePrerenderIssue(route, html, options = {}) {
   if (route.replace(/\/$/, '') === '/collections/jenas-daily-trio') return null;
   const isProduct = /^\/products\/[^/]+\/?$/.test(route);
   const isCollection = /^\/collections\/[^/]+\/?$/.test(route);
@@ -10,6 +10,7 @@ export function commercePrerenderIssue(route, html) {
 
   const noIndex = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html);
   if (noIndex) {
+    if (options.allowUnavailableCatalogue) return null;
     return `published ${isProduct ? 'product' : 'collection'} rendered noindex`;
   }
 
