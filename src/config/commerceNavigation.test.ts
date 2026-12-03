@@ -68,11 +68,10 @@ describe("commerce navigation taxonomy", () => {
     expect(SHOP_TAXONOMY.flatMap(({ destinations }) => destinations).some(({ handle }) => handle === DIY_KIDS_GIFTS.handle)).toBe(false);
   });
 
-  it("links the three seasonal products directly", () => {
+  it("links the seasonal products that are still in the live catalogue", () => {
     expect(CHRISTMAS_PRODUCTS.map((product) => product.href)).toEqual([
       "/products/christmas-packs",
       "/products/pure-christmas-packs-2025",
-      "/products/festive-finish-gift-set-duo",
     ]);
   });
 });

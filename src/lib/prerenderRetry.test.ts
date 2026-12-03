@@ -30,6 +30,7 @@ describe("prerender retry classification", () => {
 
     expect(issue).toContain('published product rendered noindex');
     expect(isTransientPrerenderRouteError(issue)).toBe(true);
+    expect(commercePrerenderIssue('/products/live-product', html, { allowUnavailableCatalogue: true })).toBeNull();
   });
 
   it("requires product schema on published product routes", () => {

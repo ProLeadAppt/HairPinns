@@ -36,7 +36,7 @@ test('shop hub provides three simple paths and direct Christmas links', async ({
   const seasonal = page.getByRole('region', { name: 'Christmas packs are here.' });
   await expect(seasonal.getByRole('link', { name: /Juuce Christmas Packs/ })).toHaveAttribute('href', '/products/christmas-packs');
   await expect(seasonal.getByRole('link', { name: /Pure Christmas Packs/ })).toHaveAttribute('href', '/products/pure-christmas-packs-2025');
-  await expect(seasonal.getByRole('link', { name: /Festive Finish Gift Set Duo/ })).toHaveAttribute('href', '/products/festive-finish-gift-set-duo');
+  await expect(seasonal.getByRole('link', { name: /Festive Finish Gift Set Duo/ })).toHaveCount(0);
 
   await expect(page.getByText(/Jena's Daily Trio/i)).toHaveCount(0);
   await expect(page.getByRole('searchbox', { name: /Search collections/i })).toHaveCount(0);

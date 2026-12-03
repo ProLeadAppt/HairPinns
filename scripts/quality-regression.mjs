@@ -219,8 +219,7 @@ assert.match(prerender, /throw new Error\(`Prerender failed/, 'Any missing prere
 const routeCollector = await readFile(path.join(ROOT, 'scripts/collect-prerender-routes.js'), 'utf8');
 assert.doesNotMatch(routeCollector, /collectionHandles = \['juuce', 'qiqi', 'pure'/, 'Stale collection fallbacks must not be prerendered');
 assert.match(routeCollector, /PUBLIC_COLLECTION_HANDLES[\s\S]*missingRequiredCollections/, 'Current customer-facing Shopify collection handles must be guarded from the shared taxonomy');
-assert.match(routeCollector, /CHRISTMAS_PRODUCTS[\s\S]*missingChristmasProducts[\s\S]*warnMissingCommittedHandles/, 'A Christmas handle missing from the Storefront API must be warned and omitted from the published route list');
-assert.doesNotMatch(routeCollector, /Required Christmas products are missing/, 'A missing committed product handle must not throw');
+assert.match(routeCollector, /CHRISTMAS_PRODUCTS[\s\S]*missingChristmasProducts/, 'Current Christmas product handles must be required before publishing routes');
 assert.doesNotMatch(routeCollector, /available_for_sale:true/, 'Sold-out Shopify products must remain routable');
 
 const sitemapXml = await readFile(path.join(ROOT, 'public/sitemap.xml'), 'utf8');

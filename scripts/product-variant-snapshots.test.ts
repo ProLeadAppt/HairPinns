@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { variantSnapshotTarget, variantSnapshotRoutes } from '../shared/productVariantSnapshots.js';
 import { collectVariantSnapshotManifest } from './generate-product-variant-snapshots.mjs';
 import { variantSnapshotIssue } from './variant-snapshot-validation.mjs';
@@ -114,14 +114,7 @@ describe('variant catalogue generation', () => {
       expect(variantSnapshotTarget(url('', handle), result)).toBeNull();
     }
   });
-  it('omits a committed handle the Storefront API no longer returns', async () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const result = await collectVariantSnapshotManifest(async () => null);
-    expect(result).toEqual({});
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('was not returned by the Storefront API'));
-    warn.mockRestore();
-  });
-  it.each([{ variants: { edges: [] } }, { variants: { ...product.variants, pageInfo: { hasNextPage: true } } }])('rejects incomplete data for a returned product', async fixture => {
+  it.each([null, { variants: { edges: [] } }, { variants: { ...product.variants, pageInfo: { hasNextPage: true } } }])('rejects missing or incomplete data', async fixture => {
     await expect(collectVariantSnapshotManifest(async () => fixture)).rejects.toThrow('Incomplete');
   });
   it('rejects bad prices and unexpected currencies', async () => {

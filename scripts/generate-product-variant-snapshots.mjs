@@ -2,16 +2,13 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { VARIANT_SNAPSHOT_HANDLES } from '../shared/productVariantSnapshots.js';
+import { missingStorefrontTokenWarning, readStorefrontToken } from './catalogue-snapshot.js';
 
 export async function collectVariantSnapshotManifest(fetchProduct) {
   const manifest = {};
   for (const handle of VARIANT_SNAPSHOT_HANDLES) {
     const product = await fetchProduct(handle);
-    if (!product) {
-      console.warn(`[variant snapshots] Warning: committed product "${handle}" was not returned by the Storefront API. Leaving it out of the variant snapshot.`);
-      continue;
-    }
-    if (product.variants?.pageInfo?.hasNextPage || !product.variants?.edges?.length) {
+    if (!product || product.variants?.pageInfo?.hasNextPage || !product.variants?.edges?.length) {
       throw new Error(`Incomplete variant snapshot catalogue: ${handle}`);
     }
     manifest[handle] = {};
@@ -33,10 +30,16 @@ async function main() {
     const match = line.match(/^([^#=]+)=(.*)$/);
     if (match && !process.env[match[1].trim()]) process.env[match[1].trim()] = match[2].trim().replace(/^["']|["']$/g, '');
   }
-  const token = process.env.VITE_SF_STOREFRONT_TOKEN;
-  if (!token) throw new Error('Missing Shopify Storefront configuration for variant snapshots');
-  const domain = process.env.VITE_SHOPIFY_MYSHOPIFY_DOMAIN || 'femtat-zu.myshopify.com';
-  const version = process.env.VITE_SF_API_VERSION || '2026-07';
+  const token = readStorefrontToken();
+  if (!token) {
+    const snapshotPath = resolve(root, 'shared/productVariantSnapshots.generated.js');
+    if (!existsSync(snapshotPath)) throw new Error('Missing Shopify Storefront configuration for variant snapshots and no committed catalogue snapshot');
+    console.warn(missingStorefrontTokenWarning('variant snapshots'));
+    console.warn('[variant snapshots] Keeping the committed catalogue snapshot at shared/productVariantSnapshots.generated.js.');
+    return;
+  }
+  const domain = process.env.VITE_SHOPIFY_MYSHOPIFY_DOMAIN || process.env.SHOPIFY_MYSHOPIFY_DOMAIN || 'femtat-zu.myshopify.com';
+  const version = process.env.VITE_SF_API_VERSION || process.env.SF_API_VERSION || '2026-07';
   const manifest = await collectVariantSnapshotManifest(async handle => {
     const response = await fetch(`https://${domain}/api/${version}/graphql.json`, {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': token },

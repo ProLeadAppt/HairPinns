@@ -15,7 +15,7 @@ const post = {
     sections: [
       {
         heading: "Start with their hair, not the prettiest box",
-        content: "Think about their normal morning. Is brushing the bit they avoid? Do they love choosing a different colour for their ponytail? Start there. The [Wet Brush Kids & Mini Detangler](/products/wet-brush-kids-detangler/?variant=45432815419573) has different styles to choose from. Check the current options, rather than assuming every colour or character is available. When you’re working through tangles, go gently from the ends and work up in small sections. Don’t try to win an argument with a knot. Hair tends to win that one.",
+        content: "Think about their normal morning. Is brushing the bit they avoid? Do they love choosing a different colour for their ponytail? Start there. The [Wet Brush Original Detangler](/products/wet-brush-original-detangler/) is the brush to start with. Check the current options, rather than assuming every colour is available. When you’re working through tangles, go gently from the ends and work up in small sections. Don’t try to win an argument with a knot. Hair tends to win that one.",
       },
       {
         heading: "Let them pick the fun bit",

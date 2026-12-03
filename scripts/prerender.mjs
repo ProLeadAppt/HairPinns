@@ -33,7 +33,7 @@ import { resolve, dirname, join, relative } from 'path';
 import { fileURLToPath } from 'url';
 import { collectRoutes } from './collect-prerender-routes.js';
 import { commercePrerenderIssue, isTransientBrowserError, isTransientPrerenderRouteError } from './prerender-retry.mjs';
-import { readOmittedCatalogueRoutes } from './catalogue-handles.js';
+import { readStorefrontToken } from './catalogue-snapshot.js';
 import { getListeningPort, resolveRequestedPort } from './prerender-port.mjs';
 import variantManifest from '../shared/productVariantSnapshots.generated.js';
 import { variantSnapshotRoutes } from '../shared/productVariantSnapshots.js';
@@ -269,9 +269,7 @@ async function main() {
   // The root index is subsequently replaced with the prerendered homepage.
   writeFileSync(join(distDir, '_product-shell.html'), indexHtml, 'utf8');
 
-  const publishedRoutes = await collectRoutes();
-  const omittedCatalogueRoutes = readOmittedCatalogueRoutes();
-  const allRoutes = [...publishedRoutes, ...omittedCatalogueRoutes, ...variantSnapshots.map(item => item.route)];
+  const allRoutes = [...await collectRoutes(), ...variantSnapshots.map(item => item.route)];
   // De-dupe + sort: static first (most important for crawlers), then alphabetical
   const order = (r) => {
     if (r === '/') return 0;
@@ -395,7 +393,9 @@ async function main() {
             }
             const rawHtml = await page.content();
             const cleanedHtml = postProcessHtml(rawHtml);
-            const commerceIssue = commercePrerenderIssue(route, cleanedHtml, omittedCatalogueRoutes);
+            const commerceIssue = commercePrerenderIssue(route, cleanedHtml, {
+              allowUnavailableCatalogue: !readStorefrontToken(),
+            });
             if (commerceIssue) throw new Error(commerceIssue);
             const snapshot = variantSnapshotByRoute.get(route);
             if (snapshot) {
