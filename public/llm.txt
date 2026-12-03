@@ -1,4 +1,4 @@
-# GENERATED FILE - DO NOT EDIT. Canonical source date: 2026-11-11
+# GENERATED FILE - DO NOT EDIT. Canonical source date: 2026-11-26
 
 # Hair Pinns: full crawler context
 
@@ -31,7 +31,7 @@ Timezone: Australia/Sydney. Hours source checked 2026-07-25.
 - 18 salon service-area pages
 - 20 Australian shipping pages
 - 22 product collections
-- 135 products
+- 132 products
 
 ## Primary links
 
@@ -300,9 +300,7 @@ Timezone: Australia/Sydney. Hours source checked 2026-07-25.
 - https://hairpinns.com/products/island-vibes-self-tanning-foam/
 - https://hairpinns.com/products/wet-brush-original-detangler/
 - https://hairpinns.com/products/wet-brush-speed-dry/
-- https://hairpinns.com/products/wet-brush-pro-flex-dry/
 - https://hairpinns.com/products/island-vibes-application-mit/
-- https://hairpinns.com/products/wet-brush-kids-detangler/
 - https://hairpinns.com/products/purple-wide-tooth-combs/
 - https://hairpinns.com/products/mini-mermaid-pony/
 - https://hairpinns.com/products/mini-unicorn-ponytail/
@@ -321,7 +319,6 @@ Timezone: Australia/Sydney. Hours source checked 2026-07-25.
 - https://hairpinns.com/products/qiqi-bare-repair-oil/
 - https://hairpinns.com/products/tame-texture-wax-stick/
 - https://hairpinns.com/products/flyaway-serum-baby-hair-control-smooth-hair-solution/
-- https://hairpinns.com/products/festive-finish-gift-set-duo/
 - https://hairpinns.com/products/glow-go-tote/
 - https://hairpinns.com/products/christmas-packs/
 - https://hairpinns.com/products/pure-christmas-packs-2025/

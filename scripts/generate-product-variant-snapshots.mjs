@@ -7,7 +7,11 @@ export async function collectVariantSnapshotManifest(fetchProduct) {
   const manifest = {};
   for (const handle of VARIANT_SNAPSHOT_HANDLES) {
     const product = await fetchProduct(handle);
-    if (!product || product.variants?.pageInfo?.hasNextPage || !product.variants?.edges?.length) {
+    if (!product) {
+      console.warn(`[variant snapshots] Warning: committed product "${handle}" was not returned by the Storefront API. Leaving it out of the variant snapshot.`);
+      continue;
+    }
+    if (product.variants?.pageInfo?.hasNextPage || !product.variants?.edges?.length) {
       throw new Error(`Incomplete variant snapshot catalogue: ${handle}`);
     }
     manifest[handle] = {};

@@ -14,6 +14,13 @@ import {
   CHRISTMAS_PRODUCTS,
   PUBLIC_COLLECTION_HANDLES,
 } from '../src/config/commerceNavigation.data.js';
+import {
+  missingCommittedHandles,
+  omittedCatalogueRoute,
+  productHandlesReferencedInSource,
+  recordOmittedCatalogueRoutes,
+  warnMissingCommittedHandles,
+} from './catalogue-handles.js';
 import { collectShopifyConnection } from './shopify-pagination.js';
 import {
   readShopifyRouteCache,
@@ -189,20 +196,25 @@ export async function collectRoutes() {
   SERVICE_ROUTES.forEach(([cat, svc]) => routes.push(`/services/${cat}/${svc}`));
 
   const collectionHandles = await fetchShopifyHandles('collections');
-  const missingRequiredCollections = PUBLIC_COLLECTION_HANDLES.filter((handle) => !collectionHandles.includes(handle));
-  if (missingRequiredCollections.length > 0) {
-    throw new Error(`[prerender] Required Shopify collections are missing: ${missingRequiredCollections.join(', ')}`);
-  }
+  const missingRequiredCollections = missingCommittedHandles(PUBLIC_COLLECTION_HANDLES, collectionHandles);
+  warnMissingCommittedHandles('prerender', 'collection', missingRequiredCollections);
   collectionHandles.forEach((h) => routes.push(`/collections/${h}`));
 
   const productHandles = excludeRetiredProductHandles(await fetchShopifyHandles('products'));
-  const missingChristmasProducts = CHRISTMAS_PRODUCTS
-    .map((product) => product.handle)
-    .filter((handle) => !productHandles.includes(handle));
-  if (missingChristmasProducts.length > 0) {
-    throw new Error(`[prerender] Required Christmas products are missing: ${missingChristmasProducts.join(', ')}`);
-  }
+  const missingChristmasProducts = missingCommittedHandles(
+    [...new Set([
+      ...CHRISTMAS_PRODUCTS.map((product) => product.handle),
+      ...productHandlesReferencedInSource(),
+    ])],
+    productHandles,
+  );
+  warnMissingCommittedHandles('prerender', 'product', missingChristmasProducts);
   productHandles.forEach((h) => routes.push(`/products/${h}`));
+  const omittedCatalogueRoutes = [
+    ...missingRequiredCollections.map((handle) => omittedCatalogueRoute('collection', handle)),
+    ...missingChristmasProducts.map((handle) => omittedCatalogueRoute('product', handle)),
+  ];
+  recordOmittedCatalogueRoutes(omittedCatalogueRoutes, { replace: true });
 
   const publicRoutes = [...new Set(routes)].filter((route) =>
     isIndexableRoute(route) || PRERENDER_ONLY_ROUTES.has(route));

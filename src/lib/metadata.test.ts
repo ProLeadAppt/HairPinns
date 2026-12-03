@@ -18,10 +18,22 @@ describe("metadata generation", () => {
       { maxLength: 120 },
     );
 
+    expect(result.length).toBeGreaterThanOrEqual(90);
     expect(result.length).toBeLessThanOrEqual(120);
     expect(result).not.toMatch(/…/);
     expect(result).not.toMatch(/\s$/);
-    expect(result.endsWith("smoothing")).toBe(true);
+    expect(result.endsWith("across")).toBe(true);
+  });
+
+  it("does not stop at a short opening sentence when later copy still fits", () => {
+    const result = buildMetaDescription(
+      "Meet Jena, founder and hairdresser at Hair Pinns in Bangor. Behind the chair since 2009, with honest advice on colour, smoothing, cuts, and professional hair care.",
+    );
+
+    expect(result.length).toBeGreaterThanOrEqual(90);
+    expect(result.length).toBeLessThanOrEqual(155);
+    expect(result).not.toMatch(/…/);
+    expect(result.endsWith("cuts")).toBe(true);
   });
 
   it("shortens a brand suffix instead of cutting it", () => {

@@ -22,6 +22,7 @@ import { readFileSync, existsSync } from 'fs';
 import { resolve, dirname, relative } from 'path';
 import { fileURLToPath } from 'url';
 import { execSync } from 'child_process';
+import { indexableCommerceNoindexIssue, readOmittedCatalogueRoutes } from './catalogue-handles.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');
@@ -53,6 +54,7 @@ function walkHtmlFiles(dir, acc = []) {
 }
 
 const htmlFiles = walkHtmlFiles(distDir);
+const omittedCatalogueRoutes = readOmittedCatalogueRoutes();
 
 if (htmlFiles.length === 0) {
   console.warn('[seo-smoke] No HTML files found in dist/. Did prerender run?');
@@ -83,12 +85,8 @@ for (const file of htmlFiles) {
   if (!hasDescription) issues.push('no meta description');
   if (!hasCanonical && !noIndex) issues.push('no canonical');
   if (jsonLdCount === 0 && !noIndex) issues.push('no JSON-LD');
-  if (/^\/products\/[^/]+\/?$/.test(normalisedRoute) && noIndex) issues.push('published product is noindex');
-  if (
-    /^\/collections\/[^/]+\/?$/.test(normalisedRoute)
-    && normalisedRoute.replace(/\/$/, '') !== '/collections/jenas-daily-trio'
-    && noIndex
-  ) issues.push('published collection is noindex');
+  const commerceNoindex = indexableCommerceNoindexIssue(normalisedRoute, noIndex, omittedCatalogueRoutes);
+  if (commerceNoindex) issues.push(commerceNoindex);
   if (hasCapturedDynamicPreloads) issues.push('captured dynamic modulepreloads');
 
   findings.push({

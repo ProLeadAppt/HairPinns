@@ -51,18 +51,20 @@ const lastMatchEnd = (value: string, pattern: RegExp, maxLength: number, include
 };
 
 /**
- * Fit a description without an ellipsis. Prefer a full sentence, then a clause
- * boundary, then a word boundary.
+ * Fit a description without an ellipsis. Prefer the longest full sentence that
+ * still meets the quality floor, then a clause, then a word boundary. A short
+ * opening sentence must not discard the rest of the copy.
  */
-const clipDescription = (value: string, maxLength: number) => {
+const clipDescription = (value: string, maxLength: number, minLength: number) => {
   const normalized = stripTrailingEllipsis(normalize(value));
   if (normalized.length <= maxLength) return stripPartialBrand(normalized);
 
+  const floor = Math.min(minLength, maxLength);
   const sentenceEnd = lastMatchEnd(normalized, /[.!?](?=\s|$)/g, maxLength, true);
-  if (sentenceEnd >= 40) return stripPartialBrand(normalized.slice(0, sentenceEnd));
+  if (sentenceEnd >= floor) return stripPartialBrand(normalized.slice(0, sentenceEnd));
 
   const clauseEnd = lastMatchEnd(normalized, /[,;:](?=\s)/g, maxLength, false);
-  if (clauseEnd >= 40) return stripPartialBrand(normalized.slice(0, clauseEnd));
+  if (clauseEnd >= floor) return stripPartialBrand(normalized.slice(0, clauseEnd));
 
   const window = normalized.slice(0, maxLength);
   let conjunction = -1;
@@ -70,7 +72,7 @@ const clipDescription = (value: string, maxLength: number) => {
     const index = window.lastIndexOf(marker);
     if (index > conjunction) conjunction = index;
   }
-  if (conjunction >= 40) return stripPartialBrand(window.slice(0, conjunction));
+  if (conjunction >= floor) return stripPartialBrand(window.slice(0, conjunction));
 
   return trimAtWord(normalized, maxLength);
 };
@@ -90,7 +92,7 @@ export const buildMetaDescription = (
     description = normalize(`${description} ${normalizedSuffix}`);
   }
 
-  return clipDescription(description, maxLength);
+  return clipDescription(description, maxLength, minLength);
 };
 
 export const buildMetaTitle = (

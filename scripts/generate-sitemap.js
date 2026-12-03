@@ -28,6 +28,13 @@ import {
   isPublicCollectionHandle,
   PUBLIC_COLLECTION_HANDLES,
 } from '../src/config/commerceNavigation.data.js';
+import {
+  missingCommittedHandles,
+  omittedCatalogueRoute,
+  productHandlesReferencedInSource,
+  recordOmittedCatalogueRoutes,
+  warnMissingCommittedHandles,
+} from './catalogue-handles.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');
@@ -141,12 +148,15 @@ async function getShopifyProducts() {
   });
   const indexableProducts = products.filter((p) => !isRetiredProductHandle(p.handle));
   if (indexableProducts.length === 0) throw new Error('[sitemap] Shopify returned no products; refusing an incomplete sitemap');
-  const missingChristmasProducts = CHRISTMAS_PRODUCTS
-    .map((product) => product.handle)
-    .filter((handle) => !indexableProducts.some((product) => product.handle === handle));
-  if (missingChristmasProducts.length > 0) {
-    throw new Error(`[sitemap] Required Christmas products are missing: ${missingChristmasProducts.join(', ')}`);
-  }
+  const missingChristmasProducts = missingCommittedHandles(
+    [...new Set([
+      ...CHRISTMAS_PRODUCTS.map((product) => product.handle),
+      ...productHandlesReferencedInSource(),
+    ])],
+    indexableProducts.map((product) => product.handle),
+  );
+  warnMissingCommittedHandles('sitemap', 'product', missingChristmasProducts);
+  recordOmittedCatalogueRoutes(missingChristmasProducts.map((handle) => omittedCatalogueRoute('product', handle)));
   const uncategorised = productsMissingPublicCollection(indexableProducts, isPublicCollectionHandle);
   const uncategorisedPath = resolve(root, 'src/data/uncategorisedProducts.generated.js');
   writeFileSync(uncategorisedPath, renderUncategorisedProductsModule(uncategorised), 'utf8');
@@ -171,11 +181,12 @@ async function getShopifyCollections() {
     .map((node) => ({ handle: node.handle, updatedAt: node.updatedAt }))
     .filter((entry) => entry.handle && isPublicCollectionHandle(entry.handle));
   if (collections.length === 0) throw new Error('[sitemap] Shopify returned no collections; refusing an incomplete sitemap');
-  const missingRequiredCollections = PUBLIC_COLLECTION_HANDLES
-    .filter((handle) => !collections.some((collection) => collection.handle === handle));
-  if (missingRequiredCollections.length > 0) {
-    throw new Error(`[sitemap] Required Shopify collections are missing: ${missingRequiredCollections.join(', ')}`);
-  }
+  const missingRequiredCollections = missingCommittedHandles(
+    PUBLIC_COLLECTION_HANDLES,
+    collections.map((collection) => collection.handle),
+  );
+  warnMissingCommittedHandles('sitemap', 'collection', missingRequiredCollections);
+  recordOmittedCatalogueRoutes(missingRequiredCollections.map((handle) => omittedCatalogueRoute('collection', handle)));
   return collections;
 }
 
