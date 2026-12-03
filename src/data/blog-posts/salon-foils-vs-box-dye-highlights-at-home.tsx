@@ -34,7 +34,7 @@ const post = {
         },
         {
           heading: "When DIY actually works",
-          content: "I'll be honest, there are two cases where home colour is fine. The first is a permanent root touch-up on a solid base colour (not highlights), where you're matching a shade you've used before and it's a one-step deposit. The second is a temporary gloss or toner used on the lengths to refresh existing colour. Both are deposit-only, low-risk applications. Anything that involves lightening, lifting, or going more than one shade away from your natural tone needs a professional. Not because I'm trying to take your money, but because the chemistry is unforgiving and I see what happens when it goes wrong."
+          content: "I'll be honest, there are two cases where home colour is fine. The first is a permanent root touch-up on a solid base colour (not highlights), where you're matching a shade you've used before and it's a one-step deposit. The second is a temporary [gloss or toner](/blog/permanent-vs-semi-permanent-vs-demi-permanent-vs-gloss) used on the lengths to refresh existing colour. Both are deposit-only, low-risk applications. Anything that involves lightening, lifting, or going more than one shade away from your natural tone needs a professional. Not because I'm trying to take your money, but because the chemistry is unforgiving and I see what happens when it goes wrong."
         }
       ],
       productModule: {

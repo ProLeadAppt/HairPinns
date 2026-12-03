@@ -86,6 +86,7 @@ export const glossary: GlossaryTerm[] = [
     term: "Toner",
     definition:
       "A semi-permanent colour service that neutralises unwanted tones in lightened hair, pulling out brass, warmth or yellow. Lasts 4 to 8 weeks; needed every 6 to 8 weeks to keep blondes cool.",
+    link: { label: "Permanent, semi, demi and gloss", href: "/blog/permanent-vs-semi-permanent-vs-demi-permanent-vs-gloss" },
     category: "colour",
   },
   {
@@ -139,6 +140,7 @@ export const glossary: GlossaryTerm[] = [
     term: "Leave-in conditioner",
     definition:
       "Lightweight conditioning product applied to damp hair and left in (not rinsed out). Adds moisture, controls frizz, and prepares hair for styling. Juuce Botanic Oil Serum is Jena's go-to for finishing.",
+    link: { label: "When to use a leave-in conditioner", href: "/blog/when-do-i-use-a-leave-in-conditioner" },
     category: "products",
   },
   {

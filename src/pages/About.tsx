@@ -112,12 +112,6 @@ const About = () => {
     url: `${SITE_URL}/about`,
 
     knowsAbout: ["Hair colouring", "Hair blonding", "Hair smoothing", "Hair cutting", "Hair styling"],
-    areaServed: {
-      "@type": "City",
-      name: "Sutherland Shire",
-      addressRegion: "NSW",
-      addressCountry: "AU",
-    },
   };
 
   return (

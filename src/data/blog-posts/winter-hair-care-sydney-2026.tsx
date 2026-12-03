@@ -18,7 +18,7 @@ const post = {
         },
         {
           heading: "The Winter Routine That Works",
-          content: "Switch to a more hydrating shampoo and conditioner (we use Juuce hydration range or Pure Sacred Mask in the salon). Wash 2 to 3 times a week maximum, over-washing in winter strips oils that are already depleted. Weekly deep-conditioning or bond-repair mask becomes non-negotiable. Turn the shower temperature down, lukewarm, not hot. Leave-in conditioner daily on mid-lengths to ends."
+          content: "Switch to a more hydrating shampoo and conditioner (we use Juuce hydration range or Pure Sacred Mask in the salon). Wash 2 to 3 times a week maximum, over-washing in winter strips oils that are already depleted. Weekly deep-conditioning or bond-repair mask becomes non-negotiable. Turn the shower temperature down, lukewarm, not hot. [Leave-in conditioner](/blog/when-do-i-use-a-leave-in-conditioner) daily on mid-lengths to ends."
         },
         {
           heading: "Protect Ends From Wind Damage",
@@ -30,7 +30,7 @@ const post = {
         },
         {
           heading: "Colour Care in Winter",
-          content: "Coloured hair loses depth and vibrancy in winter, not because winter fades colour, but because dry hair cuticles reflect less light, so colour looks dull. Weekly gloss or glaze treatment (we do these in under 30 minutes in the salon) restores shine. At home, a colour-depositing conditioner 1 to 2 times a week between visits keeps brightness up. Especially important for blondes whose tone shifts warmer in dry conditions."
+          content: "Coloured hair loses depth and vibrancy in winter, not because winter fades colour, but because dry hair cuticles reflect less light, so colour looks dull. A weekly [gloss or glaze](/blog/permanent-vs-semi-permanent-vs-demi-permanent-vs-gloss) (we do these in under 30 minutes in the salon) restores shine. At home, a colour-depositing conditioner 1 to 2 times a week between visits keeps brightness up. Especially important for blondes whose tone shifts warmer in dry conditions."
         },
         {
           heading: "When to Book the Big Services",

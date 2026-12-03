@@ -139,6 +139,42 @@ const SALON_PHONE = ENTITY_REGISTRY.contact.phone.raw;
 
 const AREA_SERVED = ENTITY_REGISTRY.serviceAreas;
 
+const australiaCountry = () => ({
+  '@type': 'Country' as const,
+  name: 'Australia',
+});
+
+const newSouthWales = () => ({
+  '@type': 'State' as const,
+  name: 'New South Wales',
+  containedInPlace: australiaCountry(),
+});
+
+/** City or suburb inside NSW. Region and country sit on Place, not on City. */
+export const schemaLocality = (name: string) => ({
+  '@type': 'City' as const,
+  name,
+  containedInPlace: newSouthWales(),
+});
+
+export const schemaAdministrativeArea = (name: string) => ({
+  '@type': 'AdministrativeArea' as const,
+  name,
+  containedInPlace: newSouthWales(),
+});
+
+const PAYMENT_FIELDS = {
+  currenciesAccepted: ENTITY_REGISTRY.commerce.currency,
+  paymentAccepted: ENTITY_REGISTRY.commerce.paymentAccepted.join(', '),
+};
+
+const listItemReference = (url: string, name?: string) => ({
+  '@type': 'WebPage' as const,
+  '@id': url,
+  url,
+  ...(name ? { name } : {}),
+});
+
 const BUSINESS_SAME_AS = [
   ENTITY_REGISTRY.profiles.google.profileUrl,
   ENTITY_REGISTRY.profiles.fresha.venueUrl,
@@ -207,16 +243,14 @@ export const generateOrganizationSchema = () => ({
   name: ENTITY_REGISTRY.business.name,
   url: BASE_URL,
   logo: LOGO_URL,
-  // Australia-only commerce. The Organization (Hair Pinns as a shop) ships
-  // nationally inside AU and explicitly does not service overseas. These
-  // fields plus the Offer-level eligibleRegion give search engines and AI
-  // surfaces unambiguous "AU market" signals.
+  // Australia-only commerce. The Organization ships nationally inside AU.
+  // Payment fields belong on the HairSalon and Store, which are the
+  // LocalBusiness types that can carry them. Offer eligibleRegion keeps the
+  // same AU market signal on products.
   areaServed: {
     '@type': 'Country',
-    name: 'AU',
+    name: 'Australia',
   },
-  currenciesAccepted: ENTITY_REGISTRY.commerce.currency,
-  paymentAccepted: ENTITY_REGISTRY.commerce.paymentAccepted.join(', '),
   sameAs: BUSINESS_SAME_AS,
   contactPoint: {
     '@type': 'ContactPoint',
@@ -249,18 +283,9 @@ export const generateLocalBusinessSchema = (pageUrl = BASE_URL) => ({
   telephone: SALON_PHONE,
   priceRange: '$$',
   foundingDate: '2009',
-  foundingLocation: {
-    '@type': 'City',
-    name: 'Bangor',
-    addressRegion: 'NSW',
-    addressCountry: 'AU',
-  },
-  areaServed: AREA_SERVED.map((locality) => ({
-    '@type': 'City',
-    name: locality,
-    addressRegion: 'NSW',
-    addressCountry: 'AU',
-  })),
+  foundingLocation: schemaLocality('Bangor'),
+  areaServed: AREA_SERVED.map((locality) => schemaLocality(locality)),
+  ...PAYMENT_FIELDS,
   openingHoursSpecification: getOpeningHoursSpecification(),
   sameAs: BUSINESS_SAME_AS,
   containedInPlace: {
@@ -360,10 +385,7 @@ export const generateServiceSchema = (service: ServiceData) => ({
     name: 'Hair Pinns',
     '@id': ENTITY_REGISTRY.ids.hairSalon,
   },
-  areaServed: AREA_SERVED.map((area) => ({
-    '@type': 'City',
-    name: area,
-  })),
+  areaServed: AREA_SERVED.map((area) => schemaLocality(area)),
   url: service.url,
 });
 
@@ -468,20 +490,11 @@ export const generateWebPageSchema = (data: {
 export const generateBreadcrumbSchema = (items: BreadcrumbItem[]) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  // Context: every breadcrumb lives inside the Hair Pinns site. Adding
-  // isPartOf keeps the breadcrumb node valid for AI overviews that walk
-  // up the tree and want to confirm the parent website.
-  isPartOf: {
-    '@type': 'WebSite',
-    '@id': ENTITY_REGISTRY.ids.webSite,
-    name: 'Hair Pinns',
-    url: BASE_URL,
-  },
   itemListElement: items.map((item, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     name: item.name,
-    item: item.url,
+    item: listItemReference(item.url, item.name),
   })),
 });
 
@@ -598,10 +611,7 @@ export const generateJenaPersonSchema = () => ({
   hasOccupation: {
     '@type': 'Occupation',
     name: 'Hairdresser',
-    occupationLocation: {
-      '@type': 'Place',
-      name: 'Sutherland Shire, Sydney, Australia',
-    },
+    occupationLocation: schemaAdministrativeArea('Sutherland Shire'),
     skills:
       'Colour correction, foils, smoothing treatments, cut and finish, bond repair',
   },
@@ -635,6 +645,7 @@ export const generateStoreSchema = () => ({
     '@type': 'Country',
     name: 'Australia',
   },
+  ...PAYMENT_FIELDS,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Hair Care Products Australia',
@@ -736,9 +747,8 @@ export const generateEnhancedProductSchema = (product: EnhancedProductData) => {
         url: BASE_URL,
         areaServed: {
           '@type': 'Country',
-          name: 'AU',
+          name: 'Australia',
         },
-        currenciesAccepted: ENTITY_REGISTRY.commerce.currency,
       },
     },
   };
@@ -845,12 +855,7 @@ export const generateEnhancedServiceSchema = (service: EnhancedServiceData) => {
       telephone: SALON_PHONE,
       priceRange: '$$',
     },
-    areaServed: AREA_SERVED.map((area) => ({
-      '@type': 'City',
-      name: area,
-      addressRegion: 'NSW',
-      addressCountry: 'AU',
-    })),
+    areaServed: AREA_SERVED.map((area) => schemaLocality(area)),
     url: service.url,
   };
 
@@ -875,20 +880,14 @@ export const generateEnhancedServiceSchema = (service: EnhancedServiceData) => {
     };
   }
 
-  if (service.duration) {
-    schema.duration = `PT${service.duration.replace(/[^\d]/g, '')}M`;
-  }
+  // Service has no duration property. Keep the input for callers, and do not
+  // emit a field schema.org cannot read.
 
   if (service.audience) {
     schema.audience = {
       '@type': 'Audience',
       audienceType: service.audience.audienceType || 'General Public',
-      geographicArea: service.audience.geographicArea || {
-        '@type': 'City',
-        name: 'Sutherland Shire',
-        addressRegion: 'NSW',
-        addressCountry: 'AU',
-      },
+      geographicArea: service.audience.geographicArea || schemaAdministrativeArea('Sutherland Shire'),
     };
   }
 
@@ -1014,7 +1013,7 @@ export const generateBlogItemListSchema = (items: Array<{
     '@type': 'ListItem',
     position: index + 1,
     name: item.name,
-    item: item.url.startsWith('http') ? item.url : `${BASE_URL}${item.url.startsWith('/') ? '' : '/'}${item.url}`,
+    item: listItemReference(item.url.startsWith('http') ? item.url : `${BASE_URL}${item.url.startsWith('/') ? '' : '/'}${item.url}`, item.name),
   })),
 });
 
@@ -1093,9 +1092,9 @@ export const generateEnhancedLocalBusinessSchema = (pageUrl?: string) => {
   //   - The salon (HairSalon): hyper-local, 25km from Bangor. `serviceArea`
   //     stays as the GeoCircle so Google Maps / "near me" queries route
   //     correctly.
-  //   - Product e-commerce: nationally available across AU. `areaServed`
-  //     spans the whole country for product fulfilment, and `currenciesAccepted`
-  //     plus `paymentAccepted` give AU-shopper trust signals.
+  //   - Product e-commerce: nationally available across AU. Payment fields
+  //     live on the HairSalon and Store, which are the LocalBusiness types
+  //     that can carry them.
   return {
     ...baseSchema,
     hasMap: ENTITY_REGISTRY.profiles.google.profileUrl,
@@ -1106,14 +1105,10 @@ export const generateEnhancedLocalBusinessSchema = (pageUrl?: string) => {
         latitude: SALON_GEO.latitude,
         longitude: SALON_GEO.longitude,
       },
-      geoRadius: {
-        '@type': 'Distance',
-        value: '25',
-        unitCode: 'KM',
-      },
+      // GeoCircle.geoRadius accepts text. Distance.value and unitCode are not
+      // properties of Distance, so a distance object is unreadable.
+      geoRadius: '25 km',
     },
-    currenciesAccepted: ENTITY_REGISTRY.commerce.currency,
-    paymentAccepted: ENTITY_REGISTRY.commerce.paymentAccepted.join(', '),
   };
 };
 

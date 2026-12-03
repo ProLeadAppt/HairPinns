@@ -18,7 +18,7 @@ const post = {
         },
         {
           heading: "Step 1: The Consultation (Not the Service)",
-          content: "Before any colour goes on, I do a consultation, strand test, porosity check, and history-taking. I need to know every product on your hair in the last 12 months. Henna, box dye, semi-permanent, 'natural' colours from the health food store, all of it matters. Some ingredients (henna especially) react violently with salon lighteners and can cause hair to literally smoke. This is why reputable salons refuse to colour over unknown home treatments without testing first. Don't hide anything, I can't help you if I don't know what's on the hair."
+          content: "Before any colour goes on, I do a consultation, strand test, porosity check, and history-taking. I need to know every product on your hair in the last 12 months. Henna, box dye, [semi-permanent](/blog/permanent-vs-semi-permanent-vs-demi-permanent-vs-gloss), 'natural' colours from the health food store, all of it matters. Some ingredients (henna especially) react violently with salon lighteners and can cause hair to literally smoke. This is why reputable salons refuse to colour over unknown home treatments without testing first. Don't hide anything, I can't help you if I don't know what's on the hair."
         },
         {
           heading: "Step 2: Visit One, Stabilise, Don't Lift",

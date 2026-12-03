@@ -45,9 +45,10 @@ const ServiceDetail = () => {
   ];
 
   const numericPrice = serviceData.price.replace(/[^\d.]/g, "") || undefined;
+  const plainDescription = serviceData.description.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
   const serviceSchema = generateEnhancedServiceSchema({
     name: serviceData.title,
-    description: serviceData.description,
+    description: plainDescription,
     url: canonical,
     ...(numericPrice && { price: numericPrice, priceCurrency: "AUD" }),
     ...(serviceData.duration && { duration: serviceData.duration }),
@@ -57,7 +58,7 @@ const ServiceDetail = () => {
   const howToSchema = serviceData.process.length
     ? generateHowToSchema({
         name: `${serviceData.title} - What to Expect`,
-        description: serviceData.description,
+        description: plainDescription,
         step: serviceData.process.map((processStep) => ({
           name: processStep.step,
           text: processStep.description,
