@@ -210,7 +210,7 @@ const Collections = () => {
             <div>
               <p className="after-hours-kicker text-[hsl(var(--after-hours-copper))]">Seasonal edit / Christmas</p>
               <h2 id="christmas-packs-heading" className="mt-4 max-w-[16ch] font-heading text-3xl leading-tight text-[hsl(var(--hp-ink))] md:text-4xl">Christmas packs are here.</h2>
-              <p className="mt-5 max-w-md text-sm leading-6 text-[hsl(var(--hp-ink))]">Browse the current Juuce and Pure packs, plus the Festive Finish duo. Product pages show the latest options and availability.</p>
+              <p className="mt-5 max-w-md text-sm leading-6 text-[hsl(var(--hp-ink))]">Browse the current Juuce and Pure packs. Product pages show the latest options and availability.</p>
               <Link to="/collections/haircare-bundles-gift-sets" className="mt-7 inline-flex min-h-11 items-center gap-3 border-b border-[hsl(var(--hp-purple))] text-sm font-semibold text-[hsl(var(--hp-ink))] hover:text-[hsl(var(--hp-purple))]">
                 Browse bundles & gifts<ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
