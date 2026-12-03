@@ -18,7 +18,7 @@ const post = {
         },
         {
           heading: "The Daily Routine That Reduces Frizz",
-          content: "Four habits matter. (1) Sulfate-free shampoo, sulfates roughen the cuticle, making hair frizz-prone. (2) Conditioner on every wash, mid-lengths to ends, left on for 2 to 3 minutes. (3) Leave-in with a lightweight silicone or oil on damp hair before styling, this creates a barrier against humidity. (4) Avoid over-washing. Hair washed daily is hair stripped daily. 2 to 3 washes a week is plenty for most hair types."
+          content: "Four habits matter. (1) Sulfate-free shampoo, sulfates roughen the cuticle, making hair frizz-prone. (2) Conditioner on every wash, mid-lengths to ends, left on for 2 to 3 minutes. (3) [Leave-in](/blog/when-do-i-use-a-leave-in-conditioner) with a lightweight silicone or oil on damp hair before styling, this creates a barrier against humidity. (4) Avoid over-washing. Hair washed daily is hair stripped daily. 2 to 3 washes a week is plenty for most hair types."
         },
         {
           heading: "Styling to Prevent Frizz",

@@ -31,7 +31,7 @@ describe("schema eligibility", () => {
     expect(blogPostSource).toContain("post.content.faqSection ?? []");
   });
 
-  it("keeps blog index entries as URL references rather than duplicate Article nodes", () => {
+  it("keeps blog index entries as page references rather than duplicate Article nodes", () => {
     const schema = generateBlogItemListSchema([
       { name: "Guide", url: "/blog/guide", datePublished: "2026-07-25" },
     ]);
@@ -39,7 +39,11 @@ describe("schema eligibility", () => {
     expect(schema.itemListElement[0]).toMatchObject({
       "@type": "ListItem",
       name: "Guide",
-      item: "https://hairpinns.com/blog/guide",
+      item: {
+        "@type": "WebPage",
+        "@id": "https://hairpinns.com/blog/guide",
+        url: "https://hairpinns.com/blog/guide",
+      },
     });
   });
 

@@ -297,7 +297,7 @@ export const serviceDetailData: ServiceCategoryData[] = [
         ],
         homeCareBundles: {
           title: "Discuss a simple home-care routine",
-          intro: "Choose products only after the treatment and aftercare requirements are confirmed.",
+          intro: "Choose products only after the treatment and aftercare requirements are confirmed. For everyday moisture after a service, read [when to use a leave-in conditioner](/blog/when-do-i-use-a-leave-in-conditioner).",
           products: [
             {
               name: "QIQI Bare Repair Oil",
@@ -558,7 +558,7 @@ export const serviceDetailData: ServiceCategoryData[] = [
         quickAnswer: "The Long Hair Colour Package combines regrowth or full colour with a cut and blow-dry. Fresha currently lists it as a 2h 15min appointment. Confirm the selected colour service when booking.",
         duration: "2h 15min",
         price: "A$ 213",
-        description: "Freshen up your look with regrowth or full colour, plus a cut and blowdry for women with long hair. Enjoy a complete service designed especially for long-haired clients.",
+        description: "Freshen up your look with regrowth or full colour, plus a cut and blowdry for women with long hair. Enjoy a complete service designed especially for long-haired clients. If you are choosing between permanent colour, a demi refresh or a gloss, the [plain-English colour guide](/blog/permanent-vs-semi-permanent-vs-demi-permanent-vs-gloss) explains the difference.",
         metaDescription: "Long hair colour package in Bangor. Full colour or regrowth with cut and blow-dry, A$213 at Hair Pinns.",
         whatsIncluded: [
           "Regrowth or full head colour",

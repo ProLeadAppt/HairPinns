@@ -26,7 +26,7 @@ const post = {
         },
         {
           heading: "Factors That Extend It",
-          content: "Washing every 3 to 4 days instead of daily. Sulfate-free shampoo only. A leave-in conditioner (Pure Precious Ends or similar) after each wash. Silk pillowcase to reduce friction. Heat protection spray before any hot-tool styling. Weekly bond-repair mask (Juuce Bond Repair) to keep the treatment layer intact. Clients who follow all six get the advertised duration. Clients who skip most get a fraction."
+          content: "Washing every 3 to 4 days instead of daily. Sulfate-free shampoo only. A [leave-in conditioner](/blog/when-do-i-use-a-leave-in-conditioner) (Pure Precious Ends or similar) after each wash. Silk pillowcase to reduce friction. Heat protection spray before any hot-tool styling. Weekly bond-repair mask (Juuce Bond Repair) to keep the treatment layer intact. Clients who follow all six get the advertised duration. Clients who skip most get a fraction."
         },
         {
           heading: "When to Book Your Refresh",

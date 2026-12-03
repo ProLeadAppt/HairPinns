@@ -42,7 +42,7 @@ const post = {
         },
         {
           heading: "A Quick Story: The Most-Common Fix",
-          content: "Composite of several clients I've seen: comes in after a home bleach and box-dye combo, hair orange-banded at the mid-lengths, platinum patches at the front, and brittle texture overall. We don't try to fix it in one visit. Visit one: cut off the worst damage, apply a colour-depositing toner to unify the tone, bond-repair mask. Visit two (4 weeks later): low-lights in the orange bands to restore dimension. Visit three (4 weeks later): final toner and gloss. Cost across all three: around $500 to $700. Cost of the one-visit miracle a different salon quoted: $300 but with the damage doubled. Slower is cheaper and better. Every time."
+          content: "Composite of several clients I've seen: comes in after a home bleach and box-dye combo, hair orange-banded at the mid-lengths, platinum patches at the front, and brittle texture overall. We don't try to fix it in one visit. Visit one: cut off the worst damage, apply a colour-depositing toner to unify the tone, bond-repair mask. Visit two (4 weeks later): low-lights in the orange bands to restore dimension. Visit three (4 weeks later): final [toner and gloss](/blog/permanent-vs-semi-permanent-vs-demi-permanent-vs-gloss). Cost across all three: around $500 to $700. Cost of the one-visit miracle a different salon quoted: $300 but with the damage doubled. Slower is cheaper and better. Every time."
         }
       ],
       productModule: {

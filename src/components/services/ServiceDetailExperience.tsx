@@ -1,4 +1,5 @@
 import { canonicalCommerceHref } from "@/lib/canonicalCommerceHref";
+import { renderInlineLinks } from "@/lib/renderInlineLinks";
 import { Link } from "react-router-dom";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import RelatedContent from "@/components/RelatedContent";
@@ -111,7 +112,7 @@ const ServiceDetailExperience = ({
             <h2 className="mt-4 max-w-[10ch] font-heading text-[clamp(2.5rem,4vw,4.7rem)] font-semibold leading-[0.95] tracking-[-0.045em]">What you’re booking.</h2>
           </header>
           <div>
-            <p className="max-w-[44rem] font-heading text-[clamp(1.55rem,2.8vw,2.55rem)] leading-[1.2] tracking-[-0.025em]">{serviceData.description}</p>
+            <p className="max-w-[44rem] font-heading text-[clamp(1.55rem,2.8vw,2.55rem)] leading-[1.2] tracking-[-0.025em]">{renderInlineLinks(serviceData.description)}</p>
             <div className="mt-12 grid gap-10 border-t border-[hsl(var(--after-hours-plum)/0.3)] pt-10 md:grid-cols-2 md:gap-12">
               <div>
                 <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">Included</h3>
@@ -185,7 +186,7 @@ const ServiceDetailExperience = ({
             <header>
               <p className="after-hours-kicker text-[hsl(var(--hp-ink)/0.74)]">04 / Home care</p>
               <h2 className="mt-4 max-w-[12ch] font-heading text-[clamp(2.4rem,4vw,4.4rem)] font-semibold leading-[0.96] tracking-[-0.045em]">{serviceData.homeCareBundles.title}</h2>
-              {serviceData.homeCareBundles.intro && <p className="mt-6 max-w-sm text-sm leading-6 text-[hsl(var(--hp-ink)/0.76)]">{serviceData.homeCareBundles.intro}</p>}
+              {serviceData.homeCareBundles.intro && <p className="mt-6 max-w-sm text-sm leading-6 text-[hsl(var(--hp-ink)/0.76)]">{renderInlineLinks(serviceData.homeCareBundles.intro)}</p>}
             </header>
             <div className="border-t border-[hsl(var(--after-hours-plum)/0.3)]">
               {serviceData.homeCareBundles.products.map((product, index) => (

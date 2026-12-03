@@ -18,7 +18,7 @@ const post = {
         },
         {
           heading: "Before the Beach or Pool",
-          content: "Two habits make a huge difference. (1) Wet your hair with fresh water before you go in the sea or pool. Hair that's already saturated absorbs less salt or chlorine. (2) Apply a leave-in conditioner or oil to damp hair before going out. This creates a barrier. Juuce Heat Shield or Pure Precious Ends both work, the silicone-lite ones are better than heavy oils because they don't go sticky in sun. Reapply every couple of hours if you're in and out of the water."
+          content: "Two habits make a huge difference. (1) Wet your hair with fresh water before you go in the sea or pool. Hair that's already saturated absorbs less salt or chlorine. (2) Apply a [leave-in conditioner](/blog/when-do-i-use-a-leave-in-conditioner) or oil to damp hair before going out. This creates a barrier. Juuce Heat Shield or Pure Precious Ends both work, the silicone-lite ones are better than heavy oils because they don't go sticky in sun. Reapply every couple of hours if you're in and out of the water."
         },
         {
           heading: "After the Beach or Pool",
