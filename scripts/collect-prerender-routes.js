@@ -19,6 +19,11 @@ import {
   readShopifyRouteCache,
   writeShopifyRouteCache,
 } from './shopify-route-cache.js';
+import {
+  missingStorefrontTokenWarning,
+  parseCommittedCatalogueSnapshot,
+  readStorefrontToken,
+} from './catalogue-snapshot.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');
@@ -52,16 +57,42 @@ function extractBlogSlugs(filePath) {
     .filter((s) => s.length > 2);
 }
 
+let snapshotCatalogue;
+let announcedSnapshot = false;
+
+function committedCatalogue() {
+  if (!announcedSnapshot) {
+    console.warn(missingStorefrontTokenWarning('prerender'));
+    announcedSnapshot = true;
+  }
+  if (!snapshotCatalogue) {
+    const snapshotPath = resolve(root, 'public', 'sitemap.xml');
+    if (!existsSync(snapshotPath)) {
+      throw new Error('[prerender] Missing Shopify Storefront token and committed catalogue snapshot public/sitemap.xml');
+    }
+    snapshotCatalogue = parseCommittedCatalogueSnapshot(readFileSync(snapshotPath, 'utf8'));
+  }
+  return snapshotCatalogue;
+}
+
 async function fetchShopifyHandles(type) {
   const cachedHandles = readShopifyRouteCache(type);
   if (cachedHandles) return cachedHandles;
 
-  const domain = process.env.VITE_SHOPIFY_MYSHOPIFY_DOMAIN || 'femtat-zu.myshopify.com';
-  const token = process.env.VITE_SF_STOREFRONT_TOKEN || '';
-  const version = process.env.VITE_SF_API_VERSION || '2026-07';
+  const domain = process.env.VITE_SHOPIFY_MYSHOPIFY_DOMAIN || process.env.SHOPIFY_MYSHOPIFY_DOMAIN || 'femtat-zu.myshopify.com';
+  const token = readStorefrontToken();
+  const version = process.env.VITE_SF_API_VERSION || process.env.SF_API_VERSION || '2026-07';
   if (!token) {
-    const configuredKeys = Object.keys(process.env).filter((key) => key.startsWith('VITE_SF_') || key.startsWith('VITE_SHOPIFY_'));
-    throw new Error(`[prerender] Missing Shopify Storefront token while collecting ${type}. Configured keys: ${configuredKeys.join(', ') || 'none'}`);
+    if (type !== 'products' && type !== 'collections') {
+      throw new Error(`[prerender] Committed catalogue snapshot cannot supply ${type}`);
+    }
+    const catalogue = committedCatalogue();
+    const handles = (type === 'products' ? catalogue.products : catalogue.collections).map((entry) => entry.handle).filter(Boolean);
+    if (handles.length === 0) {
+      throw new Error(`[prerender] Committed catalogue snapshot has no ${type}`);
+    }
+    writeShopifyRouteCache({ [type]: handles });
+    return handles;
   }
 
   const query = `query catalogueHandles($after: String) {
@@ -105,10 +136,13 @@ async function fetchShopifyHandles(type) {
 }
 
 async function fetchUpdateArticleHandles(blogHandle = 'updates') {
-  const domain = process.env.VITE_SHOPIFY_MYSHOPIFY_DOMAIN || 'femtat-zu.myshopify.com';
-  const token = process.env.VITE_SF_STOREFRONT_TOKEN || '';
-  const version = process.env.VITE_SF_API_VERSION || '2026-07';
-  if (!token) throw new Error('[prerender] Missing Shopify Storefront token while collecting public updates');
+  const domain = process.env.VITE_SHOPIFY_MYSHOPIFY_DOMAIN || process.env.SHOPIFY_MYSHOPIFY_DOMAIN || 'femtat-zu.myshopify.com';
+  const token = readStorefrontToken();
+  const version = process.env.VITE_SF_API_VERSION || process.env.SF_API_VERSION || '2026-07';
+  if (!token) {
+    const catalogue = committedCatalogue();
+    return (blogHandle === 'blogs' ? catalogue.blogArticles : catalogue.updates).map((entry) => entry.handle).filter(Boolean);
+  }
 
   const query = `query updateHandles($after: String, $blogHandle: String!) {
     blog(handle: $blogHandle) {

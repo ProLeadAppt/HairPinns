@@ -1128,6 +1128,10 @@
 # Required for checkout function:
 #   - SHOPIFY_MYSHOPIFY_DOMAIN: Your Shopify store domain (e.g., femtat-zu.myshopify.com)
 #   - SF_STOREFRONT_TOKEN: Your Shopify Storefront API access token
+#   - VITE_SF_STOREFRONT_TOKEN: Same public Storefront token for the client build
+#     Sitemap generation, prerender route collection, variant snapshots and the
+#     client bundle read either name. When neither is set, those build steps
+#     use the committed catalogue snapshot instead of failing.
 #   - SF_API_VERSION: Shopify API version (e.g., 2026-07)
 # Required for signed Shopify catalogue rebuilds:
 #   - SHOPIFY_CATALOG_WEBHOOK_SECRET: Shopify webhook signing secret

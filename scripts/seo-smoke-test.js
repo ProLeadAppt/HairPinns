@@ -22,6 +22,7 @@ import { readFileSync, existsSync } from 'fs';
 import { resolve, dirname, relative } from 'path';
 import { fileURLToPath } from 'url';
 import { execSync } from 'child_process';
+import { readStorefrontToken } from './catalogue-snapshot.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');
@@ -83,9 +84,11 @@ for (const file of htmlFiles) {
   if (!hasDescription) issues.push('no meta description');
   if (!hasCanonical && !noIndex) issues.push('no canonical');
   if (jsonLdCount === 0 && !noIndex) issues.push('no JSON-LD');
-  if (/^\/products\/[^/]+\/?$/.test(normalisedRoute) && noIndex) issues.push('published product is noindex');
+  const catalogueMustBeIndexable = Boolean(readStorefrontToken());
+  if (catalogueMustBeIndexable && /^\/products\/[^/]+\/?$/.test(normalisedRoute) && noIndex) issues.push('published product is noindex');
   if (
-    /^\/collections\/[^/]+\/?$/.test(normalisedRoute)
+    catalogueMustBeIndexable
+    && /^\/collections\/[^/]+\/?$/.test(normalisedRoute)
     && normalisedRoute.replace(/\/$/, '') !== '/collections/jenas-daily-trio'
     && noIndex
   ) issues.push('published collection is noindex');

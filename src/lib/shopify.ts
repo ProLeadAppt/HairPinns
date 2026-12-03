@@ -4,6 +4,7 @@ import {
   excludeRetiredProductEdges,
   isRetiredProductHandle,
 } from "@/config/retiredProducts";
+import { mapAjaxProduct, mapPublicCollection } from "@/lib/publicCatalogue";
 
 const { domain, storefrontToken, apiVersion, storeUrl } = projectConfig.shopify;
 
@@ -19,8 +20,8 @@ function getEndpoint(): string {
     throw new Error("Shopify configuration is missing. Please set VITE_SHOPIFY_MYSHOPIFY_DOMAIN environment variable.");
   }
   if (!storefrontToken) {
-    console.warn("[Shopify] VITE_SF_STOREFRONT_TOKEN environment variable is missing");
-    throw new Error("Shopify configuration is missing. Please set VITE_SF_STOREFRONT_TOKEN environment variable.");
+    console.warn("[Shopify] Storefront token is missing. Checked VITE_SF_STOREFRONT_TOKEN and SF_STOREFRONT_TOKEN.");
+    throw new Error("Shopify configuration is missing. Please set VITE_SF_STOREFRONT_TOKEN or SF_STOREFRONT_TOKEN.");
   }
   if (!apiVersion) {
     console.warn("[Shopify] VITE_SF_API_VERSION environment variable is missing");
@@ -105,9 +106,94 @@ export async function getProductByHandle(handle: string) {
   return loadProductByHandle(handle);
 }
 
+let announcedPublicCatalogue = false;
+
+function announcePublicCatalogue() {
+  if (announcedPublicCatalogue) return;
+  announcedPublicCatalogue = true;
+  console.warn("[Shopify] Warning: Shopify Storefront token is missing. Checked VITE_SF_STOREFRONT_TOKEN and SF_STOREFRONT_TOKEN. Using the public Online Store catalogue.");
+}
+
+let catalogueFallbackPromise = null;
+
+function readCatalogueFallback() {
+  if (typeof window === "undefined") return Promise.resolve(null);
+  if (!catalogueFallbackPromise) {
+    catalogueFallbackPromise = fetch(new URL("/catalogue-fallback.json", window.location.href).toString())
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
+  }
+  return catalogueFallbackPromise;
+}
+
+async function fetchPublicJson(path: string, signal?: AbortSignal) {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= 4; attempt += 1) {
+    if (signal?.aborted) throw signal.reason;
+    try {
+      const response = await fetch(`https://${domain}${path}`, { signal });
+      if (response.status === 404) return null;
+      if (response.ok) return response.json();
+      lastError = new Error(`Public catalogue request failed (${response.status})`);
+      if (response.status !== 429 && response.status < 500) throw lastError;
+    } catch (error) {
+      if (signal?.aborted) throw signal.reason ?? error;
+      lastError = error;
+      if (error instanceof Error && error.message.startsWith('Public catalogue request failed (4') && !error.message.includes('(429)')) {
+        throw error;
+      }
+    }
+    await new Promise((resolveDelay) => setTimeout(resolveDelay, 200 * attempt));
+  }
+  throw lastError instanceof Error ? lastError : new Error('Public catalogue request failed');
+}
+
+async function loadPublicProduct(handle: string, signal?: AbortSignal) {
+  announcePublicCatalogue();
+  const snapshot = await readCatalogueFallback();
+  const cached = snapshot?.products?.[handle];
+  if (cached) {
+    const mapped = mapAjaxProduct(cached);
+    if (mapped?.id) return mapped;
+  }
+  const product = await fetchPublicJson(`/products/${encodeURIComponent(handle)}.js`, signal);
+  if (!product) return null;
+  const mapped = mapAjaxProduct(product);
+  if (!mapped?.id) throw new Error("Shopify returned an invalid product response");
+  return mapped;
+}
+
+async function loadPublicCollection(handle: string) {
+  announcePublicCatalogue();
+  const snapshot = await readCatalogueFallback();
+  const cached = snapshot?.collections?.[handle];
+  if (cached?.collection) return mapPublicCollection(cached.collection, cached.products || []);
+  const meta = await fetchPublicJson(`/collections/${encodeURIComponent(handle)}.json`);
+  if (!meta?.collection) return null;
+  const products = [];
+  for (let page = 1; page <= 20; page += 1) {
+    const payload = await fetchPublicJson(`/collections/${encodeURIComponent(handle)}/products.json?limit=250&page=${page}`);
+    const batch = Array.isArray(payload?.products) ? payload.products : [];
+    products.push(...batch);
+    if (batch.length < 250) break;
+  }
+  return mapPublicCollection(meta.collection, products);
+}
+
 /** Fresh, bounded product reads; null means a confirmed absent/retired product. */
 export async function loadProductByHandle(handle: string, signal?: AbortSignal) {
   if (isRetiredProductHandle(handle)) return null;
+
+  if (!storefrontToken) {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      if (signal?.aborted) throw signal.reason;
+      try {
+        return await loadPublicProduct(handle, signal);
+      } catch (error) {
+        if (signal?.aborted || attempt === 1) throw error;
+      }
+    }
+  }
 
   const query = `
     query getProduct($handle: String!) {
@@ -210,6 +296,15 @@ export async function loadProductByHandle(handle: string, signal?: AbortSignal) 
  * Get collection by handle
  */
 export async function getCollectionByHandle(handle: string) {
+  if (!storefrontToken) {
+    try {
+      return await loadPublicCollection(handle);
+    } catch (error) {
+      console.error(`Failed to fetch collection ${handle}:`, error);
+      return null;
+    }
+  }
+
   const query = `
     query getCollection($handle: String!, $cursor: String) {
       collection(handle: $handle) {

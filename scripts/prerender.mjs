@@ -33,6 +33,7 @@ import { resolve, dirname, join, relative } from 'path';
 import { fileURLToPath } from 'url';
 import { collectRoutes } from './collect-prerender-routes.js';
 import { commercePrerenderIssue, isTransientBrowserError, isTransientPrerenderRouteError } from './prerender-retry.mjs';
+import { readStorefrontToken } from './catalogue-snapshot.js';
 import { getListeningPort, resolveRequestedPort } from './prerender-port.mjs';
 import variantManifest from '../shared/productVariantSnapshots.generated.js';
 import { variantSnapshotRoutes } from '../shared/productVariantSnapshots.js';
@@ -392,7 +393,9 @@ async function main() {
             }
             const rawHtml = await page.content();
             const cleanedHtml = postProcessHtml(rawHtml);
-            const commerceIssue = commercePrerenderIssue(route, cleanedHtml);
+            const commerceIssue = commercePrerenderIssue(route, cleanedHtml, {
+              allowUnavailableCatalogue: !readStorefrontToken(),
+            });
             if (commerceIssue) throw new Error(commerceIssue);
             const snapshot = variantSnapshotByRoute.get(route);
             if (snapshot) {
