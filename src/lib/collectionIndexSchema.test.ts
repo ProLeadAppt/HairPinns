@@ -10,7 +10,8 @@ describe("collection index ItemList", () => {
     expect(schema["@type"]).toBe("ItemList");
     expect(schema.numberOfItems).toBe(expected.size);
     expect(schema.itemListElement.map(item => item.position)).toEqual(Array.from({length: expected.size}, (_, i) => i + 1));
-    expect(new Set(schema.itemListElement.map(item => item.item))).toEqual(expected);
-    expect(schema.itemListElement.every(item => /^https:\/\/hairpinns\.com\/(collections|products)\//.test(item.item) && item.item.endsWith("/"))).toBe(true);
+    expect(new Set(schema.itemListElement.map(item => item.url))).toEqual(expected);
+    expect(schema.itemListElement.every(item => item.item.url === item.url && item.item.name === item.name)).toBe(true);
+    expect(schema.itemListElement.every(item => /^https:\/\/hairpinns\.com\/(collections|products)\//.test(item.url) && item.url.endsWith("/"))).toBe(true);
   });
 });

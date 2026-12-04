@@ -7,6 +7,7 @@ import {
   generateAuthorSchema,
   generateBlogItemListSchema,
   generateBreadcrumbSchema,
+  generateCollectionPageSchema,
   generateEnhancedLocalBusinessSchema,
   generateEnhancedServiceSchema,
   generateFAQPageSchema,
@@ -47,8 +48,8 @@ const issuesIn = (schema: unknown, path = "$"): string[] => {
   if (type === "BreadcrumbList" && "isPartOf" in node) {
     issues.push(`${path} BreadcrumbList carries isPartOf`);
   }
-  if (type === "ListItem" && typeof node.item === "string") {
-    issues.push(`${path} ListItem.item is a bare URL`);
+  if (type === "ListItem" && typeof node.item === "string" && !/^https?:\/\//.test(node.item)) {
+    issues.push(`${path} ListItem.item is not an absolute URL`);
   }
 
   for (const [key, value] of Object.entries(node)) {
@@ -93,6 +94,39 @@ const services = () => buildSchemaGraph([
 ]);
 
 describe("schema.org readable fields", () => {
+  it("keeps collection pages, the store and listing dates on readable types", () => {
+    const collection = generateCollectionPageSchema({
+      name: "QIQI",
+      description: "QIQI hair care.",
+      url: "https://hairpinns.com/collections/qiqi/",
+      items: [{ name: "Qiqi Shampoo", description: "Shampoo", url: "https://hairpinns.com/products/qiqi-shampoo/" }],
+    });
+    const listing = generateWebPageSchema({
+      name: "Hair Care Glossary",
+      description: "Plain-English hair terms.",
+      url: "https://hairpinns.com/glossary/",
+      pageType: "CollectionPage",
+      datePublished: "2026-05-18",
+      dateModified: "2026-12-03",
+    });
+    const breadcrumb = generateBreadcrumbSchema([
+      { name: "Home", url: "https://hairpinns.com/" },
+      { name: "About", url: "https://hairpinns.com/about" },
+    ]);
+
+    expect(collection).not.toHaveProperty("areaServed");
+    expect(issuesIn(collection)).toEqual([]);
+    expect(listing["@type"]).toBe("CollectionPage");
+    expect(listing.dateModified).toBe("2026-12-03");
+    expect(generateStoreSchema().address).toMatchObject({
+      "@type": "PostalAddress",
+      addressLocality: "Bangor",
+      addressCountry: "AU",
+    });
+    expect(breadcrumb.itemListElement[1].item).toBe("https://hairpinns.com/about");
+    expect(issuesIn(breadcrumb)).toEqual([]);
+  });
+
   it("clears the homepage and services graphs of unreadable fields", () => {
     expect(issuesIn(homepage())).toEqual([]);
     expect(issuesIn(services())).toEqual([]);

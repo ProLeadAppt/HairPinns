@@ -18,7 +18,7 @@ describe("metadata generation", () => {
       { maxLength: 120 },
     );
 
-    expect(result.length).toBeGreaterThanOrEqual(90);
+    expect(result.length).toBeGreaterThanOrEqual(110);
     expect(result.length).toBeLessThanOrEqual(120);
     expect(result).not.toMatch(/…/);
     expect(result).not.toMatch(/\s$/);
@@ -30,7 +30,7 @@ describe("metadata generation", () => {
       "Meet Jena, founder and hairdresser at Hair Pinns in Bangor. Behind the chair since 2009, with honest advice on colour, smoothing, cuts, and professional hair care.",
     );
 
-    expect(result.length).toBeGreaterThanOrEqual(90);
+    expect(result.length).toBeGreaterThanOrEqual(110);
     expect(result.length).toBeLessThanOrEqual(155);
     expect(result).not.toMatch(/…/);
     expect(result.endsWith("cuts")).toBe(true);
@@ -64,6 +64,22 @@ describe("metadata generation", () => {
   it("does not append a suffix to already substantial source copy", () => {
     const source = "Jena explains how to protect coloured hair from heat, humidity and daily styling while keeping the routine practical at home.";
     expect(buildMetaDescription(source, { suffix: "Shipped Australia-wide." })).toBe(source);
+  });
+
+  it("strips emoji and long dashes from generated descriptions", () => {
+    const result = buildMetaDescription(
+      "Island Vibes Fade Formula ✨ Gently reduce, fade, or remove your tan with our multi-purpose foam, perfect for correcting imperfections or cleaning unwanted areas.",
+    );
+
+    expect(result).not.toMatch(/✨|\u2014|\u2013/);
+    expect(result.length).toBeGreaterThanOrEqual(110);
+    expect(result.length).toBeLessThanOrEqual(155);
+  });
+
+  it("replaces an em dash inside a description that still fits", () => {
+    expect(
+      buildMetaDescription("Restores elasticity\u2014without adding weight, and leaves hair soft and ready to style at home."),
+    ).toBe("Restores elasticity, without adding weight, and leaves hair soft and ready to style at home.");
   });
 
   it("keeps titles within the configured limit without cutting a word", () => {

@@ -23,6 +23,10 @@ export interface GlossaryTerm {
   category: "treatments" | "colour" | "products" | "techniques" | "care";
 }
 
+/** First glossary publish, and the last content change recorded in the repo. */
+export const GLOSSARY_DATE_PUBLISHED = "2026-05-18";
+export const GLOSSARY_DATE_MODIFIED = "2026-12-03";
+
 export const glossary: GlossaryTerm[] = [
   // --- Treatments ---
   {

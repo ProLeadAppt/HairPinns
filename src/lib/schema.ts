@@ -168,7 +168,7 @@ const PAYMENT_FIELDS = {
   paymentAccepted: ENTITY_REGISTRY.commerce.paymentAccepted.join(', '),
 };
 
-const listItemReference = (url: string, name?: string) => ({
+export const listItemReference = (url: string, name?: string) => ({
   '@type': 'WebPage' as const,
   '@id': url,
   url,
@@ -301,28 +301,19 @@ export const generateLocalBusinessSchema = (pageUrl = BASE_URL) => ({
         name: 'Colour & Blonding',
         itemListElement: [
           {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Full Head Foils',
-              description: 'Precision foiling for bright, defined highlights from root to ends',
-            },
+            '@type': 'Service',
+            name: 'Full Head Foils',
+            description: 'Precision foiling for bright, defined highlights from root to ends',
           },
           {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Full Colour',
-              description: 'All-over colour transformation with professional-grade products',
-            },
+            '@type': 'Service',
+            name: 'Full Colour',
+            description: 'All-over colour transformation with professional-grade products',
           },
           {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Toning & Glossing',
-              description: 'Refresh vibrancy and neutralize unwanted tones',
-            },
+            '@type': 'Service',
+            name: 'Toning & Glossing',
+            description: 'Refresh vibrancy and neutralize unwanted tones',
           },
         ],
       },
@@ -331,20 +322,14 @@ export const generateLocalBusinessSchema = (pageUrl = BASE_URL) => ({
         name: 'Smoothing & Treatments',
         itemListElement: [
           {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Keratin Smoothing',
-              description: 'Reduce frizz and add shine for 3-4 months',
-            },
+            '@type': 'Service',
+            name: 'Keratin Smoothing',
+            description: 'Reduce frizz and add shine for 3-4 months',
           },
           {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Deep Conditioning',
-              description: 'Restore moisture and repair damage',
-            },
+            '@type': 'Service',
+            name: 'Deep Conditioning',
+            description: 'Restore moisture and repair damage',
           },
         ],
       },
@@ -353,20 +338,14 @@ export const generateLocalBusinessSchema = (pageUrl = BASE_URL) => ({
         name: 'Cuts & Styling',
         itemListElement: [
           {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Precision Cut',
-              description: 'Expert cutting tailored to your face shape and hair texture',
-            },
+            '@type': 'Service',
+            name: 'Precision Cut',
+            description: 'Expert cutting tailored to your face shape and hair texture',
           },
           {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Blow-Dry & Styling',
-              description: 'Professional styling for any occasion',
-            },
+            '@type': 'Service',
+            name: 'Blow-Dry & Styling',
+            description: 'Professional styling for any occasion',
           },
         ],
       },
@@ -467,10 +446,13 @@ export const generateWebPageSchema = (data: {
   description: string;
   url: string;
   breadcrumb?: BreadcrumbItem[];
+  pageType?: 'WebPage' | 'CollectionPage';
+  datePublished?: string;
+  dateModified?: string;
 }) => {
   const schema: any = {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
+    '@type': data.pageType ?? 'WebPage',
     name: data.name,
     description: data.description,
     url: data.url,
@@ -481,6 +463,8 @@ export const generateWebPageSchema = (data: {
       url: BASE_URL,
     },
   };
+  if (data.datePublished) schema.datePublished = data.datePublished;
+  if (data.dateModified) schema.dateModified = data.dateModified;
   if (data.breadcrumb && data.breadcrumb.length > 0) {
     schema.breadcrumb = generateBreadcrumbSchema(data.breadcrumb);
   }
@@ -494,7 +478,7 @@ export const generateBreadcrumbSchema = (items: BreadcrumbItem[]) => ({
     '@type': 'ListItem',
     position: index + 1,
     name: item.name,
-    item: listItemReference(item.url, item.name),
+    item: item.url,
   })),
 });
 
@@ -641,6 +625,11 @@ export const generateStoreSchema = () => ({
     'Australia-wide hair care retailer. Picked by Jena since 2009. Free shipping over $150. Juuce, QIQI, Pure, Wet Brush and more. Ships to every state and territory.',
   url: BASE_URL,
   image: LOGO_URL,
+  telephone: SALON_PHONE,
+  address: {
+    '@type': 'PostalAddress',
+    ...SALON_ADDRESS,
+  },
   areaServed: {
     '@type': 'Country',
     name: 'Australia',
@@ -940,11 +929,6 @@ export const generateCollectionPageSchema = (collection: CollectionPageData) => 
     },
   };
 
-  schema.areaServed = {
-    '@type': 'Country',
-    name: 'Australia',
-  };
-
   if (collection.image) {
     schema.image = collection.image;
   }
@@ -1009,12 +993,16 @@ export const generateBlogItemListSchema = (items: Array<{
   description: 'Expert hair care tips and product advice from Jena at Hair Pinns. Salon-quality recommendations for Australian hair. Shipped Australia-wide.',
   url: `${BASE_URL}/blog`,
   numberOfItems: items.length,
-  itemListElement: items.map((item, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    name: item.name,
-    item: listItemReference(item.url.startsWith('http') ? item.url : `${BASE_URL}${item.url.startsWith('/') ? '' : '/'}${item.url}`, item.name),
-  })),
+  itemListElement: items.map((item, index) => {
+    const url = item.url.startsWith('http') ? item.url : `${BASE_URL}${item.url.startsWith('/') ? '' : '/'}${item.url}`;
+    return {
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url,
+      item: listItemReference(url, item.name),
+    };
+  }),
 });
 
 /**

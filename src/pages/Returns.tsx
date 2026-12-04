@@ -3,8 +3,23 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Section from "@/components/design-system/Section";
 import SectionHeader from "@/components/design-system/SectionHeader";
-import { generateBreadcrumbSchema } from "@/lib/schema";
+import { generateBreadcrumbSchema, generateFAQPageSchema } from "@/lib/schema";
 import { BUSINESS_NAP } from "@/config/businessConfig";
+
+const returnFaqs = [
+  {
+    question: "Not happy with your purchase?",
+    answer: "We'll sort it out. Here's how returns work.",
+  },
+  {
+    question: "Changed your mind?",
+    answer: "14-day easy returns on unopened products.",
+  },
+  {
+    question: "Questions?",
+    answer: `Contact us at hairpinns1@gmail.com or ${BUSINESS_NAP.phone.display}.`,
+  },
+];
 
 
 
@@ -22,6 +37,7 @@ const Returns = () => {
             { name: "Policies", url: "https://hairpinns.com/policies" },
             { name: "Returns", url: "https://hairpinns.com/policies/returns" },
           ]),
+          generateFAQPageSchema(returnFaqs),
         ]}
       />
       <Header />

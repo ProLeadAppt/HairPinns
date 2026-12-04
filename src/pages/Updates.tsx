@@ -10,9 +10,25 @@ import {
   publicExcerpt,
   type ShopifyPublicBlog,
 } from "@/lib/shopifyContent";
-import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
+import { generateBreadcrumbSchema, generateWebPageSchema, listItemReference } from "@/lib/schema";
 
 const UPDATES_URL = "https://hairpinns.com/updates";
+/** Page introduced in the repo. Used only when Shopify has not published an article yet. */
+const UPDATES_PAGE_DATE = "2026-11-27";
+
+const listingDates = (publishedAt: string[]) => {
+  const stamps = publishedAt
+    .map((value) => Date.parse(value))
+    .filter((value) => Number.isFinite(value))
+    .sort((left, right) => left - right);
+  if (stamps.length === 0) {
+    return { datePublished: UPDATES_PAGE_DATE, dateModified: UPDATES_PAGE_DATE };
+  }
+  return {
+    datePublished: new Date(stamps[0]).toISOString(),
+    dateModified: new Date(stamps[stamps.length - 1]).toISOString(),
+  };
+};
 
 const formatDate = (value: string) => new Intl.DateTimeFormat("en-AU", {
   day: "numeric",
@@ -43,11 +59,16 @@ const Updates = () => {
   }, []);
 
   const articles = useMemo(() => blog?.articles.nodes ?? [], [blog]);
-  const schemas = useMemo(() => [
+  const schemas = useMemo(() => {
+    const dates = listingDates(articles.map((article) => article.publishedAt));
+    return [
     generateWebPageSchema({
       name: "Updates from Jena | Hair Pinns",
       description: "Read Jena’s public Hair Pinns email editions, salon news, practical hair advice and product updates from her salon in Bangor, NSW.",
       url: UPDATES_URL,
+      pageType: "CollectionPage",
+      datePublished: dates.datePublished,
+      dateModified: dates.dateModified,
     }),
     generateBreadcrumbSchema([
       { name: "Home", url: "https://hairpinns.com/" },
@@ -58,14 +79,19 @@ const Updates = () => {
       "@type": "ItemList",
       name: "Hair Pinns updates",
       numberOfItems: articles.length,
-      itemListElement: articles.map((article, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: article.title,
-        item: UPDATES_URL + "/" + article.handle,
-      })),
+      itemListElement: articles.map((article, index) => {
+        const url = `${UPDATES_URL}/${article.handle}`;
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          name: article.title,
+          url,
+          item: listItemReference(url, article.title),
+        };
+      }),
     }] : []),
-  ], [articles]);
+    ];
+  }, [articles]);
 
   return (
     <div className="editorial-route min-h-screen bg-[hsl(var(--hp-white))] text-[hsl(var(--hp-ink))]">
@@ -122,7 +148,7 @@ const Updates = () => {
             <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
               {articles.map((article, index) => (
                 <article key={article.id} className="flex h-full flex-col border-t border-[hsl(var(--hp-ink)/0.18)] pt-4">
-                  <p className="text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-[hsl(var(--hp-purple))]">{String(index + 1).padStart(2, "0")} / {formatDate(article.publishedAt)}</p>
+                  <p className="text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-[hsl(var(--hp-purple))]">{String(index + 1).padStart(2, "0")} / <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time></p>
                   <h2 className="mt-4 font-heading text-3xl leading-tight">
                     <Link to={"/updates/" + article.handle} className="text-[hsl(var(--hp-ink))] hover:text-[hsl(var(--hp-purple))]">{article.title}</Link>
                   </h2>

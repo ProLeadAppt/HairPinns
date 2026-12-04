@@ -16,6 +16,16 @@ const normalize = (value: string) => value.replace(/\s+/g, " ").trim();
 
 const stripTrailingEllipsis = (value: string) => value.replace(/(?:\s*…)+\s*$/u, "").trim();
 
+/** Meta text only. Product pages keep their full description, including any original punctuation. */
+const tidyDescriptionSource = (value: string) =>
+  normalize(
+    stripTrailingEllipsis(normalize(value))
+      .replace(/\p{Extended_Pictographic}/gu, "")
+      .replace(/[\uFE0F\u200D]/g, "")
+      .replace(/[ \t]*[\u2014\u2013][ \t]*/g, ", ")
+      .replace(/\s+([,.;:!?])/g, "$1"),
+  );
+
 /** A brand suffix may be shortened to the full brand. It is never left half-written. */
 const shortenBrandSegment = (segment: string) => (BRAND_SUFFIX.test(segment) ? BRAND : segment);
 
@@ -79,9 +89,9 @@ const clipDescription = (value: string, maxLength: number, minLength: number) =>
 
 export const buildMetaDescription = (
   source: string,
-  { maxLength = 155, minLength = 90, suffix }: MetaDescriptionOptions = {},
+  { maxLength = 155, minLength = 110, suffix }: MetaDescriptionOptions = {},
 ) => {
-  let description = stripTrailingEllipsis(normalize(source));
+  let description = tidyDescriptionSource(source);
   const normalizedSuffix = suffix ? normalize(suffix) : "";
 
   if (
