@@ -5,6 +5,7 @@ const post = {
     title: "How Long Does Keratin Smoothing Actually Last?",
     seoTitle: "How Long Does a Keratin Treatment Last? | Hair Pinns",
     metaDescription: "How long does a keratin treatment last? Jena breaks it down by treatment type, explains the aftercare that matters most, and when to book your refresh.",
+    draftReview: { approver: "Jena", items: ["Intro first sentences reworded to \"keratin treatment\" (HP-4)", "Quick answer and FAQ replaced with one set of durations (HP-4)", "Removes the unsourced \"cut results by up to 70%\" claim (HP-5)", "Jena to confirm the durations and align the \"What is keratin smoothing?\" FAQ (still says 3-6 months) and the $200 to $450 price line"] },
     excerpt: "A direct answer to how long keratin smoothing lasts, by treatment type, aftercare, and the single biggest factor that determines whether you get 4 weeks or 12.",
     category: "Treatments",
     date: "April 19, 2026",
@@ -12,7 +13,7 @@ const post = {
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-064.jpg?v=1744178553",
     author: "Jena Pinn",
     content: {
-      introduction: "'How long does keratin smoothing last?' is asked before almost every booking. The honest answer: anywhere from 4 weeks to 5 months, it varies more than any other treatment category. Here's what actually controls it, and how to maximise your result.",
+      introduction: "'How long does a keratin treatment last?' is asked before almost every keratin smoothing booking. The honest answer: anywhere from 4 weeks to 5 months, and it varies more than any other treatment category. Here's what actually controls it, and how to maximise your result.",
       sections: [
         {
           heading: "By Treatment Type",
@@ -36,8 +37,8 @@ const post = {
         }
       ],
       quickAnswer: {
-        question: "How long does keratin smoothing last?",
-        answer: "Keratin smoothing lasts 2 months to 5 months depending on treatment type: Straight Up Smoothing 8 to 12 weeks, traditional keratin or QIQI Vega 3 to 4 months, Nanoplasty up to 5 months, and Brazilian Blowout 2 to 3 months. The single biggest factor determining duration is whether you use sulfate-free shampoo, sulfates dissolve the treatment and cut results by up to 70%."
+        question: "How long does a keratin treatment last?",
+        answer: "A keratin treatment lasts about 2 to 5 months, depending on the type: Straight Up Smoothing 8 to 12 weeks, traditional keratin or QIQI Vega 3 to 4 months, Nanoplasty up to 5 months and Brazilian Blowout 2 to 3 months. Aftercare matters most. Sulfate shampoos break the treatment down, so use sulfate-free."
       },
       keyTakeaways: [
         "Straight Up 8 to 12 weeks, QIQI Vega 3 to 4 months, Nanoplasty up to 5 months",
@@ -64,8 +65,8 @@ const post = {
           answer: "Modern formulas don't, the keratin actually adds protein to the hair shaft. The only damage risk is from over-processing, which is why Jena does a strand test before the full service.",
         },
         {
-          question: "How long does keratin smoothing last?",
-          answer: "3 months on fine hair, 6 months on coarse or virgin hair. The treatment grows out with your natural curl, so it doesn't 'end', it gradually returns at the root.",
+          question: "How long does a keratin treatment last?",
+          answer: "A keratin treatment lasts about 2 to 5 months, depending on the type: Straight Up Smoothing 8 to 12 weeks, traditional keratin or QIQI Vega 3 to 4 months, Nanoplasty up to 5 months and Brazilian Blowout 2 to 3 months. Aftercare matters most. Sulfate shampoos break the treatment down, so use sulfate-free.",
         }
       ],
     },

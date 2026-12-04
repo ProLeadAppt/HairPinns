@@ -5,6 +5,7 @@ const post = {
     title: "Permanent vs Semi-Permanent vs Demi-Permanent vs Gloss: A Plain English Guide",
     seoTitle: "Permanent vs Demi vs Semi vs Gloss Colour | Hair Pinns",
     metaDescription: "What is a demi gloss, and how do permanent, semi-permanent and demi-permanent colour differ? Jena explains what each one does and how long it lasts.",
+    draftReview: { approver: "Jena", items: ["5 generic salon FAQs replaced with 3 colour FAQs starting \"What is a demi gloss?\" (HP-7)", "Jena to confirm the definition and the 4 to 8 week figure"] },
     excerpt: "Colour terminology is a mess. Four different types of colour, all do different jobs, all last different amounts of time. Here's the plain English version so you know what you're actually booking.",
     category: "Colour",
     date: "May 12, 2026",
@@ -60,24 +61,16 @@ const post = {
       ],
       faqSection: [
         {
-          question: "Is Hair Pinns a real salon I can visit?",
-          answer: "Yes, Hair Pinns is in Bangor, NSW, and has been at the same location since 2009. You can book online or call for a free 10-minute consultation.",
+          question: "What is a demi gloss?",
+          answer: "A demi gloss is a gloss made with demi-permanent colour. It adds tone and shine on top of your existing colour but cannot lift or lighten it. I use it to tone brassiness, refresh faded colour or blend early greys between appointments, and it usually lasts four to eight weeks.",
         },
         {
-          question: "What services does Hair Pinns offer?",
-          answer: "Cuts, colour, foils, keratin smoothing, QIQI Vega, Nanoplasty, hair extensions, and bridal styling. Jena personally handles all smoothing, extensions, and bridal work.",
+          question: "What is the difference between demi-permanent and semi-permanent colour?",
+          answer: "Demi-permanent uses a low-volume developer, so it can deposit and tone colour and lasts about 20 to 28 washes. Semi-permanent has no developer at all. It only stains the outside of the hair and lasts four to twelve washes. Neither can lift your hair lighter or fully cover greys.",
         },
         {
-          question: "Do you ship products Australia-wide?",
-          answer: "Yes, free shipping on orders over $150, flat $10 under that. Same-day dispatch for orders placed before 1pm AEDT.",
-        },
-        {
-          question: "Can I book a free consultation?",
-          answer: "Yes, every new client gets a free 10-minute consultation, redeemable on the first service. Online booking shows real-time availability.",
-        },
-        {
-          question: "What payment methods do you accept?",
-          answer: "Visa, Mastercard, AmEx, Afterpay (4 interest-free payments), and cash. Afterpay is available on all services and products.",
+          question: "Which hair colour covers grey hair?",
+          answer: "Permanent colour is the only type that fully covers stubborn greys. Demi-permanent can blend grey so it looks softer, but it will not fully cover it. Semi-permanent and gloss do not cover grey. If grey coverage is your main goal, book a permanent colour and ask about a gloss to finish.",
         }
       ],
     },

@@ -1142,3 +1142,11 @@
 #   - SHOPIFY_CATALOG_MAX_BUILDS_PER_RUN: Optional trailing-build cap (default 3)
 # Optional:
 #   - VITE_SHOP_DOMAIN: Your shop domain (e.g., hairpinns.com)
+
+# Preview-only marker for copy waiting on client approval (see DraftReviewNotice).
+# Production builds do not set this, so the marker never shows on the live site.
+[context.deploy-preview.environment]
+  VITE_DRAFT_REVIEW = "1"
+
+[context.branch-deploy.environment]
+  VITE_DRAFT_REVIEW = "1"

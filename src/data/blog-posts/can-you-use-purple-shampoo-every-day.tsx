@@ -5,6 +5,7 @@ const post = {
     title: "Can You Use Purple Shampoo Every Day? What Stylists Say",
     seoTitle: "How Often Should You Use Purple Shampoo? | Hair Pinns",
     metaDescription: "How often should you use purple shampoo? Once or twice a week is enough for most blondes. Jena explains why daily use backfires and the signs of overuse.",
+    draftReview: { approver: "Jena", items: ["H2 renamed to \"How Often Should You Use Purple Shampoo?\" (HP-3)", "New first FAQ: \"How often should you use purple shampoo?\" (HP-3)"] },
     excerpt: "A straight answer on whether daily purple shampoo use is safe, the overuse warning signs, and how often you actually need it.",
     category: "Education",
     date: "April 19, 2026",
@@ -15,7 +16,7 @@ const post = {
       introduction: "'Can I use purple shampoo every day?' is one of the most common blonde-care questions I hear. Short answer: no, you shouldn't, and most people using it daily are making their hair ashy, dull, or damaged without realising it. Here's when to use it, how often, and what to do instead.",
       sections: [
         {
-          heading: "The Short Answer: 1 to 2 Times Per Week Maximum",
+          heading: "How Often Should You Use Purple Shampoo?",
           content: "Use purple shampoo 1 to 2 times per week if you're blonde, platinum, silver, or have cool-toned highlights. Skip it the other wash days and use a regular sulfate-free shampoo. Using it more often doesn't tone hair faster, it over-deposits violet pigment and can turn blonde ashy-grey or even lilac-tinted in extreme cases. Less is more."
         },
         {
@@ -47,6 +48,10 @@ const post = {
         "Use sulfate-free colour-safe shampoo on non-purple wash days"
       ],
       faqSection: [
+        {
+          question: "How often should you use purple shampoo?",
+          answer: "Once or twice a week is enough for most blonde, platinum, silver or cool-toned hair. Use a sulfate-free, colour-safe shampoo on your other wash days. If brass shows up after swimming in a chlorinated pool or straight after a colour appointment, an extra wash that week is fine, then go back to your usual routine.",
+        },
         {
           question: "Can you use purple shampoo every day?",
           answer: "No, once or twice a week is enough. Daily use over-deposits the violet pigment and turns blonde hair lavender or grey. Use it on the days you want extra toning, regular shampoo the rest of the week.",
