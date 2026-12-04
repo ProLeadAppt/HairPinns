@@ -3,6 +3,8 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "can-you-use-purple-shampoo-every-day",
     title: "Can You Use Purple Shampoo Every Day? What Stylists Say",
+    seoTitle: "How Often Should You Use Purple Shampoo? | Hair Pinns",
+    metaDescription: "How often should you use purple shampoo? Once or twice a week is enough for most blondes. Jena explains why daily use backfires and the signs of overuse.",
     excerpt: "A straight answer on whether daily purple shampoo use is safe, the overuse warning signs, and how often you actually need it.",
     category: "Education",
     date: "April 19, 2026",

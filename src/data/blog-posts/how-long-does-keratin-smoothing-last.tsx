@@ -3,6 +3,8 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "how-long-does-keratin-smoothing-last",
     title: "How Long Does Keratin Smoothing Actually Last?",
+    seoTitle: "How Long Does a Keratin Treatment Last? | Hair Pinns",
+    metaDescription: "How long does a keratin treatment last? Jena breaks it down by treatment type, explains the aftercare that matters most, and when to book your refresh.",
     excerpt: "A direct answer to how long keratin smoothing lasts, by treatment type, aftercare, and the single biggest factor that determines whether you get 4 weeks or 12.",
     category: "Treatments",
     date: "April 19, 2026",

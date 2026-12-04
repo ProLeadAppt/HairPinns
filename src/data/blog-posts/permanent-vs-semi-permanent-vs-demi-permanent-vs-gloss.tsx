@@ -3,6 +3,8 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "permanent-vs-semi-permanent-vs-demi-permanent-vs-gloss",
     title: "Permanent vs Semi-Permanent vs Demi-Permanent vs Gloss: A Plain English Guide",
+    seoTitle: "Permanent vs Demi vs Semi vs Gloss Colour | Hair Pinns",
+    metaDescription: "What is a demi gloss, and how do permanent, semi-permanent and demi-permanent colour differ? Jena explains what each one does and how long it lasts.",
     excerpt: "Colour terminology is a mess. Four different types of colour, all do different jobs, all last different amounts of time. Here's the plain English version so you know what you're actually booking.",
     category: "Colour",
     date: "May 12, 2026",
