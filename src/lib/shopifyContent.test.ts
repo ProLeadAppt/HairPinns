@@ -29,6 +29,15 @@ describe("Shopify public content", () => {
     expect(clean).toContain('rel="nofollow noopener noreferrer"');
   });
 
+  it("uses the final AAD leave-in URL instead of the redirecting slash form", () => {
+    const clean = sanitisePublicArticleHtml(
+      '<a href="https://www.aad.org/public/everyday-care/hair-scalp-care/hair/leave-in-conditioner-tips/">Tips</a>',
+    );
+
+    expect(clean).toContain('href="https://www.aad.org/public/everyday-care/hair-scalp-care/hair/leave-in-conditioner-tips"');
+    expect(clean).not.toContain("leave-in-conditioner-tips/");
+  });
+
   it("creates a plain, bounded excerpt when Shopify has no excerpt", () => {
     expect(publicExcerpt("", "<h2>A useful update</h2><p>From Jena &amp; the Hair Pinns team.</p>", 36))
       .toBe("A useful update From Jena & the…");

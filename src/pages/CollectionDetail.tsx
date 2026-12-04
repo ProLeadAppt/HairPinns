@@ -25,7 +25,7 @@ import { buildMetaDescription } from "@/lib/metadata";
 import { generateCollectionPageSchema, generateBreadcrumbSchema, generateFAQPageSchema, generateWebPageSchema } from "@/lib/schema";
 import { getCollectionFAQs } from "@/data/collectionFAQs";
 import SEOHead from "@/components/SEOHead";
-import { shopifyImageWebp } from "@/lib/shopifyImage";
+import { shopifyImage, shopifyImageWebp } from "@/lib/shopifyImage";
 import RelatedContent from "@/components/RelatedContent";
 import { topicsForCollection } from "@/data/topicMap";
 import { mapCollectionProduct } from "@/lib/collectionProduct";
@@ -300,13 +300,13 @@ const CollectionDetail = () => {
     name: collectionTitle,
     description: collectionDescription,
     url: `https://hairpinns.com/collections/${handle}`,
-    image: collection?.image?.url || getOGImage('collection'),
+    image: shopifyImage(collection?.image?.url || getOGImage('collection'), 1200),
     numberOfItems: filteredProducts.length,
     items: filteredProducts.slice(0, 20).map((product) => ({
       name: product.title,
       description: product.description || `${product.title} - Salon-quality hair care product`,
       url: `https://hairpinns.com/products/${product.handle}`,
-      image: product.image,
+      image: product.image ? shopifyImage(product.image, 1200) : undefined,
       price: product.price.toString(),
       currency: product.currency || "AUD",
       availability: product.availability?.schema || "OutOfStock",

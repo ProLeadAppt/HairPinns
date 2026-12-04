@@ -355,7 +355,10 @@ const ProductDetail = () => {
 
   const variantEdges = product?.variants?.edges ?? [];
   const images = (product?.images?.edges ?? []).map((e: any) => e?.node).filter(Boolean);
-  const imageUrls = images.map((img: any) => img?.url).filter(Boolean).map(auditImageUrl);
+  const imageUrls = images
+    .map((img: any) => img?.url)
+    .filter(Boolean)
+    .map((url: string) => auditImageUrl(shopifyImage(url, 1200)));
 
   if (loading) {
     return (
@@ -544,7 +547,7 @@ const ProductDetail = () => {
         title={productSeo?.title ?? `${product.title} | Hair Pinns`}
         description={productDescription}
         canonical={canonicalSiteUrl(`/products/${handle}`)}
-        ogImage={images[0]?.url || getOGImage('product')}
+        ogImage={images[0]?.url ? shopifyImage(images[0].url, 1200) : getOGImage('product')}
         ogType="product"
         hrefLang="en-AU"
         schemaJson={productSchemas}
@@ -594,7 +597,7 @@ const ProductDetail = () => {
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
                     <img
-                      src={currentImg?.url || "/placeholder.svg"}
+                      src={shopifyImage(currentImg?.url || "/placeholder.svg", 1200)}
                       alt={currentImg?.altText || product.title}
                       className="h-full w-full object-contain"
                       width={currentImg?.width || 800}
@@ -679,7 +682,7 @@ const ProductDetail = () => {
                             sizes="200px"
                           />
                           <img
-                            src={image?.url || "/placeholder.svg"}
+                            src={shopifyImage(image?.url || "/placeholder.svg", 320)}
                             alt={image?.altText || `${product.title} ${index + 1}`}
                             className="h-full w-full bg-[hsl(var(--after-hours-cream))] object-contain"
                             width="200"
@@ -897,7 +900,7 @@ const ProductDetail = () => {
                 sizes="90vw"
               />
               <img
-                src={currentImg.url}
+                src={shopifyImage(currentImg.url, 1600)}
                 alt={currentImg.altText || product.title}
                 className="max-w-[90vw] max-h-[90vh] object-contain"
                 loading="lazy"

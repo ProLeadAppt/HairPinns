@@ -1,5 +1,6 @@
 import { canonicalSiteUrl } from "@/config/businessConfig";
 import { SHOP_TAXONOMY } from "@/config/commerceNavigation";
+import { listItemReference } from "@/lib/schema";
 
 /** Actual destinations in the three user-accessible shop browse tabs. */
 export const collectionIndexSchema = () => {
@@ -11,11 +12,15 @@ export const collectionIndexSchema = () => {
     "@type": "ItemList",
     name: "Shop Hair Pinns hair care collections and brands",
     numberOfItems: distinctDestinations.length,
-    itemListElement: distinctDestinations.map((destination, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: destination.name,
-      item: canonicalSiteUrl(destination.href),
-    })),
+    itemListElement: distinctDestinations.map((destination, index) => {
+      const url = canonicalSiteUrl(destination.href);
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        name: destination.name,
+        url,
+        item: listItemReference(url, destination.name),
+      };
+    }),
   };
 };

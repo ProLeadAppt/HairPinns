@@ -30,5 +30,6 @@ describe("collection listing schema", () => {
       "https://hairpinns.com/products/unavailable-pack/",
     ]);
     expect(JSON.stringify(schema)).not.toContain('"offers"');
+    expect(schema).not.toHaveProperty("areaServed");
   });
 });

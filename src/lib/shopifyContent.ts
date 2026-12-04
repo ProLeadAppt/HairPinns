@@ -59,6 +59,13 @@ function sanitiseUrl(value: string, attribute: "href" | "src"): string | null {
     [...parsed.searchParams.keys()].forEach((key) => {
       if (PRIVATE_QUERY_PARAM.test(key)) parsed.searchParams.delete(key);
     });
+    if (
+      attribute === "href" &&
+      parsed.hostname === "www.aad.org" &&
+      parsed.pathname === "/public/everyday-care/hair-scalp-care/hair/leave-in-conditioner-tips/"
+    ) {
+      parsed.pathname = "/public/everyday-care/hair-scalp-care/hair/leave-in-conditioner-tips";
+    }
     return isRelative
       ? `${parsed.pathname}${parsed.search}${parsed.hash}`
       : parsed.toString();

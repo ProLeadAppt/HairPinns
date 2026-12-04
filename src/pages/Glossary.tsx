@@ -10,7 +10,7 @@ import {
   generateDefinedTermSetSchema,
   generateWebPageSchema,
 } from "@/lib/schema";
-import { glossary, type GlossaryTerm } from "@/data/glossary";
+import { GLOSSARY_DATE_MODIFIED, GLOSSARY_DATE_PUBLISHED, glossary, type GlossaryTerm } from "@/data/glossary";
 
 const CATEGORY_LABELS: Record<GlossaryTerm["category"], string> = {
   treatments: "Treatments",
@@ -53,6 +53,9 @@ const Glossary = () => {
     description:
       "Plain-English hair-care glossary, keratin treatments, full head foils, bond repair, toner, sulphate-free, lamellar and more. Defined by Jena at Hair Pinns Bangor.",
     url: "https://hairpinns.com/glossary",
+    pageType: "CollectionPage",
+    datePublished: GLOSSARY_DATE_PUBLISHED,
+    dateModified: GLOSSARY_DATE_MODIFIED,
   });
 
   return (
@@ -81,10 +84,13 @@ const Glossary = () => {
             <h1 className="text-h1 md:text-h1-lg font-heading font-bold text-heading mb-4">
               Hair Care Glossary
             </h1>
-            <p className="text-lg text-muted-foreground mb-10">
+            <p className="text-lg text-muted-foreground mb-3">
               Plain-English definitions of the hair-care terms clients ask about most often.
               Written by Jena at Hair Pinns, where she has worked behind the chair since 2009. If you want the
               honest answer with the trade-offs, you're in the right place.
+            </p>
+            <p className="mb-10 text-sm text-muted-foreground">
+              Updated <time dateTime={GLOSSARY_DATE_MODIFIED}>3 December 2026</time>.
             </p>
 
             {/* Jump links */}
