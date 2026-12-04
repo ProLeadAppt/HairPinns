@@ -73,7 +73,7 @@ const HeroHome = () => (
             className="mt-6 max-w-[36rem] text-[0.94rem] leading-7 sm:mt-8 sm:text-[1.05rem]"
             style={{ color: "hsl(var(--hp-ink))" }}
           >
-            Salon-tested hair care, Christmas gift packs and styling brushes, chosen to make the good hair days easier.
+            Salon-tested hair care, Christmas gift packs and styling brushes. Good hair days start here.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-9 sm:gap-x-7">
