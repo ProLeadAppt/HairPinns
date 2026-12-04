@@ -18,6 +18,7 @@ import AuthorBio from "@/components/blog/AuthorBio";
 import SocialShareBar from "@/components/blog/SocialShareBar";
 import GiftGuideBody from "@/components/blog/GiftGuideBody";
 import QuickAnswer from "@/components/blog/QuickAnswer";
+import DraftReviewNotice from "@/components/blog/DraftReviewNotice";
 import KeyTakeaways from "@/components/blog/KeyTakeaways";
 import { getOGImage } from "@/lib/sitemap";
 import RelatedContent from "@/components/RelatedContent";
@@ -122,6 +123,7 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
       <Header />
 
       <main id="main-content" tabIndex={-1} ref={revealRef as any} data-blog-article="">
+        {post.draftReview && <DraftReviewNotice approver={post.draftReview.approver} items={post.draftReview.items} />}
         <div className="border-b border-[hsl(var(--hp-ink)/0.16)] bg-[hsl(var(--hp-lavender))] px-4 pt-5 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-[78rem]">
             <Breadcrumbs

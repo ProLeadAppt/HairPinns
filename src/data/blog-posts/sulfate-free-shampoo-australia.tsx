@@ -3,6 +3,8 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "sulfate-free-shampoo-australia",
     title: "Sulfate-Free Shampoo Australia: What ‘Sulphate Free’ Really Means",
+    seoTitle: "What Is Sulfate-Free Shampoo? Australian Guide | Hair Pinns",
+    metaDescription: "What does sulfate-free shampoo mean? A plain guide to sulfate-free shampoo in Australia, what to check on the label, and one option Jena has verified.",
     excerpt: "A practical guide to sulfate-free shampoo in Australia, including what to check on the label and one current option verified by Jena.",
     category: "Products",
     date: "September 12, 2026",
@@ -13,7 +15,7 @@ const post = {
       introduction: "Sulfate-free (or sulphate-free) is useful shopping information, but it is not a guarantee that one shampoo will suit every scalp or hair type. I reviewed this guide against current product and manufacturer information so you can compare labels carefully and [ask me before choosing](/contact) if you are unsure.",
       sections: [
         {
-          heading: "What does sulfate-free mean?",
+          heading: "What is sulfate-free shampoo?",
           content: "On hair-care packaging, sulfate-free usually means the formula does not use common sulfate cleansers such as sodium lauryl sulfate (SLS) or sodium laureth sulfate (SLES). It does not mean the shampoo contains no cleansing ingredients, and it does not automatically make one formula better than another. The complete ingredient list and how your hair responds are more useful than the front label alone."
         },
         {
