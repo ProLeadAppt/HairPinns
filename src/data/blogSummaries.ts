@@ -406,8 +406,8 @@ export const blogSummaries: BlogSummary[] = [
   },
   {
     slug: 'sulfate-free-shampoo-australia',
-    title: 'Sulfate-Free Shampoo Australia: What ‘Sulphate Free’ Really Means',
-    excerpt: 'A practical guide to sulfate-free shampoo in Australia, including what to check on the label and one current option verified by Jena.',
+    title: 'Sulfate-Free Shampoo in Australia: How to Choose',
+    excerpt: 'A practical guide to sulfate-free shampoo in Australia, including what to check on the label and two options for different hair needs.',
     category: 'Products',
     date: 'September 12, 2026',
     readTime: '6 min read',
@@ -457,7 +457,7 @@ export const blogSummaries: BlogSummary[] = [
   {
     slug: 'how-much-full-head-foils-cost-sydney',
     title: 'How Much Does a Full Head of Foils Cost in Sydney?',
-    excerpt: "Straight answers on the real price range for full head foils across Sydney, what's included, and when to expect extras.",
+    excerpt: "What affects the cost of full head foils in Sydney, what to ask about toner and hair length, and where to check current Hair Pinns pricing.",
     category: 'Colour',
     date: 'April 19, 2026',
     readTime: '5 min read',

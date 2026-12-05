@@ -2,8 +2,10 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 
 const post = {
     slug: "sulfate-free-shampoo-australia",
-    title: "Sulfate-Free Shampoo Australia: What ‘Sulphate Free’ Really Means",
-    excerpt: "A practical guide to sulfate-free shampoo in Australia, including what to check on the label and one current option verified by Jena.",
+    title: "Sulfate-Free Shampoo in Australia: How to Choose",
+    seoTitle: "Sulphate-Free Shampoo Australia | Hair Pinns",
+    metaDescription: "Compare sulphate-free shampoo for coloured hair and scalp build-up. Read the labels, learn what SLS and SLES mean, and shop Hair Pinns online.",
+    excerpt: "A practical guide to sulfate-free shampoo in Australia, including what to check on the label and two options for different hair needs.",
     category: "Products",
     date: "September 12, 2026",
     readTime: "6 min read",
@@ -21,8 +23,12 @@ const post = {
           content: "People often ask after colour or smoothing services, or when their hair feels dry after washing. Curly and textured hair routines may also favour a different balance of cleansing and conditioning. If you have persistent itching, flaking, eczema or another scalp condition, product advice is not a diagnosis, speak with an appropriate health professional and check the full label before use."
         },
         {
-          heading: "A current option Jena has verified",
-          content: "Aromaganic P’Mint Hair Scalp Renewal Shampoo is currently published and available from Hair Pinns. The manufacturer’s current ingredient list does not list SLS or SLES. It is positioned as a refreshing clarifying shampoo, so choose it for that purpose rather than assuming every sulfate-free formula is interchangeable. Product formulas can change; the bottle you receive remains the final reference."
+          heading: "For scalp build-up: Aromaganic P’Mint",
+          content: "[Aromaganic P’Mint Hair Scalp Renewal Shampoo](/products/aromaganic-pmint-hair-scalp-renewal-shampoo/) is a clarifying option at Hair Pinns. The manufacturer’s current ingredient list does not list SLS or SLES. It is positioned as a refreshing clarifying shampoo, so choose it for that purpose rather than assuming every sulfate-free formula is interchangeable. Product formulas can change; the bottle you receive remains the final reference."
+        },
+        {
+          heading: "For coloured hair: Juuce Radiant Colour",
+          content: "[Juuce describes Radiant Colour Shampoo](https://juucehair.com/products/radiant-colour-shampoo) as sulphate-free and formulated for colour-treated hair. Compare the [shampoo](/products/juuce-radiant-colour-shampoo/) and [matching conditioner](/products/juuce-radiant-colour-conditioner/) at Hair Pinns. If your main goal is colour maintenance, start with our [colour-treated hair shampoo guide](/blog/best-shampoo-colour-treated-hair-australia/). Check the current bottle and any instructions from your stylist."
         },
         {
           heading: "Do not rely on a product category alone",
@@ -38,19 +44,20 @@ const post = {
         }
       ],
       productModule: {
-        title: "A current sulfate-free option",
+        title: "Compare sulphate-free shampoos",
         products: [
-          { name: "Aromaganic P’Mint Hair Scalp Renewal Shampoo", link: "/products/aromaganic-pmint-hair-scalp-renewal-shampoo", description: "Current manufacturer ingredient information does not list SLS or SLES" }
+          { name: "Aromaganic P’Mint Hair Scalp Renewal Shampoo", link: "/products/aromaganic-pmint-hair-scalp-renewal-shampoo", description: "Clarifying shampoo; current manufacturer ingredient information does not list SLS or SLES" },
+          { name: "Juuce Radiant Colour Shampoo", link: "/products/juuce-radiant-colour-shampoo/", description: "Manufacturer describes it as sulphate-free and formulated for coloured hair" }
         ]
       },
       quickAnswer: {
         question: "Which sulfate-free shampoo can I buy from Hair Pinns?",
-        answer: "Aromaganic P’Mint Hair Scalp Renewal Shampoo is the current Hair Pinns option Jena has checked against manufacturer ingredient information. Its current list does not include SLS or SLES. Always check the bottle because formulas can change."
+        answer: "For coloured hair, Juuce Radiant Colour Shampoo is described by its manufacturer as sulphate-free. For scalp build-up, Aromaganic P’Mint Hair Scalp Renewal Shampoo is a clarifying option with no SLS or SLES listed in its manufacturer ingredient information. Check the current label and salon aftercare instructions."
       },
       keyTakeaways: [
         "Sulfate-free usually refers to common sulfate cleansers such as SLS and SLES",
         "The front label is not a substitute for the complete current ingredient list",
-        "Aromaganic P’Mint is the current option verified for this guide",
+        "Compare Juuce for colour care and Aromaganic P’Mint for clarifying",
         "Lather alone does not tell you whether a formula is sulfate-free",
         "Choose shampoo as part of a complete routine, not as an isolated claim"
       ],
@@ -79,8 +86,8 @@ const post = {
     },
     cta: {
       type: "product",
-      productPath: "/products/aromaganic-pmint-hair-scalp-renewal-shampoo",
-      customText: "View the current verified option"
+      productPath: "/products/juuce-radiant-colour-shampoo/",
+      customText: "View Juuce Radiant Colour Shampoo"
     }
   } as const;
 

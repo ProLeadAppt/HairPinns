@@ -13,7 +13,7 @@ const post = {
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-050.jpg?v=1744178399",
     author: "Jena Pinn",
     content: {
-      introduction: "Choosing a hair salon in the Sutherland Shire shouldn't feel like a gamble. After [working behind the chair since 2009](/blog/meet-jena-15-years-sutherland-shire), I've heard many versions of 'my last hairdresser didn't listen.' This guide covers what to look for and what to ask before you book.",
+      introduction: "Choosing a hair salon in the Sutherland Shire shouldn't feel like a gamble. After [working behind the chair since 2009](/blog/meet-jena-15-years-sutherland-shire), I've heard many versions of 'my last hairdresser didn't listen.' Hair Pinns is in Bangor, in Sydney’s Sutherland Shire. This guide covers what to look for and what to ask before you book. If you are choosing between local salons, compare consultation, the work you need and travel from your suburb.",
       sections: [
         {
           heading: "Start With the Consultation, Not the Price List",
@@ -33,7 +33,7 @@ const post = {
         },
         {
           heading: "Location, Parking, and Timing Matter More Than You Think",
-          content: "If a salon is a long drive at 5pm on a Thursday, you will cancel. The useful salon is the one you will keep going to. Hair Pinns is in Bangor, a practical drive from Menai, Illawong, Alfords Point, Sutherland, Miranda and Cronulla. Check live directions. Street parking is at " + BUSINESS_NAP.address.street + ". Wednesday runs 4pm to 9pm and Thursday runs 9am to 9pm. The [Bangor area page](/areas/bangor-2234) and the [suburb directory](/areas) list each local route."
+          content: "If a salon is a long drive at 5pm on a Thursday, you will cancel. The useful salon is the one you will keep going to. Hair Pinns is in Bangor, a practical drive from Menai, Illawong, Alfords Point, Sutherland, Miranda and Cronulla. Check live directions. Street parking is at " + BUSINESS_NAP.address.street + ". Wednesday runs 4pm to 9pm and Thursday runs 9am to 9pm. The [Bangor area page](/areas/bangor-2234/), [Menai area page](/areas/menai-2234/) and [suburb directory](/areas/) list local visit details."
         },
         {
           heading: "Specialties Matter, Not Every Salon Does Every Service Well",
