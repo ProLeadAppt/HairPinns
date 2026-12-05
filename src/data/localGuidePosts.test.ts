@@ -13,8 +13,8 @@ const posts: Record<string, { seoTitle: string; metaDescription: string; areaPat
     areaPath: "/areas/cronulla-2230",
   },
   "best-hair-salon-near-menai.tsx": {
-    seoTitle: "Hair Salon Near Menai: Local Guide | Hair Pinns",
-    metaDescription: "Looking for a hairdresser near Menai? See why Menai locals choose Jena at Hair Pinns in Bangor, 5 mins away with free parking and honest pricing.",
+    seoTitle: "Planning Your Hair Appointment from Menai | Hair Pinns",
+    metaDescription: "Planning a salon visit from Menai? Learn how Jena approaches colour consultations, foils and smoothing at Hair Pinns in Bangor, plus booking tips.",
     areaPath: "/areas/menai-2234",
   },
   "best-hair-salon-near-engadine.tsx": {

@@ -3,8 +3,8 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "best-shampoo-colour-treated-hair-australia",
     title: "Best Shampoo for Colour-Treated Hair in Australia (2026 Guide)",
-    seoTitle: "Best Shampoo for Colour-Treated Hair (AU) | Hair Pinns",
-    metaDescription: "Compare the best shampoos for colour-treated hair in Australia. See what protects colour, how to read labels, and Jena's salon picks at Hair Pinns.",
+    seoTitle: "Best Colour-Safe Shampoo for Coloured Hair | Hair Pinns",
+    metaDescription: "Looking for the best shampoo and conditioner for coloured hair in Australia? Compare Juuce Radiant Colour and learn how to choose a colour-safe routine.",
     excerpt: "A stylist's guide to the best shampoos for colour-treated hair in Australia, what actually keeps colour vibrant, what strips it, and what to buy.",
     category: "Products",
     date: "April 19, 2026",
@@ -12,15 +12,15 @@ const post = {
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-050.jpg?v=1744178399",
     author: "Jena Pinn",
     content: {
-      introduction: "Choosing a shampoo for coloured hair starts with the exact formula, your colour service and how your hair feels between washes. This guide explains what to compare and links to current Hair Pinns products. For advice specific to your colour and routine, [ask Jena](/contact) before adding another product to the bathroom shelf.",
+      introduction: "Choosing a colour-safe shampoo for coloured hair starts with the exact formula, your colour service and how your hair feels between washes. This guide explains what to compare and links to current Hair Pinns products. For advice specific to your colour and routine, [ask Jena](/contact) before adding another product to the bathroom shelf.",
       sections: [
         {
           heading: "Start with colour-care directions and the full formula",
           content: "Check whether the manufacturer recommends the exact shampoo for colour-treated hair, then read the current ingredient list and your salon aftercare instructions. Sulphate-free is one formulation detail, not a guarantee of suitability or a fixed number of extra weeks of colour. Our [sulphate-free shampoo guide](/blog/sulfate-free-shampoo-australia) explains why the complete formula matters."
         },
         {
-          heading: "A current colour-care option: Juuce Radiant Colour",
-          content: "[Juuce describes Radiant Colour Shampoo](https://juucehair.com/products/radiant-colour-shampoo) as a sulphate-free cleanser formulated for colour-treated hair. Hair Pinns currently lists the [shampoo](/products/juuce-radiant-colour-shampoo) and [conditioner](/products/juuce-radiant-colour-conditioner) separately. Open the product pages for current prices and availability rather than relying on a fixed bundle price in an article."
+          heading: "Shampoo and conditioner for coloured hair: Juuce Radiant Colour",
+          content: "[Juuce describes Radiant Colour Shampoo](https://juucehair.com/products/radiant-colour-shampoo) as a sulphate-free cleanser formulated for colour-treated hair. Hair Pinns currently lists the [shampoo](/products/juuce-radiant-colour-shampoo) and [conditioner](/products/juuce-radiant-colour-conditioner) separately. Open the product pages for current prices and availability rather than relying on a fixed bundle price in an article. The shampoo cleanses while the conditioner is a separate conditioning step for the lengths and ends; follow each product’s directions."
         },
         {
           heading: "Match extra cleansing to a real need",
@@ -64,8 +64,8 @@ const post = {
       ],
       faqSection: [
         {
-          question: "What's the best shampoo for colour-treated hair in Australia?",
-          answer: "There is no single best formula for everyone. Juuce Radiant Colour Shampoo is a current colour-care option at Hair Pinns. Match the product to your service, hair condition and aftercare directions.",
+          question: "What's the best shampoo and conditioner for coloured hair?",
+          answer: "There is no single best pair for everyone. Juuce Radiant Colour Shampoo and Conditioner are a matching range for colour-treated hair, sold separately. Match the product to your service, hair condition and aftercare directions.",
         },
         {
           question: "Does sulfate-free shampoo really make colour last longer?",

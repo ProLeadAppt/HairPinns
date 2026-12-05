@@ -57,6 +57,10 @@ const COLLECTION_FAQS: Record<string, FAQItem[]> = {
     { question: "Where can I buy hair care gift packs in Australia?", answer: "Hair Pinns offers hair care gift packs from Juuce and Pure. Shipped Australia-wide with free shipping over $150. Perfect for gifts across Australia." },
     { question: "Do Hair Pinns gift packs ship Australia-wide?", answer: "Yes. Hair Pinns ships gift packs to every state and territory. Free shipping on orders over $150." },
   ],
+  "island-vibes-tanning": [
+    { question: "Which Island Vibes tanning products can I shop at Hair Pinns?", answer: "Compare self-tanning foam, application accessories, Fade Tan Remover and the Glow & Go beach bag. Product pages show the current options and availability." },
+    { question: "Which shades of Island Vibes tanning foam are listed?", answer: "Soft Natural Glow and Deep Banging Bronze are listed. Check the product page for current sizes, availability and application directions." },
+  ],
   "haircare-bundles-gift-sets": [
     { question: "Which Christmas packs are available at Hair Pinns?", answer: "Hair Pinns currently features Juuce Christmas Packs and Pure Christmas Packs. Open each product page to see current variants, price and availability." },
     { question: "Can Hair Pinns bundles and gift sets be ordered online?", answer: "Yes. Products that are currently available to purchase can be added to your bag and checked out online for Australia-wide shipping." },

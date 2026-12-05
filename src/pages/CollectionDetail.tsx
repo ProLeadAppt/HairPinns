@@ -50,7 +50,10 @@ const CollectionDetail = () => {
   const [quickViewHandle, setQuickViewHandle] = useState<string | null>(null);
 
   const collectionTitle = collection?.title || "Collection";
-  const collectionDescription = collection?.description?.trim() || "";
+  const islandVibes = handle === "island-vibes-tanning";
+  const collectionDescription = islandVibes
+    ? "Shop Island Vibes tanning at Hair Pinns: self-tanning foam in Soft Natural Glow and Deep Banging Bronze, application mitts and blending tools, tan remover and beach bags. Compare sizes, shades, current prices and availability on each product page."
+    : collection?.description?.trim() || "";
   const collectionIntroduction = collectionDescription;
 
   // Track GA4 view_item_list when collection loads
@@ -329,14 +332,14 @@ const CollectionDetail = () => {
     ...(faqs.length > 0 ? [generateFAQPageSchema(faqs)] : []),
     webPageSchema,
   ];
-  const metaDescription = buildMetaDescription(collectionDescription || "Browse this hair care collection", {
+  const metaDescription = islandVibes ? "Shop Island Vibes tanning foam, application mitts, blending tools and tan remover at Hair Pinns. Compare current options for Australia-wide delivery." : buildMetaDescription(collectionDescription || "Browse this hair care collection", {
     suffix: "Salon-selected hair care shipped Australia-wide, with free shipping on orders over $150.",
   });
 
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title={`${collectionTitle} | Hair Care Australia | Hair Pinns`}
+        title={islandVibes ? "Island Vibes Self-Tanning Foam & Tools | Hair Pinns" : `${collectionTitle} | Hair Care Australia | Hair Pinns`}
         description={metaDescription}
         canonical={`https://hairpinns.com/collections/${handle}`}
         ogImage={collection?.image?.url || getOGImage('collection')}
