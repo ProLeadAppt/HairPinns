@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { homeFeaturedGuides } from "@/data/homeFeaturedGuides";
 import { comprehensiveFAQs } from "@/data/faqs";
@@ -94,6 +95,15 @@ const services = () => buildSchemaGraph([
 ]);
 
 describe("schema.org readable fields", () => {
+  it("exposes the genuine local logo at a stable crawlable image URL", () => {
+    const logo = readFileSync(new URL("../../public/logo.png", import.meta.url));
+    expect(logo.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+    expect(logo.readUInt32BE(16)).toBeGreaterThanOrEqual(112);
+    expect(logo.readUInt32BE(20)).toBeGreaterThanOrEqual(112);
+    expect(generateOrganizationSchema().logo).toBe("https://hairpinns.com/logo.png");
+    expect(generateStoreSchema().image).toBe("https://hairpinns.com/logo.png");
+    expect(generateEnhancedLocalBusinessSchema().image).toBe("https://hairpinns.com/logo.png");
+  });
   it("keeps collection pages, the store and listing dates on readable types", () => {
     const collection = generateCollectionPageSchema({
       name: "QIQI",

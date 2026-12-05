@@ -37,6 +37,14 @@ describe('specific oversized image URL remediation', () => {
     expect(auditImageUrl(source + '&width=2400')).toBe(source + '&width=1200');
     expect(auditImageUrl('https://example.com/image.jpg')).toBe('https://example.com/image.jpg');
   });
+  it('caps the December Juuce PNG at the measured 800px derivative', () => {
+    const png = 'https://cdn.shopify.com/s/files/1/0691/6079/6341/files/juuce-haircare-product-new-repair-1-minute-restore-and-rebond-treatment-150ml-hair-pinns.png?v=1744178553';
+    expect(auditImageUrl(png)).toBe(png + '&width=800');
+    expect(auditImageUrl(png + '&width=1200')).toBe(png + '&width=800');
+    expect(auditImageUrl(png + '&width=640')).toBe(png + '&width=640');
+    const xml = renderSitemapUrl({loc:'https://hairpinns.com/products/juuce-repair-1-minute-treatment/', changefreq:'weekly', priority:0.8, images:[{url:png}]});
+    expect(xml).toContain(png + '&amp;width=800');
+  });
   it('emits XML-escaped resized image and leaves smaller unrelated images untouched', () => {
     const normal = 'https://cdn.shopify.com/s/files/1/0691/6079/6341/files/other.jpg?v=1';
     const xml = renderSitemapUrl({loc:'https://hairpinns.com/products/pure-colour-angel-conditioner/', changefreq:'weekly', priority:0.8, images:[{url:source},{url:normal}]});
