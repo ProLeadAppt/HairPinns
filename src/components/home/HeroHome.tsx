@@ -26,8 +26,8 @@ const HeroHome = () => (
     className="relative overflow-hidden"
     style={{ background: "hsl(var(--hp-lavender))" }}
   >
-    <div className="grid min-h-[calc(100svh-4rem)] lg:min-h-[calc(100svh-5.25rem)] lg:grid-cols-[minmax(0,47%)_minmax(0,53%)]">
-      <div className="order-2 relative flex items-center px-4 pb-24 pt-8 sm:px-6 sm:py-14 lg:order-1 lg:px-[clamp(3rem,6vw,6.5rem)] lg:py-20">
+    <div className="grid lg:min-h-[min(76svh,48rem)] lg:grid-cols-[minmax(0,47%)_minmax(0,53%)]">
+      <div className="order-2 relative flex items-center px-4 pb-12 pt-8 sm:px-6 sm:py-14 lg:order-1 lg:px-[clamp(3rem,6vw,6.5rem)] lg:py-12">
         <div
           aria-hidden="true"
           className="absolute inset-0 opacity-[0.09]"
@@ -73,8 +73,7 @@ const HeroHome = () => (
             className="mt-6 max-w-[36rem] text-[0.94rem] leading-7 sm:mt-8 sm:text-[1.05rem]"
             style={{ color: "hsl(var(--hp-ink))" }}
           >
-            A short shelf of salon-tested hair care, chosen to make your next
-            routine easier to understand.
+            Salon-tested hair care, Christmas gift packs and styling brushes. Good hair days start here.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-9 sm:gap-x-7">
@@ -110,13 +109,18 @@ const HeroHome = () => (
             </a>
           </div>
 
-          <Link
-            to="/collections/haircare-bundles-gift-sets"
-            className="mt-4 inline-flex min-h-11 items-center border-b border-[hsl(var(--hp-purple)/0.55)] py-2 text-sm font-semibold text-[hsl(var(--hp-purple))] hover:border-[hsl(var(--hp-purple))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--hp-purple))]"
-            data-cta="home-gift-packs"
-          >
-            Christmas & gift packs <span className="ml-2" aria-hidden="true">→</span>
-          </Link>
+          {/* Fast paths for Jena’s December product priorities. */}
+          <div className="mt-5 grid grid-cols-1 gap-1 border-t border-[hsl(var(--hp-lilac))] pt-3 sm:grid-cols-3 sm:gap-3" aria-label="Featured shop picks">
+            {[
+              ["/products/juuce-christmas-tote-pack-hydrate", "Tote bag packs"],
+              ["/products/christmas-packs", "Juuce trios"],
+              ["/collections/hair-tools-brushes", "Brushes"],
+            ].map(([href, label]) => (
+              <Link key={href} to={href} className="inline-flex min-h-11 items-center justify-between gap-2 border-b border-[hsl(var(--hp-lilac))] py-2 text-sm font-semibold text-[hsl(var(--hp-purple))] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--hp-purple))]">
+                {label} <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </div>
 
           <div className="mt-8 flex max-w-md items-center gap-3 border-t border-[hsl(var(--hp-lilac))] pt-5 sm:mt-11 sm:gap-4 sm:pt-6">
             <picture className="shrink-0">
@@ -161,7 +165,7 @@ const HeroHome = () => (
         </div>
       </div>
 
-      <div className="order-1 relative min-h-[38svh] overflow-hidden rounded-bl-[3rem] lg:order-2 lg:min-h-full lg:rounded-bl-[7rem]">
+      <div className="order-1 relative min-h-[31svh] overflow-hidden rounded-bl-[3rem] lg:order-2 lg:min-h-full lg:rounded-bl-[7rem]">
         <picture>
           <source
             media="(max-width: 767px)"
