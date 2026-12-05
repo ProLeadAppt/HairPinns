@@ -8,6 +8,7 @@ const post = {
     excerpt: "A practical guide to sulfate-free shampoo in Australia, including what to check on the label and two options for different hair needs.",
     category: "Products",
     date: "September 12, 2026",
+    updatedDate: "2026-12-05",
     readTime: "6 min read",
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Aromaganics-12.jpg?v=1747030734",
     author: "Jena Pinn",

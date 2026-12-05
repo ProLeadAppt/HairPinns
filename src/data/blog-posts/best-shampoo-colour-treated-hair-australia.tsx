@@ -8,6 +8,7 @@ const post = {
     excerpt: "A stylist's guide to the best shampoos for colour-treated hair in Australia, what actually keeps colour vibrant, what strips it, and what to buy.",
     category: "Products",
     date: "April 19, 2026",
+    updatedDate: "2026-12-05",
     readTime: "6 min read",
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-050.jpg?v=1744178399",
     author: "Jena Pinn",

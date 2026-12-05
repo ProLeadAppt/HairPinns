@@ -123,7 +123,7 @@ import {
 } from '@/config/entityRegistry';
 
 const BASE_URL = ENTITY_REGISTRY.site.url;
-const LOGO_URL = `${BASE_URL}/logo.png`;
+const LOGO_URL = `${BASE_URL.replace(/\/$/, '')}/logo.png`;
 const SALON_ADDRESS = {
   streetAddress: ENTITY_REGISTRY.contact.address.street,
   addressLocality: ENTITY_REGISTRY.contact.address.locality,
@@ -939,9 +939,12 @@ export const generateCollectionPageSchema = (collection: CollectionPageData) => 
       position: index + 1,
       // Collection pages describe a list; merchant offers belong on product pages.
       name: item.name,
-      description: item.description,
       url: item.url,
-      image: item.image,
+      item: {
+        ...listItemReference(item.url, item.name),
+        ...(item.description ? { description: item.description } : {}),
+        ...(item.image ? { image: item.image } : {}),
+      },
     }));
   }
 

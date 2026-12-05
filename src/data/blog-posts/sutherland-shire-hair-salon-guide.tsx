@@ -9,6 +9,7 @@ const post = {
     excerpt: "How to pick a Sutherland Shire hair salon that actually listens. Jena's practical guide to colour, cuts, smoothing, and what makes a useful local salon.",
     category: "Local",
     date: "April 19, 2026",
+    updatedDate: "2026-12-05",
     readTime: "8 min read",
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-050.jpg?v=1744178399",
     author: "Jena Pinn",

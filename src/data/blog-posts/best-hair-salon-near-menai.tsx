@@ -9,6 +9,7 @@ const post = {
     excerpt: "Looking for a hair salon near Menai? Here is the short trip to Hair Pinns in Bangor, and how Jena plans colour, smoothing and cuts one-on-one.",
     category: "Local",
     date: "April 19, 2026",
+    updatedDate: "2026-12-05",
     readTime: "5 min read",
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-120.jpg?v=1747030506",
     author: "Jena Pinn",

@@ -8,6 +8,7 @@ const post = {
     excerpt: "What affects the cost of full head foils in Sydney, what to ask about toner and hair length, and where to check current Hair Pinns pricing.",
     category: "Colour",
     date: "April 19, 2026",
+    updatedDate: "2026-12-05",
     readTime: "5 min read",
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-091.jpg?v=1747026587",
     author: "Jena Pinn",
