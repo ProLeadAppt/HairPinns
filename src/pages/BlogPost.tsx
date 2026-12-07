@@ -257,6 +257,8 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
             </div>
           ))}
 
+          {post.content.closing && <p className="mb-10 leading-8 text-[hsl(var(--hp-ink)/0.78)]">{renderInlineLinks(post.content.closing)}</p>}
+
           {/* Key Takeaways - AI SEO Optimization */}
           {post.content.keyTakeaways && post.content.keyTakeaways.length > 0 && (
             <KeyTakeaways items={post.content.keyTakeaways} />
