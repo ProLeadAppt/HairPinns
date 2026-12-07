@@ -74,6 +74,16 @@ export interface BlogSummary {
 }
 
 export const blogSummaries: BlogSummary[] = [
+  {
+    slug: "summer-hair-care-coloured-hair",
+    title: "How to keep your freshly coloured hair looking good over summer",
+    excerpt: "Keep your fresh colour looking good through Christmas parties, beach days and swimming pools with five simple summer hair care tips.",
+    category: "Seasonal",
+    date: "8 December 2026",
+    readTime: "4 min read",
+    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-120.jpg?v=1747030506",
+    author: "Jena Pinn",
+  },
 {
     slug: "plan-hair-appointment-before-event",
     title: "Planning your hair for Christmas parties and special events",
