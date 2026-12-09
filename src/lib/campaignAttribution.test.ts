@@ -82,6 +82,26 @@ describe('campaign navigation', () => {
     expect(getCampaign(1003)).toEqual({ utm_source: 'facebook', utm_campaign: 'second', landing: '/blog/' });
   });
 
+  it('never persists click IDs in unknown or denied consent, including nested landing', async () => {
+    const { captureCampaign, getCampaign } = await import('./campaignAttribution');
+    const query = '?utm_source=email&gclid=synthetic123&fbclid=synthetic456';
+    captureCampaign(query, 1000, '', '/gift/' + query);
+    expect(getCampaign(1001)).toEqual({ utm_source: 'email', landing: '/gift/?utm_source=email' });
+    expect(sessionStorage.getItem('hp_campaign_v1')).not.toContain('synthetic');
+  });
+
+  it('retains allowed acquisition on navigation and removes identifiers after denial', async () => {
+    let allowed = true;
+    vi.stubGlobal('window', { location: { search: '' }, Shopify: { customerPrivacy: { marketingAllowed: () => allowed } } });
+    const { captureCampaign, getCampaign } = await import('./campaignAttribution');
+    captureCampaign('?utm_source=email&gclid=synthetic123', 1000, 'https://www.google.com/', '/gift/?utm_source=email&gclid=synthetic123');
+    captureCampaign('', 1001, 'https://www.google.com/', '/cart/');
+    expect(getCampaign(1002)).toMatchObject({ utm_source: 'email', gclid: 'synthetic123', landing: '/gift/?utm_source=email&gclid=synthetic123' });
+    allowed = false;
+    expect(getCampaign(1003)).not.toHaveProperty('gclid');
+    expect(sessionStorage.getItem('hp_campaign_v1')).not.toContain('synthetic123');
+  });
+
   it('expires old campaign state and survives corrupt storage', async () => {
     const { captureCampaign, getCampaign } = await import('./campaignAttribution');
     captureCampaign('?utm_source=shopify_email', 1000, '', '/');

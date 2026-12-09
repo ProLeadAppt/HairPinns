@@ -248,6 +248,7 @@ describe("checkout function action contract", () => {
         email: 'person@example.test',
       },
       linker: '1*abc~def',
+      marketingAllowed: true,
     }));
     expect(response.statusCode).toBe(200);
     expect(JSON.parse(fetchSpy.mock.calls[1][1].body).variables.attributes).toEqual([
@@ -263,6 +264,28 @@ describe("checkout function action contract", () => {
     expect(url.searchParams.get('_gl')).toBe('1*abc~def');
     expect(url.searchParams.has('referrer')).toBe(false);
     expect(url.searchParams.has('email')).toBe(false);
+  });
+
+  it.each([undefined, false])('drops click IDs and linker when consent is %s', async (marketingAllowed) => {
+    const cart = { ...shopifyCart, checkoutUrl: shopifyCart.checkoutUrl + '?key=keep&gclid=synthetic123&_gl=1*abc~def' };
+    const fetchSpy = vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(new Response(JSON.stringify({ data: { cart } })))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ data: { cartAttributesUpdate: { cart, userErrors: [] } } })));
+    const response = await handler(eventFor({
+      action: 'checkout', cartId: cart.id, marketingAllowed,
+      campaign: { utm_source: 'email', gclid: 'synthetic123', landing: '/gift/?gclid=synthetic123&utm_source=email' },
+      linker: '1*abc~def',
+    }));
+    expect(response.statusCode).toBe(200);
+    expect(JSON.parse(fetchSpy.mock.calls[1][1].body).variables.attributes).toEqual([
+      { key: 'hp_utm_source', value: 'email' },
+      { key: 'hp_landing', value: '/gift/?utm_source=email' },
+    ]);
+    const url = new URL(JSON.parse(response.body).checkoutUrl);
+    expect(url.searchParams.get('key')).toBe('keep');
+    expect(url.searchParams.get('utm_source')).toBe('email');
+    expect(url.searchParams.has('gclid')).toBe(false);
+    expect(url.searchParams.has('_gl')).toBe(false);
   });
 
   it('preserves campaign on the Buy Now form redirect', async () => {

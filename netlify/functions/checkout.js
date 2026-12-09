@@ -234,6 +234,7 @@ function parseBody(event) {
       lines: (() => { try { return JSON.parse(params.get('lines') || '[]'); } catch { return []; } })(),
       campaign: (() => { try { return JSON.parse(params.get('campaign') || '{}'); } catch { return {}; } })(),
       linker: params.get('linker') || undefined,
+      marketingAllowed: params.get('marketingAllowed') === 'true',
     };
   }
   try {
@@ -273,11 +274,15 @@ function validateUpdateLines(lines) {
   }
 }
 
-async function attachCampaign(cart, campaign) {
-  const incoming = campaignAttributes(campaign);
-  if (!incoming.length) return cart;
+async function attachCampaign(cart, campaign, marketingAllowed) {
   const existing = cart.attributes || [];
   const stored = existing.filter(({ key }) => isAttributionAttribute(key));
+  let incoming = campaignAttributes(campaign);
+  // Revoked/unknown permission must also clean attribution already on an existing bag.
+  if (!incoming.length && !marketingAllowed && stored.length) {
+    const storedCampaign = Object.fromEntries(stored.map(({ key, value }) => [key.slice(3), value]));
+    incoming = campaignAttributes(sanitiseCampaign(storedCampaign, false));
+  } else if (!incoming.length) return cart;
   if (incoming.length === stored.length && incoming.every(({ key, value }) => stored.some((entry) => entry.key === key && entry.value === value))) return cart;
   try {
     const data = await fetchShopify(
@@ -298,9 +303,9 @@ async function attachCampaign(cart, campaign) {
   }
 }
 
-function responseForCart(cart, campaign = {}, linker = '') {
+function responseForCart(cart, campaign = {}, linker = '', marketingAllowed = false) {
   if (!cart?.id) throw new CheckoutError('Shopify returned an incomplete bag.', 502, 'INVALID_CART_RESPONSE');
-  const checkoutUrl = checkoutWithCampaign(ensureShopifyCheckoutUrl(cart.checkoutUrl), campaign, sanitiseLinker(linker));
+  const checkoutUrl = checkoutWithCampaign(ensureShopifyCheckoutUrl(cart.checkoutUrl), campaign, sanitiseLinker(linker), marketingAllowed);
   const snapshot = { ...cart, checkoutUrl: checkoutUrl || cart.checkoutUrl || '' };
   return {
     cart: snapshot,
@@ -319,8 +324,9 @@ export const handler = async (event) => {
 
   try {
     const body = parseBody(event);
-    const campaign = sanitiseCampaign(body.campaign);
-    const linker = sanitiseLinker(body.linker);
+    const marketingAllowed = body.marketingAllowed === true;
+    const campaign = sanitiseCampaign(body.campaign, marketingAllowed);
+    const linker = marketingAllowed ? sanitiseLinker(body.linker) : '';
     const action = inferLegacyAction(body);
     if (!['get', 'add', 'update', 'remove', 'checkout'].includes(action)) {
       throw new CheckoutError('Action must be get, add, update, remove or checkout.', 400, 'INVALID_ACTION');
@@ -361,8 +367,8 @@ export const handler = async (event) => {
         : await cartGet(cartId);
     }
 
-    if (action === 'add' || action === 'checkout') cart = await attachCampaign(cart, campaign);
-    const result = responseForCart(cart, campaign, linker);
+    if (action === 'add' || action === 'checkout') cart = await attachCampaign(cart, campaign, marketingAllowed);
+    const result = responseForCart(cart, campaign, linker, marketingAllowed);
     if (event.queryStringParameters?.redirect === 'true') {
       if (!result.checkoutUrl) {
         throw new CheckoutError('Checkout is temporarily unavailable.', 502, 'CHECKOUT_URL_MISSING');

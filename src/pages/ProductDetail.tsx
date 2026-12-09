@@ -25,6 +25,7 @@ import RelatedContent from "@/components/RelatedContent";
 import { topicsForCollection } from "@/data/topicMap";
 import { addCartLines } from "@/lib/cartApi";
 import { getCampaign } from '@/lib/campaignAttribution';
+import { marketingAttributionAllowed } from '@/lib/attributionConsent';
 import { readCheckoutLinker } from '@/lib/checkout';
 import { productIdentifiers } from '@/lib/productIdentifiers';
 import { canonicalSiteUrl } from '@/config/businessConfig';
@@ -315,14 +316,21 @@ const ProductDetail = () => {
       linesInput.value = JSON.stringify([{ merchandiseId: activeVariantId, quantity: 1 }]);
       form.appendChild(linesInput);
 
+      const linker = await readCheckoutLinker();
+      const allowed = marketingAttributionAllowed();
       const campaignInput = document.createElement('input');
       campaignInput.type = 'hidden';
       campaignInput.name = 'campaign';
       campaignInput.value = JSON.stringify(getCampaign());
       form.appendChild(campaignInput);
 
-      const linker = await readCheckoutLinker();
-      if (linker) {
+      const permissionInput = document.createElement('input');
+      permissionInput.type = 'hidden';
+      permissionInput.name = 'marketingAllowed';
+      permissionInput.value = String(allowed);
+      form.appendChild(permissionInput);
+
+      if (linker && allowed) {
         const linkerInput = document.createElement('input');
         linkerInput.type = 'hidden';
         linkerInput.name = 'linker';
