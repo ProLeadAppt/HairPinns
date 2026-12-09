@@ -75,6 +75,16 @@ export interface BlogSummary {
 
 export const blogSummaries: BlogSummary[] = [
   {
+    slug: "christmas-hair-gifts-by-budget",
+    title: "Christmas hair gifts for four different budgets",
+    excerpt: "Four useful Christmas hair gifts from the Hair Pinns salon shelf, from little stocking fillers to styling brushes and Juuce gift packs.",
+    category: "Seasonal",
+    date: "10 December 2026",
+    readTime: "3 min read",
+    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/20868.jpg?v=1795215641",
+    author: "Jena Pinn",
+  },
+  {
     slug: "summer-hair-care-coloured-hair",
     title: "How to keep your freshly coloured hair looking good over summer",
     excerpt: "Keep your fresh colour looking good through Christmas parties, beach days and swimming pools with five simple summer hair care tips.",
