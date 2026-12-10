@@ -54,7 +54,7 @@ export function straightUpFacts(): QuickFacts {
       { label: "Time", value: "About 2 hours" },
       { label: "How it wears", value: "It simply grows out. Most clients redo it every 6 to 9 months. Some go longer." },
       { label: "Hair", value: "Fine on all hair types. On curly hair it can tame frizz and keep the curl." },
-      { label: "Age", value: "QIQI ProCtrl is not for under 16s. Contact Jena first for teens." },
+      { label: "Age", value: "Suitable for all ages, including kids." },
     ],
     bookHref: BOOK_URL,
     messageHref: BUSINESS_NAP.phone.sms,

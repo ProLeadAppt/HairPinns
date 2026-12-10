@@ -233,33 +233,33 @@ export const serviceDetailData: ServiceCategoryData[] = [
       {
         slug: "straight-up-smoothing-teens",
         title: "Straight Up Smoothing for Teens",
-        tagline: "From A$289. Contact Jena first if the client is under 16",
-        quickAnswer: "Teen Straight Up is from A$289 and takes about 2 hours. It is fine on all hair types. QIQI ProCtrl is not for under 16s, so contact Jena before booking.",
+        tagline: "From A$289. Suitable for all ages, including kids.",
+        quickAnswer: "This listing is from A$289 and takes about 2 hours. Straight Up is suitable for all ages, including kids, and it is fine on all hair types.",
         duration: "about 2 hours",
         price: "A$ 289",
-        description: "Teen Straight Up is from A$289 and takes about 2 hours. It is fine on all hair types, and on curly hair it can tame the frizz and keep the curl. QIQI ProCtrl is not for under 16s, so contact Jena before booking.",
-        metaDescription: "Considering teen smoothing in Bangor? Confirm age eligibility, hair condition and the exact treatment with Jena before booking at Hair Pinns.",
+        description: "This listing is from A$289 and takes about 2 hours. Straight Up is suitable for all ages, including kids. It is fine on all hair types, and on curly hair it can tame the frizz and keep the curl.",
+        metaDescription: "Straight Up Smoothing from A$289 in Bangor. Suitable for all ages, including kids. About 2 hours at Hair Pinns.",
         whatsIncluded: [
-          "Teen-friendly consultation",
-          "Treatment after the age check is confirmed",
+          "A consultation before treatment",
+          "The treatment, applied to the finish you want",
           "Heat-activated sealing process",
           "Professional styling",
           "Take-home maintenance mask",
           "Tips for easy at-home care"
         ],
         whoItsFor: [
-          "Older teens whose age meets the selected product requirements",
-          "All hair types, once the age check is met",
+          "All ages, including kids",
+          "All hair types",
           "Families wanting to discuss styling options before booking"
         ],
         process: [
           {
             step: "Friendly Consultation",
-            description: "Confirm age eligibility, previous treatments and the desired finish before deciding whether to proceed."
+            description: "We talk about the finish you want and any previous treatments before we start."
           },
           {
             step: "Treatment Time",
-            description: "Once the age check is met, the selected formula is applied according to its instructions."
+            description: "The selected formula is applied according to its instructions."
           },
           {
             step: "Style & Go",
@@ -268,18 +268,18 @@ export const serviceDetailData: ServiceCategoryData[] = [
         ],
         benefits: [
           "An individual consultation before treatment",
-          "An age check. QIQI ProCtrl is not for under 16s",
+          "Suitable for all ages, including kids",
           "A discussion of styling goals",
           "Product-specific aftercare guidance"
         ],
         faqs: [
           {
             question: "Is this treatment suitable for every teenager?",
-            answer: "It is fine on all hair types. QIQI ProCtrl is not for under 16s. Contact Jena before booking a teen. The price is from A$289 and the visit is about 2 hours."
+            answer: "Yes. Straight Up is suitable for all ages, including kids. It is fine on all hair types. The price is from A$289 and the visit is about 2 hours."
           },
           {
             question: "Can you guarantee it will not damage hair?",
-            answer: "Jena has not published a damage guarantee. The treatment is fine on all hair types. QIQI ProCtrl is not for under 16s."
+            answer: "Jena has not published a damage guarantee. The treatment is fine on all hair types, and it is suitable for all ages, including kids."
           },
           {
             question: "When should we book before a formal?",

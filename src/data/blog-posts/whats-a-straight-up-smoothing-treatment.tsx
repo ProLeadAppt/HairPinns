@@ -39,12 +39,12 @@ const post = {
       },
       {
         heading: "Hair types",
-        content: "It is fine on all hair types. On curly hair it can tame the frizz and keep the curl.\n\nFor teens, contact me first. QIQI ProCtrl is not for under 16s.",
+        content: "It is fine on all hair types. On curly hair it can tame the frizz and keep the curl. It is suitable for all ages, including kids.",
         bullets: [
           "Fine on all hair types",
           "On curly hair it can tame frizz and keep the curl",
           "It simply grows out, with no harsh regrowth line",
-          "Under 16s are not booked for QIQI ProCtrl",
+          "Suitable for all ages, including kids",
         ],
       },
       {
@@ -92,7 +92,7 @@ const post = {
       },
       {
         question: "Is smoothing suitable for everyone?",
-        answer: "Yes. It is fine on all hair types. On curly hair it can tame the frizz and keep the curl. QIQI ProCtrl is not for under 16s.",
+        answer: "Yes. It is fine on all hair types. On curly hair it can tame the frizz and keep the curl. It is suitable for all ages, including kids.",
       },
       {
         question: "Will my hair be completely straight?",

@@ -67,7 +67,7 @@ export const serviceCategories: ServiceCategory[] = [
           title: "Straight Up Smoothing for Teens",
           duration: "about 2 hours",
           serviceCount: "2 services",
-          description: "From A$289, about 2 hours. Fine on all hair types. QIQI ProCtrl is not for under 16s, so contact Jena before booking.",
+          description: "From A$289, about 2 hours. Fine on all hair types. Suitable for all ages, including kids.",
           price: "A$ 289"
         }
       ]

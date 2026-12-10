@@ -76,7 +76,7 @@ const post = {
         "heading": "Prefer a salon gift card?",
         "content": "Fresha gift cards can be used in the salon on services or products. They expire after 3 years.",
         "label": "Salon gift cards",
-        "href": "/products/hair-pinns-gift-card"
+        "href": "/booking"
       }
     ],
     "closing": "One useful job off the list. Start with the gift options and choose something that makes sense for them."
