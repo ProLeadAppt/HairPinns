@@ -8,7 +8,8 @@ const post = {
     category: "Salon",
     date: "August 12, 2025",
     readTime: "2 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-043.jpg?v=1744250210",
+    image: "/blog-images/salon-interior-1200.webp",
+    imageAlt: "The Hair Pinns salon in Bangor, with chairs, basins and the product wall",
     author: "Jena Pinn",
     content: {
       introduction: "If you landed here looking for a sauna at Hair Pinns, there is not one to book. Jena does not claim that a sauna boosts hair, skin, or glow.",

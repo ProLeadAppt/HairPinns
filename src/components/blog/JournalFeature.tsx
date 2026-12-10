@@ -8,15 +8,14 @@ import { shopifyImage, shopifyImageWebp } from "@/lib/shopifyImage";
 export default function JournalFeature({ post }: { post: BlogSummary }) {
   const topic = topicForPost(post.slug);
   const held = isHeldClientPhoto(post.image);
+  const showPhoto = Boolean(post.image) && !held;
   const alt = post.imageAlt || post.title;
 
   return (
     <article className="grid items-end gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-12">
       <Link to={`/blog/${post.slug}`} className="block text-[hsl(var(--hp-ink))] no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[hsl(var(--hp-purple))]">
         <div className="overflow-hidden bg-[hsl(var(--hp-lilac))]">
-          {held ? (
-            <div className="flex aspect-[4/5] items-end p-6 font-heading text-3xl sm:aspect-[4/3]">Hair Pinns</div>
-          ) : (
+          {showPhoto ? (
             <picture>
               <source
                 type="image/webp"
@@ -34,6 +33,8 @@ export default function JournalFeature({ post }: { post: BlogSummary }) {
                 className="aspect-[4/5] w-full object-cover sm:aspect-[4/3]"
               />
             </picture>
+          ) : (
+            <div className="flex aspect-[4/5] items-end bg-[hsl(var(--hp-lilac))] p-6 font-heading text-3xl text-[hsl(var(--hp-ink))] sm:aspect-[4/3]" role="img" aria-label={alt}>Hair Pinns</div>
           )}
         </div>
       </Link>

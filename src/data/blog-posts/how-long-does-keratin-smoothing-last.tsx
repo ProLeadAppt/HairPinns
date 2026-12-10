@@ -7,7 +7,8 @@ const post = {
     category: "Treatments",
     date: "April 19, 2026",
     readTime: "4 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-064.jpg?v=1744178553",
+    image: "/blog-images/straight-up-after-1200.webp",
+  imageAlt: "Long brunette hair from behind after Straight Up smoothing at Hair Pinns",
     author: "Jena Pinn",
     content: {
       introduction: "For Straight Up at Hair Pinns, it simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. On curly hair it can tame the frizz and keep the curl.",

@@ -996,7 +996,7 @@ export const generateBlogItemListSchema = (items: Array<{
 }>) => ({
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'Hair Care Tips & Product Advice | Hair Pinns Blog',
+  name: 'Advice from Jena | Hair Pinns Blog',
   description: 'Expert hair care tips and product advice from Jena at Hair Pinns. Salon-quality recommendations for Australian hair. Shipped Australia-wide.',
   url: `${BASE_URL}/blog`,
   numberOfItems: items.length,

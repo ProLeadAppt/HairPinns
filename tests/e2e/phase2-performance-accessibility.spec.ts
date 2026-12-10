@@ -612,7 +612,7 @@ test('journal search finds advice by topic and recovers from no results', async 
   await expect(page.getByRole('heading', { name: /Nothing found for/ })).toBeVisible();
   await page.getByRole('button', { name: 'Clear search and filters' }).click();
   await expect(search).toHaveValue('');
-  await expect(page.getByRole('heading', { name: 'Hair advice from Jena' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Advice from Jena' })).toBeVisible();
 });
 
 test('refreshed sulfate-free guide uses current verified product evidence', async ({ page }) => {

@@ -7,7 +7,8 @@ const post = {
     category: "Colour",
     date: "April 19, 2026",
     readTime: "9 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Aromaganics-1.jpg?v=1746879807",
+    image: "/blog-images/foils-1200.webp",
+  imageAlt: "Long blonde hair from behind after a foils package at Hair Pinns",
     author: "Jena Pinn",
     content: {
       introduction: "After [working behind the chair since 2009](/blog/meet-jena-15-years-sutherland-shire), these are seven hair-colouring mistakes I see regularly, including at-home colour and unsuitable advice found online. Here is what they are and how to reduce the risk.",

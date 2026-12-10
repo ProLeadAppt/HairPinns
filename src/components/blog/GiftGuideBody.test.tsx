@@ -30,6 +30,7 @@ describe('scoped Christmas gift guide', () => {
     expect(post.layout).toBe('gift-guide');
     expect(template).toContain('post.layout === "gift-guide"');
     expect(template).toContain('{isGiftGuide ? <GiftGuideBody');
-    expect(template).toContain('{index === 4 && <LeadMagnetBox />}'); // legacy branch retained
+    expect(template).not.toContain("LeadMagnetBox");
+    expect(template).toContain("<RelatedPosts");
   });
 });

@@ -1,11 +1,8 @@
 import smoothingImage from "@/assets/blog/straight-up-after-1200.webp";
-import colourImage from "@/assets/blog/lamellar-vitality-range.webp";
 import everydayImage from "@/assets/images/Juuce-038.webp";
 import repairImage from "@/assets/blog/heat-protection-products.webp";
 import seasonsImage from "@/assets/blog/hydration-bundle.webp";
-import eventsImage from "@/assets/blog/welcome-hero-1280w.webp";
 import giftsImage from "@/assets/blog/wet-brush-collection.webp";
-import salonImage from "@/assets/blog/infrared-sauna-room.webp";
 
 export type BlogTopicSlug = "smoothing" | "colour" | "everyday" | "repair" | "seasons" | "kids-events" | "gifts-products" | "salon";
 
@@ -60,8 +57,8 @@ export const blogTopics: BlogTopic[] = [
     description: "Colour, foils, toning and looking after coloured hair.",
     blurb: "Foils, toners and how to keep coloured hair looking like it did in the chair.",
     serviceHub: {"label":"Colour packages","href":"/services/colouring-packages/mid-length-colour-package"},
-    image: colourImage,
-    imageAlt: "Lamellar vitality hair care products for coloured hair",
+    image: "/blog-images/long-blonde-1200.webp",
+    imageAlt: "Long blonde hair from behind in the Hair Pinns salon chair",
     keywords: ["colour","blonde","foils","toner","highlights"],
     slugs: [
         "coloured-hair-care-routine",
@@ -139,8 +136,8 @@ export const blogTopics: BlogTopic[] = [
     description: "Formals, parties, kids' hair and planning ahead.",
     blurb: "Formals, parties and how to plan the appointment before the day.",
     serviceHub: {"label":"Kids formal hair","href":"/services/kids-formal/high-school-formal-hairstyle"},
-    image: eventsImage,
-    imageAlt: "Jena Pinn, owner of Hair Pinns",
+    image: "/blog-images/blonde-bun-1200.webp",
+    imageAlt: "A blonde formal bun from the side, done in the Hair Pinns chair",
     keywords: ["formal","kids","event","party","school"],
     slugs: [
         "school-formal-hair-trends-2026",
@@ -175,8 +172,8 @@ export const blogTopics: BlogTopic[] = [
     description: "About Jena, the Bangor salon, extensions and your local area.",
     blurb: "The Bangor salon, extensions and finding Hair Pinns from nearby suburbs.",
     serviceHub: {"label":"Salon services","href":"/services"},
-    image: salonImage,
-    imageAlt: "Infrared sauna room at Hair Pinns in Bangor",
+    image: "/blog-images/salon-interior-1200.webp",
+    imageAlt: "The Hair Pinns salon in Bangor, with chairs, basins and the product wall",
     keywords: ["bangor","salon","jena","extensions","sauna"],
     slugs: [
         "meet-jena-15-years-sutherland-shire",

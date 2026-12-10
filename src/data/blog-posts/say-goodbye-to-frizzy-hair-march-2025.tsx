@@ -7,7 +7,8 @@ const post = {
     category: "Treatments",
     date: "March 21, 2025",
     readTime: "4 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-050.jpg?v=1744178399",
+    image: "/blog-images/straight-up-after-1200.webp",
+  imageAlt: "Long brunette hair from behind after Straight Up smoothing at Hair Pinns",
     author: "Jena Pinn",
     content: {
       introduction: "Frizz can be frustrating, especially when the weather changes before you've even left the house. A smoothing treatment might make styling easier, but the right choice depends on your hair history and the finish you want. Have a chat with me before you book so we can work that out together.",

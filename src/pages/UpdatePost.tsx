@@ -115,7 +115,7 @@ const UpdatePost = ({ blogHandle = "updates", basePath = "/updates" }: { blogHan
     }),
     generateBreadcrumbSchema([
       { name: "Home", url: "https://hairpinns.com/" },
-      { name: basePath === "/blog" ? "Hair advice" : sectionLabel, url: "https://hairpinns.com" + basePath },
+      { name: basePath === "/blog" ? "Advice" : sectionLabel, url: "https://hairpinns.com" + basePath },
       ...(topic ? [{ name: topic.title, url: `https://hairpinns.com/blog/topic/${topic.slug}` }] : []),
       { name: article.title, url: canonical },
     ]),
@@ -175,7 +175,7 @@ const UpdatePost = ({ blogHandle = "updates", basePath = "/updates" }: { blogHan
       <Header />
       <div className="border-b border-[hsl(var(--hp-ink)/0.14)] bg-[hsl(var(--hp-lavender))] px-4 pt-5 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[78rem]">
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: basePath === "/blog" ? "Hair advice" : sectionLabel, href: basePath }, ...(topic ? [{ label: topic.title, href: `/blog/topic/${topic.slug}` }] : []), { label: article.title }]} variant="dark" />
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: basePath === "/blog" ? "Advice" : sectionLabel, href: basePath }, ...(topic ? [{ label: topic.title, href: `/blog/topic/${topic.slug}` }] : []), { label: article.title }]} variant="dark" />
         </div>
       </div>
       <main id="main-content" tabIndex={-1} data-public-update="">

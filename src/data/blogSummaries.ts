@@ -2,12 +2,7 @@ import straightUpAfter from "@/assets/blog/straight-up-after-1200.webp";
 import blogImg01 from "@/assets/images/Juuce-091.webp";
 import blogImg02 from "@/assets/blog/jena-products.webp";
 import blogImg03 from "@/assets/blog/lamellar-vitality-range.webp";
-import blogImg04 from "@/assets/images/brunette-woman-getting-her-hair-washed.webp";
-import blogImg05 from "@/assets/blog/infrared-sauna-room.webp";
 import blogImg06 from "@/assets/blog/heat-protection-lifestyle.webp";
-import blogImg07 from "@/assets/images/hair.pinns_1773039624_3848857784473839298_2244281067.avif";
-import blogImg09 from "@/assets/blog/shampoo-replacement-hero-1280w.webp";
-import blogImg10 from "@/assets/blog/infrared-sauna-experience.webp";
 import blogImg11 from "@/assets/blog/hot-towel-treatment.webp";
 import blogImg12 from "@/assets/blog/qiqi-bare-repair-oil.webp";
 import blogImg13 from "@/assets/blog/pure-precious-ends.webp";
@@ -16,29 +11,18 @@ import blogImg15 from "@/assets/blog/wet-brush-collection.webp";
 import blogImg17 from "@/assets/blog/hydration-bundle.webp";
 
 import blogImg19 from "@/assets/images/hair.pinns_1765910087_3789049150835962518_2244281067.avif";
-import blogImg20 from "@/assets/blog/winter-hair-care.webp";
 import blogImg21 from "@/assets/blog/lamellar-vitality-pack.webp";
 import blogImg22 from "@/assets/blog/heat-protection-products.webp";
 import blogImg23 from "@/assets/blog/wet-brush-glitter.webp";
-import blogImg24 from "@/assets/blog/juuce-quiz-hero-1280w.webp";
-import blogImg25 from "@/assets/blog/infrared-sauna-interior.webp";
 import blogImg26 from "@/assets/images/hair.pinns_1773312619_3851143514822403759_2244281067.avif";
 import blogImg27 from "@/assets/images/hair.pinns_1772527977_3844564344104815559_2244281067.avif";
 import blogImg28 from "@/assets/images/jena-headshot.webp";
-import blogImg29 from "@/assets/images/hair.pinns_1764061240_3773541646932413211_2244281067.avif";
 import blogImg30 from "@/assets/images/hair.pinns_1767571777_3802990165460423700_2244281067.avif";
 import blogImg31 from "@/assets/images/Juuce-038.webp";
-import blogImg33 from "@/assets/images/happy-woman-singing-into-hairbrush-home.webp";
 import blogImg34 from "@/assets/images/hair.pinns_1770026184_3823577053908243890_2244281067.avif";
-import blogImg35 from "@/assets/images/front-view-man-hair-slugging-night-routine.webp";
-import blogImg36 from "@/assets/images/hair.pinns_1772611255_3845264367739018965_2244281067.avif";
-import blogImg37 from "@/assets/images/hair.pinns_1772611255_3845264368124921991_2244281067.avif";
 import blogImg38 from "@/assets/images/Juuce-037.webp";
 import blogImg39 from "@/assets/images/hair.pinns_1767003876_3798226265673657604_2244281067.avif";
-import blogImg40 from "@/assets/images/hair.pinns_1765567383_3786176092718704887_2244281067.avif";
-import blogImg41 from "@/assets/images/hair.pinns_1773039624_3848857784566087942_2244281067.avif";
 import blogImg42 from "@/assets/images/hair.pinns_1763028594_3764879180668980003_2244281067.avif";
-import blogImg43 from "@/assets/images/hair.pinns_1773039624_3848857785019078760_2244281067.avif";
 import blogImg44 from "@/assets/blog/welcome-hero-1280w.webp";
 import blogImg45 from "@/assets/images/hair.pinns_1765054212_3781871298285872308_2244281067.avif";
 import blogImg46 from "@/assets/images/hair.pinns_1766558568_3794490749802781898_2244281067.avif";
@@ -47,12 +31,7 @@ import blogImg48 from "@/assets/images/hair.pinns_1766442955_3793520917994535355
 import blogImg49 from "@/assets/images/hair.pinns_1766522746_3794190256418580882_2244281067.avif";
 import blogImg50 from "@/assets/images/hair.pinns_1767331566_3800975130675413617_2244281067.avif";
 import blogImg51 from "@/assets/images/1DA64B8E-CC51-41CF-85AF-226190D5BF4C.webp";
-import blogImg52 from "@/assets/images/hair.pinns_1772611255_3845264368586306528_2244281067.avif";
-import blogImg53 from "@/assets/images/hair.pinns_1764877632_3780390041894992722_2244281067.avif";
-import blogImg55 from "@/assets/images/hair.pinns_1773039624_3848857785019116769_2244281067.avif";
 import blogImg56 from "@/assets/blog/leave-in-products.webp";
-import blogImg57 from "@/assets/images/hair.pinns_1773039624_3848857785019133819_2244281067.avif";
-import blogImg58 from "@/assets/images/hair.pinns_1773039624_3848857785505671354_2244281067.avif";
 import blogImg59 from "@/assets/images/hair.pinns_1773561646_3853236825041783509_2244281067.avif";
 import blogImg60 from "@/assets/images/hair.pinns_1765702800_3787312369484614778_2244281067.avif";
 
@@ -143,7 +122,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Products',
     date: 'April 20, 2025',
     readTime: '5 min read',
-    image: blogImg04,
+    image: "/blog-images/jena-products-1200.webp",
+    imageAlt: "Jena holding the hair products she uses at Hair Pinns",
     author: 'Jena Pinn',
   },
   {
@@ -153,7 +133,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Wellness',
     date: 'April 11, 2025',
     readTime: '4 min read',
-    image: blogImg05,
+    image: "/blog-images/salon-interior-1200.webp",
+    imageAlt: "The Hair Pinns salon in Bangor, with chairs, basins and the product wall",
     author: 'Jena Pinn',
   },
   {
@@ -173,7 +154,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Treatments',
     date: 'March 21, 2025',
     readTime: '4 min read',
-    image: blogImg07,
+    image: "/blog-images/straight-up-after-1200.webp",
+    imageAlt: "Long brunette hair from behind after Straight Up smoothing at Hair Pinns",
     author: 'Jena Pinn',
   },
   {
@@ -194,7 +176,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Education',
     date: 'September 01, 2025',
     readTime: '3 min read',
-    image: blogImg09,
+    image: "/blog-images/juuce-shelf-1200.webp",
+    imageAlt: "Juuce bottles on the Hair Pinns shelf",
     author: 'Jena Pinn',
   },
   {
@@ -204,7 +187,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Wellness',
     date: 'August 12, 2025',
     readTime: '5 min read',
-    image: blogImg10,
+    image: "/blog-images/salon-interior-1200.webp",
+    imageAlt: "The Hair Pinns salon in Bangor, with chairs, basins and the product wall",
     author: 'Jena Pinn',
   },
   {
@@ -284,7 +268,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Education',
     date: 'July 26, 2026',
     readTime: '7 min read',
-    image: blogImg04,
+    image: "/blog-images/jena-working-1200.webp",
+    imageAlt: "Jena washing a client's hair at the basin in Hair Pinns",
     author: 'Jena Pinn',
   },
   {
@@ -304,7 +289,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Seasonal',
     date: 'May 22, 2025',
     readTime: '6 min read',
-    image: blogImg20,
+    image: "",
+    imageAlt: "Hair Pinns advice. This note has no photo yet.",
     author: 'Jena Pinn',
   },
   {
@@ -344,7 +330,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Education',
     date: 'April 20, 2025',
     readTime: '5 min read',
-    image: blogImg24,
+    image: "/blog-images/jena-products-1200.webp",
+    imageAlt: "Jena holding the hair products she uses at Hair Pinns",
     author: 'Jena Pinn',
   },
   {
@@ -354,7 +341,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Wellness',
     date: 'April 20, 2025',
     readTime: '4 min read',
-    image: blogImg25,
+    image: "/blog-images/salon-interior-1200.webp",
+    imageAlt: "The Hair Pinns salon in Bangor, with chairs, basins and the product wall",
     author: 'Jena Pinn',
   },
   {
@@ -394,7 +382,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Products',
     date: 'April 19, 2026',
     readTime: '6 min read',
-    image: blogImg29,
+    image: "/blog-images/long-blonde-1200.webp",
+    imageAlt: "Long blonde hair from behind in the Hair Pinns salon chair",
     author: 'Jena Pinn',
   },
   {
@@ -434,7 +423,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Products',
     date: 'April 19, 2026',
     readTime: '4 min read',
-    image: blogImg33,
+    image: "/blog-images/wet-brush-1200.webp",
+    imageAlt: "Wet brushes from the Hair Pinns shelf",
     author: 'Jena Pinn',
   },
   {
@@ -454,7 +444,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Education',
     date: 'April 19, 2026',
     readTime: '5 min read',
-    image: blogImg35,
+    image: "/blog-images/hot-towel-1200.webp",
+    imageAlt: "A hot towel treatment at the Hair Pinns basin",
     author: 'Jena Pinn',
   },
   {
@@ -464,7 +455,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Treatments',
     date: 'April 19, 2026',
     readTime: '4 min read',
-    image: blogImg36,
+    image: "/blog-images/straight-up-after-1200.webp",
+    imageAlt: "Long brunette hair from behind after Straight Up smoothing at Hair Pinns",
     author: 'Jena Pinn',
   },
   {
@@ -474,7 +466,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Colour',
     date: 'April 19, 2026',
     readTime: '5 min read',
-    image: blogImg37,
+    image: "/blog-images/foils-1200.webp",
+    imageAlt: "Long blonde hair from behind after a foils package at Hair Pinns",
     author: 'Jena Pinn',
   },
   {
@@ -504,7 +497,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'About',
     date: 'April 19, 2026',
     readTime: '5 min read',
-    image: blogImg40,
+    image: "/blog-images/jena-headshot-1200.webp",
+    imageAlt: "Jena Pinn, hairdresser and owner of Hair Pinns in Bangor",
     author: 'Jena Pinn',
   },
   {
@@ -514,7 +508,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Colour',
     date: 'April 19, 2026',
     readTime: '9 min read',
-    image: blogImg41,
+    image: "/blog-images/foils-1200.webp",
+    imageAlt: "Long blonde hair from behind after a foils package at Hair Pinns",
     author: 'Jena Pinn',
   },
   {
@@ -534,7 +529,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Colour',
     date: 'April 19, 2026',
     readTime: '9 min read',
-    image: blogImg43,
+    image: "/blog-images/long-blonde-1200.webp",
+    imageAlt: "Long blonde hair from behind in the Hair Pinns salon chair",
     author: 'Jena Pinn',
   },
   {
@@ -624,7 +620,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Seasonal',
     date: 'April 19, 2026',
     readTime: '6 min read',
-    image: blogImg52,
+    image: "",
+    imageAlt: "Hair Pinns advice. This note has no photo yet.",
     author: 'Jena Pinn',
   },
   {
@@ -634,7 +631,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Seasonal',
     date: 'April 19, 2026',
     readTime: '6 min read',
-    image: blogImg53,
+    image: "/blog-images/blonde-bun-1200.webp",
+    imageAlt: "A blonde formal bun from the side, done in the Hair Pinns chair",
     author: 'Jena Pinn',
   },
   {
@@ -654,7 +652,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Seasonal',
     date: 'April 19, 2026',
     readTime: '7 min read',
-    image: blogImg55,
+    image: "/blog-images/straight-up-after-1200.webp",
+    imageAlt: "Long brunette hair from behind after Straight Up smoothing at Hair Pinns",
     author: 'Jena Pinn',
   },
   {
@@ -674,7 +673,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Colour',
     date: 'May 5, 2026',
     readTime: '6 min read',
-    image: blogImg57,
+    image: "/blog-images/foils-1200.webp",
+    imageAlt: "Long blonde hair from behind after a foils package at Hair Pinns",
     author: 'Jena Pinn',
   },
   {
@@ -684,7 +684,8 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Products',
     date: 'May 6, 2026',
     readTime: "4 min read",
-    image: blogImg58,
+    image: "/blog-images/long-blonde-1200.webp",
+    imageAlt: "Long blonde hair from behind in the Hair Pinns salon chair",
     author: 'Jena Pinn',
   },
   {

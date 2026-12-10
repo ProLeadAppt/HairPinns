@@ -3,7 +3,6 @@ import { useParams, Navigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ProductModule from "@/components/blog/ProductModule";
-import LeadMagnetBox from "@/components/blog/LeadMagnetBox";
 import FaqFeedbackWidget from "@/components/FaqFeedbackWidget";
 import BlogCTA from "@/components/blog/BlogCTA";
 import RelatedPosts from "@/components/blog/RelatedPosts";
@@ -71,7 +70,7 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
   const heroAlt = post.imageAlt || post.title;
   const crumb = [
     { name: "Home", url: "https://hairpinns.com" },
-    { name: "Hair advice", url: "https://hairpinns.com/blog" },
+    { name: "Advice", url: "https://hairpinns.com/blog" },
     ...(topic ? [{ name: topic.title, url: `https://hairpinns.com/blog/topic/${topic.slug}` }] : []),
     { name: post.title, url: currentUrl },
   ];
@@ -83,7 +82,7 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
       author: post.author,
       datePublished: dates.datePublished,
       dateModified: dates.dateModified || dates.datePublished,
-      image: heroSrc,
+      image: heroSrc || "https://hairpinns.com/og-default.jpg",
       url: currentUrl,
       wordCount,
       articleSection: topic?.title,
@@ -115,7 +114,7 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
           title={post.seoTitle || `${post.title} | Hair Pinns Blog`}
           description={metaDescription}
           canonical={currentUrl}
-          ogImage={heroSrc}
+          ogImage={heroSrc || undefined}
           ogType="article"
           hrefLang="en-AU"
           schemaJson={schemas}
@@ -146,7 +145,7 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
           </div>
           <AuthorBio />
           <div className="mx-auto max-w-[42rem] px-4 pb-6 sm:px-6">
-            <Link to="/blog" className="inline-flex min-h-11 items-center text-sm font-semibold underline">Back to all guides</Link>
+            <Link to="/blog" className="inline-flex min-h-11 items-center text-sm font-semibold underline">Back to Advice</Link>
           </div>
           <RelatedPosts currentSlug={post.slug} />
           <RelatedContent
@@ -209,8 +208,6 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
                   <ProductModule title={post.content.productModule.title} products={post.content.productModule.products} />
                 </div>
               ) : null}
-              {index === 4 && !facts ? <LeadMagnetBox /> : null}
-              {/* legacy branch retained: {index === 4 && <LeadMagnetBox />} */}
               {index === 1 && post.cta ? (
                 <BlogCTA type={post.cta.type} servicePath={post.cta.servicePath} productPath={post.cta.productPath} customText={post.cta.customText} />
               ) : null}

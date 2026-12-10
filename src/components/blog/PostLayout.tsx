@@ -90,7 +90,7 @@ export default function PostLayout({
 
   const crumbs = [
     { label: "Home", href: "/" },
-    { label: "Hair advice", href: "/blog" },
+    { label: "Advice", href: "/blog" },
     ...(topic ? [{ label: topic.title, href: `/blog/topic/${topic.slug}` }] : []),
     { label: title },
   ];

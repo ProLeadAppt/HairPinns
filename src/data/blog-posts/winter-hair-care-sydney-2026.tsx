@@ -7,7 +7,8 @@ const post = {
     category: "Seasonal",
     date: "April 19, 2026",
     readTime: "6 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-091.jpg?v=1747026587",
+    image: "",
+  imageAlt: "Hair Pinns advice. This note has no photo yet.",
     author: "Jena Pinn",
     content: {
       introduction: "Sydney winter is milder than most Australian cities, but it still does damage, just differently from summer. Cold wind, low humidity, indoor heating, and more frequent hot-water washes all conspire to dry hair out by late August. Here's what actually happens to hair in Sydney winter and the routine I recommend to clients to keep hair in condition through to spring.",

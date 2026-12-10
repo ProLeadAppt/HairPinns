@@ -8,7 +8,8 @@ const post = {
     category: "Salon",
     date: "April 11, 2025",
     readTime: "2 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-042.jpg?v=1744250283",
+    image: "/blog-images/salon-interior-1200.webp",
+    imageAlt: "The Hair Pinns salon in Bangor, with chairs, basins and the product wall",
     author: "Jena Pinn",
     content: {
       introduction: "Hair Pinns is a hair salon in Bangor, run by Jena. There is no infrared sauna to book, and this page does not claim that a sauna grows hair, detoxes the scalp, or improves colour.",

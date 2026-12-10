@@ -7,7 +7,8 @@ const post = {
     category: "Colour",
     date: "April 19, 2026",
     readTime: "9 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-050.jpg?v=1744178399",
+    image: "/blog-images/long-blonde-1200.webp",
+  imageAlt: "Long blonde hair from behind in the Hair Pinns salon chair",
     author: "Jena Pinn",
     content: {
       introduction: "After [working behind the chair since 2009](/blog/meet-jena-15-years-sutherland-shire), I've handled many consultations about at-home colour that did not go to plan. Here is the practical version: what may be achievable, why recovery can take time, and what to do before a professional consultation.",

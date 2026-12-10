@@ -14,6 +14,7 @@ interface BlogCardProps {
 export default function BlogCard({ post, priority = false, layout = "regular" }: BlogCardProps) {
   const topic = topicForPost(post.slug);
   const held = isHeldClientPhoto(post.image);
+  const showPhoto = Boolean(post.image) && !held;
   const alt = post.imageAlt || post.title;
   const wide = layout === "wide";
 
@@ -21,9 +22,7 @@ export default function BlogCard({ post, priority = false, layout = "regular" }:
     <article className="border-t border-[hsl(var(--hp-ink)/0.12)] pt-4">
       <Link to={`/blog/${post.slug}`} className={`group text-[hsl(var(--hp-ink))] no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[hsl(var(--hp-purple))] ${wide ? "grid gap-4 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-end" : "flex gap-4 md:block"}`}>
         <div className={wide ? "overflow-hidden bg-[hsl(var(--hp-lilac))]" : "h-24 w-24 shrink-0 overflow-hidden bg-[hsl(var(--hp-lilac))] md:aspect-[4/3] md:h-auto md:w-full"}>
-          {held ? (
-            <div className="flex h-full items-end p-3 font-heading text-lg">Hair Pinns</div>
-          ) : (
+          {showPhoto ? (
             <picture>
               <source
                 type="image/webp"
@@ -40,6 +39,8 @@ export default function BlogCard({ post, priority = false, layout = "regular" }:
                 className={`w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none ${wide ? "aspect-[4/3]" : "h-full"}`}
               />
             </picture>
+          ) : (
+            <div className={`flex items-end bg-[hsl(var(--hp-lilac))] p-3 font-heading text-lg text-[hsl(var(--hp-ink))] ${wide ? "aspect-[4/3]" : "h-full"}`} role="img" aria-label={alt}>Hair Pinns</div>
           )}
         </div>
         <div className="min-w-0 flex-1">

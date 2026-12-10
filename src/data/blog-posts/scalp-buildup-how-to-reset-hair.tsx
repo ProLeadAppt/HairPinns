@@ -11,7 +11,8 @@ const post = {
   "publishedDate": "2026-07-26",
   "updatedDate": "2026-10-17",
   "readTime": "7 min read",
-  "image": "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-010.jpg?v=1744179511",
+  "image": "/blog-images/jena-working-1200.webp",
+  "imageAlt": "Jena washing a client's hair at the basin in Hair Pinns",
   "author": "Jena Pinn",
   "content": {
     "introduction": "Hair feeling coated after washing? A deep-cleansing shampoo may help with oily roots and product build-up, but it isn’t automatically the right next step. Start with what you’re using, how you’re washing and any aftercare your hair needs. A simple routine should make your choices easier, not leave you with another bottle you’re unsure about. Jena here. This guide is about choosing a wash with a clear purpose. If you’re looking at Juuce Deep Cleanse, here’s what it is made for, how the brand says to use it, and the questions worth asking before you change your routine.",

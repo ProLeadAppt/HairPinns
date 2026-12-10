@@ -56,13 +56,13 @@ const Blog = () => {
 
   const schemas = [
     generateWebPageSchema({
-      name: "Hair advice from Jena | Hair Pinns Bangor",
+      name: "Advice from Jena | Hair Pinns Bangor",
       description: "Straight answers from the Bangor salon chair. Search smoothing, colour, gifts and everyday hair care.",
       url: canonical,
     }),
     generateBreadcrumbSchema([
       { name: "Home", url: "https://hairpinns.com/" },
-      { name: "Hair advice", url: canonical },
+      { name: "Advice", url: canonical },
     ]),
     generateBlogItemListSchema(posts.map((post) => ({
       name: post.title,
@@ -78,7 +78,7 @@ const Blog = () => {
   return (
     <div className="min-h-screen bg-[hsl(var(--after-hours-paper))] text-[hsl(var(--hp-ink))]">
       <SEOHead
-        title="Hair advice from Jena | Hair Pinns Bangor"
+        title="Advice from Jena | Hair Pinns Bangor"
         description="Straight answers from the Bangor salon chair. Find Straight Up smoothing, colour care, gifts and everyday routines."
         canonical={canonical}
         ogType="website"
@@ -89,7 +89,7 @@ const Blog = () => {
       <Header />
       <div className="border-b border-[hsl(var(--hp-ink)/0.16)] bg-[hsl(var(--hp-lavender))] px-4 pt-5 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[78rem]">
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Hair advice" }]} variant="dark" className="[&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center" />
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Advice" }]} variant="dark" className="[&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center" />
         </div>
       </div>
       <main id="main-content" tabIndex={-1} data-blog-index="">
@@ -97,7 +97,7 @@ const Blog = () => {
           <div className="mx-auto max-w-[78rem]">
             <p className="text-[0.8125rem] font-medium tracking-[0.08em] text-[hsl(var(--hp-purple))] uppercase">The Bangor journal</p>
             <h1 id="journal-title" className="mt-2 max-w-[14ch] font-heading text-[clamp(2.25rem,7vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-balance">
-              Hair advice from Jena
+              Advice from Jena
             </h1>
             <p className="mt-4 max-w-[36ch] text-lg leading-7">Straight answers from the Bangor salon chair.</p>
             <nav aria-label="Filter journal stories" className="mt-6 max-w-3xl">
@@ -196,8 +196,8 @@ const Blog = () => {
           ) : null}
         </section>
 
-        <nav aria-label="Browse all journal guides" className="mx-auto max-w-[78rem] px-4 py-10 sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-medium">Browse all journal guides</h2>
+        <nav aria-label="Browse all advice" className="mx-auto max-w-[78rem] px-4 py-10 sm:px-6 lg:px-8">
+          <h2 className="font-heading text-2xl font-medium">Browse all advice</h2>
           <ul className="mt-4 columns-1 gap-x-8 text-sm sm:columns-2 lg:columns-3">
             {visiblePosts.map((post) => (
               <li key={post.slug} className="break-inside-avoid">

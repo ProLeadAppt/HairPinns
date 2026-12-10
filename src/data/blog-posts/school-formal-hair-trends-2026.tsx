@@ -8,7 +8,8 @@ const post = {
     category: "Seasonal",
     date: "April 19, 2026",
     readTime: "6 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Accessories-016.jpg?v=1746738998",
+    image: "/blog-images/blonde-bun-1200.webp",
+  imageAlt: "A blonde formal bun from the side, done in the Hair Pinns chair",
     author: "Jena Pinn",
     content: {
       introduction: "School formal season creeps up every year, and every year a handful of year 12s walk in the week of the formal hoping for a specific look with no booking and no trial run. Here's what's trending for 2026 school formal hair, what actually photographs well (trends and photographs aren't always the same thing), how to prep your hair in the weeks leading up, and when to book so you're not scrambling.",
