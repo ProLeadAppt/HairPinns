@@ -26,7 +26,7 @@ const post = {
         },
         {
           heading: "Check the Products They Use and Sell",
-          content: "A salon that only sells generic supermarket brands, or pushes whatever gives the biggest retail margin, is not invested in your hair between visits. Look for ranges that are actually used on clients, such as Juuce, Pure and Aromaganic. Ask what Jena uses at home. If that answer is vague, the retail shelf is for show. QIQI is a smoothing option for suitable adult appointments, and it is not suggested for under-16s."
+          content: "A salon that only sells generic supermarket brands, or pushes whatever gives the biggest retail margin, is not invested in your hair between visits. Look for ranges that are actually used on clients, such as Juuce, Pure and Aromaganic. Ask what Jena uses at home. If that answer is vague, the retail shelf is for show. Straight Up smoothing is suitable for all ages, including kids."
         },
         {
           heading: "Reviews Should Mention Service, Not Just Results",

@@ -7,7 +7,8 @@ const post = {
     category: "Education",
     date: "September 01, 2025",
     readTime: "3 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Aromaganics-1.jpg?v=1746879807",
+    image: "/blog-images/juuce-shelf-1200.webp",
+  imageAlt: "Juuce bottles on the Hair Pinns shelf",
     author: "Jena Pinn",
     content: {
       introduction: "Shampoo isn't a \"forever\" product. Using the right amount keeps your hair clean and healthy without wasting product (or money). Plus, knowing when to replace it helps you plan ahead so you're never caught with an empty bottle in the shower!",

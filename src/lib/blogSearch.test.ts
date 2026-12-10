@@ -39,4 +39,23 @@ describe("journal search", () => {
   it("returns all entries for an empty query", () => {
     expect(filterBlogSummaries(posts, "   ")).toEqual(posts);
   });
+
+  it("treats straight up and smoothing as the same search", () => {
+    const smoothing = {
+      slug: "whats-a-straight-up-smoothing-treatment",
+      title: "What's a Straight Up Smoothing Treatment?",
+      excerpt: "A QIQI smoothing service at the Bangor salon.",
+      category: "Treatments",
+      date: "2 September 2025",
+      readTime: "5 min read",
+      image: "/straight.webp",
+      author: "Jena Pinn",
+    };
+    expect(filterBlogSummaries([posts[0], smoothing], "keratin").map((post) => post.slug)).toEqual([
+      "whats-a-straight-up-smoothing-treatment",
+    ]);
+    expect(filterBlogSummaries([posts[0], smoothing], "straight up").map((post) => post.slug)[0]).toBe(
+      "whats-a-straight-up-smoothing-treatment",
+    );
+  });
 });

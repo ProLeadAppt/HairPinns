@@ -1,4 +1,4 @@
-# GENERATED FILE - DO NOT EDIT. Canonical source date: 2026-11-26
+# GENERATED FILE - DO NOT EDIT. Canonical source date: 2026-12-10
 
 # AI crawler policy for Hair Pinns
 

@@ -7,7 +7,7 @@ const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8"
 describe("crawler discovery surfaces", () => {
   it("renders an anchor archive for every active blog summary", () => {
     const source = read("src/pages/Blog.tsx");
-    expect(source).toContain("Browse all journal guides");
+    expect(source).toContain("Browse all advice");
     expect(source).toContain("visiblePosts.map((post)");
     expect(source).toContain('to={`/blog/${post.slug}`}');
   });

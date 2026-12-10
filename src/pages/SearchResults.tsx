@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import SEOHead from "@/components/SEOHead";
 import { searchBlogPosts } from "@/lib/blogSearch";
+import { searchServices } from "@/data/serviceFacts";
 import { generateBreadcrumbSchema, generateSearchResultsItemListSchema } from "@/lib/schema";
 import { searchProducts } from "@/lib/shopify";
 import { formatPrice } from "@/lib/utils";
@@ -35,6 +36,7 @@ const SearchResults = () => {
   const [sortBy, setSortBy] = useState<SortMode>("relevance");
   const requestSequence = useRef(0);
   const articles = useMemo(() => searchBlogPosts(query, 12), [query]);
+  const serviceHits = useMemo(() => searchServices(query), [query]);
 
   useEffect(() => {
     setDraftQuery(query);
@@ -114,7 +116,7 @@ const SearchResults = () => {
     navigate(`/search?q=${encodeURIComponent(nextQuery)}`);
   };
 
-  const totalResults = products.length + articles.length;
+  const totalResults = products.length + articles.length + serviceHits.length;
   const hasResults = totalResults > 0;
   const canonicalUrl = query
     ? `https://hairpinns.com/search?q=${encodeURIComponent(query)}`
@@ -216,11 +218,36 @@ const SearchResults = () => {
           ) : (
             <div data-search-page-results="" className="space-y-20 text-[hsl(var(--hp-ink))]">
               <div className="flex flex-wrap items-end justify-between gap-5 border-b border-[hsl(var(--after-hours-plum)/0.28)] pb-5">
-                <div><p className="after-hours-kicker text-brand-500">Search return / {String(totalResults).padStart(2, "0")}</p><p className="mt-2 text-sm text-[hsl(var(--hp-ink)/0.68)]">{products.length} {products.length === 1 ? "product" : "products"} · {articles.length} {articles.length === 1 ? "guide" : "guides"}</p></div>
+                <div><p className="after-hours-kicker text-brand-500">Search return / {String(totalResults).padStart(2, "0")}</p><p className="mt-2 text-sm text-[hsl(var(--hp-ink)/0.68)]">{serviceHits.length} {serviceHits.length === 1 ? "service" : "services"} · {articles.length} {articles.length === 1 ? "guide" : "guides"} · {products.length} {products.length === 1 ? "product" : "products"}</p></div>
                 {products.length > 1 && <div><label htmlFor="search-sort" className="mr-3 text-xs font-semibold">Sort products</label><select id="search-sort" value={sortBy} onChange={(event) => setSortBy(event.target.value as SortMode)} className="min-h-11 border border-[hsl(var(--after-hours-plum)/0.35)] bg-transparent px-3 text-sm"><option value="relevance">Relevance</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name-asc">Name: A to Z</option></select></div>}
               </div>
 
               {productError && <aside data-search-partial-error="" className="border-l-2 border-[hsl(var(--after-hours-copper))] pl-4 text-sm leading-6">Products could not load, but matching guides are shown below.</aside>}
+
+              {serviceHits.length > 0 && (
+                <section aria-labelledby="service-results-heading">
+                  <h2 id="service-results-heading" className="font-heading text-4xl font-semibold">Services</h2>
+                  <ul className="mt-4 border-t border-[hsl(var(--after-hours-plum)/0.24)]">
+                    {serviceHits.map((service) => (
+                      <li key={service.href} className="border-b border-[hsl(var(--after-hours-plum)/0.22)]">
+                        <Link to={service.href} className="flex min-h-12 items-center justify-between gap-4 py-3" style={{ color: "hsl(var(--after-hours-plum))" }}>
+                          <span className="font-heading text-xl">{service.title}</span>
+                          <span className="text-sm tabular-nums">{service.price}{service.duration ? ` · ${service.duration}` : ""}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {articles.length > 0 && (
+                <section data-search-article-results="" aria-labelledby="article-results-heading">
+                  <div className="mb-8 border-b border-[hsl(var(--after-hours-plum)/0.24)] pb-4"><p className="after-hours-kicker text-brand-500">{serviceHits.length > 0 ? "01 / Learn" : "02 / Learn"}</p><h2 id="article-results-heading" className="mt-3 font-heading text-4xl font-semibold">Jena’s guides</h2></div>
+                  <div className="border-t border-[hsl(var(--after-hours-plum)/0.24)]">
+                    {articles.map((article, index) => <article key={article.slug} className="grid gap-4 border-b border-[hsl(var(--after-hours-plum)/0.22)] py-5 sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:items-center"><Link to={article.url} className="aspect-[4/3] overflow-hidden bg-[hsl(var(--after-hours-plum)/0.08)]"><img src={article.image} alt={article.title} width="280" height="210" loading="lazy" decoding="async" className="h-full w-full object-cover" /></Link><div><p className="font-mono text-[0.6rem] text-[hsl(var(--hp-ink)/0.55)]">{String(index + 1).padStart(2, "0")} / {article.category}</p><h3 className="mt-2 font-heading text-xl font-semibold leading-tight"><Link to={article.url} style={{ color: "hsl(var(--after-hours-plum))" }}>{article.title}</Link></h3><p className="mt-2 line-clamp-2 text-sm leading-6 text-[hsl(var(--hp-ink)/0.68)]">{article.excerpt}</p></div><Link to={article.url} className="inline-flex min-h-11 items-center text-xs font-semibold underline underline-offset-4" style={{ color: "hsl(var(--after-hours-plum))" }}>Read guide</Link></article>)}
+                  </div>
+                </section>
+              )}
 
               {products.length > 0 && (
                 <section data-search-product-results="" aria-labelledby="product-results-heading">
@@ -231,15 +258,6 @@ const SearchResults = () => {
                       const comparePrice = product.originalPrice && product.originalPrice > product.price ? formatPrice(product.originalPrice, product.currency) : "";
                       return <article key={product.id} className="min-w-0"><Link to={`/products/${product.slug}`} className="group block"><div className="relative aspect-[4/5] overflow-hidden bg-white p-3 sm:p-5"><img src={product.image} alt={product.imageAlt} width="800" height="1000" loading="lazy" decoding="async" className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]" /><span className="absolute left-3 top-3 font-mono text-[0.58rem] text-[hsl(var(--hp-ink)/0.55)]">{String(index + 1).padStart(2, "0")}</span></div><h3 className="mt-4 line-clamp-2 font-heading text-base font-semibold leading-tight sm:text-lg" style={{ color: "hsl(var(--after-hours-plum))" }}>{product.title}</h3><div className="mt-2 flex flex-wrap items-baseline gap-2 text-sm" style={{ color: "hsl(var(--after-hours-plum))" }}>{currentPrice && <span className="font-semibold">{currentPrice}</span>}{comparePrice && <span className="text-xs line-through opacity-58">{comparePrice}</span>}</div></Link></article>;
                     })}
-                  </div>
-                </section>
-              )}
-
-              {articles.length > 0 && (
-                <section data-search-article-results="" aria-labelledby="article-results-heading">
-                  <div className="mb-8 border-b border-[hsl(var(--after-hours-plum)/0.24)] pb-4"><p className="after-hours-kicker text-brand-500">02 / Learn</p><h2 id="article-results-heading" className="mt-3 font-heading text-4xl font-semibold">Jena’s guides</h2></div>
-                  <div className="border-t border-[hsl(var(--after-hours-plum)/0.24)]">
-                    {articles.map((article, index) => <article key={article.slug} className="grid gap-4 border-b border-[hsl(var(--after-hours-plum)/0.22)] py-5 sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:items-center"><Link to={article.url} className="aspect-[4/3] overflow-hidden bg-[hsl(var(--after-hours-plum)/0.08)]"><img src={article.image} alt={article.title} width="280" height="210" loading="lazy" decoding="async" className="h-full w-full object-cover" /></Link><div><p className="font-mono text-[0.6rem] text-[hsl(var(--hp-ink)/0.55)]">{String(index + 1).padStart(2, "0")} / {article.category}</p><h3 className="mt-2 font-heading text-xl font-semibold leading-tight"><Link to={article.url} style={{ color: "hsl(var(--after-hours-plum))" }}>{article.title}</Link></h3><p className="mt-2 line-clamp-2 text-sm leading-6 text-[hsl(var(--hp-ink)/0.68)]">{article.excerpt}</p></div><Link to={article.url} className="inline-flex min-h-11 items-center text-xs font-semibold underline underline-offset-4" style={{ color: "hsl(var(--after-hours-plum))" }}>Read guide</Link></article>)}
                   </div>
                 </section>
               )}

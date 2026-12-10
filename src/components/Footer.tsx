@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
@@ -6,13 +6,14 @@ import { useState, FormEvent } from "react";
 import { BOOK_CTA_LABEL } from "@/config/bookingConfig";
 import { BUSINESS_NAP, BUSINESS_WEEK_DISPLAY as salonHours } from "@/config/businessConfig";
 import { ENTITY_REGISTRY } from "@/config/entityRegistry";
+import { straightUpGuideSlugs } from "@/data/blogTopics";
 import { FREE_SHIPPING_THRESHOLD_DISPLAY } from "@/config/shippingConfig";
 import hairPinnsLogo from "@/assets/images/hair-pinns-logo-full.webp";
 import { subscribeToNewsletter } from "@/lib/newsletterSubscription";
 
 const shopLinks = [
   ["Shop products", "/collections"],
-  ["Hair care guides", "/blog"],
+  ["Advice", "/blog"],
   ["Email updates", "/updates"],
   ["Shipping", "/policies/shipping"],
   ["Returns", "/policies/returns"],
@@ -30,6 +31,8 @@ const salonLinks = [
 ] as const;
 
 const Footer = () => {
+  const { pathname } = useLocation();
+  const onBlog = pathname === "/blog" || pathname.startsWith("/blog/");
   const { toast } = useToast();
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -86,7 +89,7 @@ const Footer = () => {
     >
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         <div className="grid gap-10 border-b border-[hsl(var(--hp-purple)/0.18)] pb-10 md:grid-cols-12 md:gap-10 lg:pb-12">
-          <div className="min-w-0 md:col-span-5">
+          <div className={`min-w-0 ${onBlog ? "md:col-span-12" : "md:col-span-5"}`}>
             <Link to="/" className="inline-flex min-h-11 items-center" aria-label="Hair Pinns home">
               <img
                 src={hairPinnsLogo}
@@ -126,7 +129,7 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="min-w-0 md:col-span-7 md:border-l md:border-[hsl(var(--hp-purple)/0.18)] md:pl-10 lg:pl-14">
+          {onBlog ? null : <div className="min-w-0 md:col-span-7 md:border-l md:border-[hsl(var(--hp-purple)/0.18)] md:pl-10 lg:pl-14">
             <p className="text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--after-hours-copper))]">
               From behind the chair
             </p>
@@ -170,12 +173,12 @@ const Footer = () => {
               </Button>
               <p className="text-xs leading-5 text-[hsl(var(--hp-ink)/0.72)] sm:col-span-2">
                 By joining, you agree to receive Hair Pinns emails. You can unsubscribe any time. See our{' '}
-                <Link to="/privacy" className="underline underline-offset-4 hover:text-[hsl(var(--hp-purple))]">
+                <Link to="/privacy" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[hsl(var(--hp-purple))]">
                   privacy policy
                 </Link>.
               </p>
             </form>
-          </div>
+          </div>}
         </div>
 
         <div className="grid gap-10 border-b border-[hsl(var(--hp-purple)/0.18)] py-10 md:grid-cols-12 md:gap-10 lg:py-12">
@@ -222,7 +225,7 @@ const Footer = () => {
             </dl>
           </div>
 
-          <nav className="grid min-w-0 grid-cols-2 gap-7 md:col-span-7 md:border-l md:border-[hsl(var(--hp-purple)/0.18)] md:pl-10 lg:gap-12 lg:pl-14" aria-label="Footer navigation">
+          <nav className="grid min-w-0 grid-cols-2 gap-7 md:col-span-7 md:border-l md:border-[hsl(var(--hp-purple)/0.18)] md:pl-10 lg:grid-cols-3 lg:gap-8 lg:pl-14" aria-label="Footer navigation">
             <div>
               <p className="mb-3 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--after-hours-copper))]">
                 Shop & learn
@@ -232,6 +235,16 @@ const Footer = () => {
                   {label}
                 </Link>
               ))}
+            </div>
+            <div>
+              <p className="mb-3 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--after-hours-copper))]">
+                Popular guides
+              </p>
+              <Link to="/blog/whats-a-straight-up-smoothing-treatment" className={`${linkClass} w-full`}>Straight Up</Link>
+              <Link to="/blog/topic/colour" className={`${linkClass} w-full`}>Colour care</Link>
+              <Link to="/blog/?q=frizz" className={`${linkClass} w-full`}>Frizz</Link>
+              <Link to="/blog/topic/gifts-products" className={`${linkClass} w-full`}>Gifts</Link>
+              <Link to={`/blog/${straightUpGuideSlugs[1]}`} className={`${linkClass} w-full`}>Aftercare</Link>
             </div>
             <div>
               <p className="mb-3 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--after-hours-copper))]">

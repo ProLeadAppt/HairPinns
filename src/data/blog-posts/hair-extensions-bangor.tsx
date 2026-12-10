@@ -7,7 +7,8 @@ const post = {
     category: "Products",
     date: "April 19, 2026",
     readTime: "6 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Accessories-016.jpg?v=1746738998",
+    image: "/blog-images/long-blonde-1200.webp",
+  imageAlt: "Long blonde hair from behind in the Hair Pinns salon chair",
     author: "Jena Pinn",
     content: {
       introduction: "We don't install permanent hair extensions at Hair Pinns, I'll tell you that upfront. But I get asked about them several times a week, and if you're in Bangor and searching for hair extensions, you deserve honest advice about your options. Here's what's worth your money, what isn't, and what most people don't realise about extensions until after they've spent $1000+.",

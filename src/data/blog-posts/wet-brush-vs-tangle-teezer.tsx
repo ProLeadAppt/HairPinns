@@ -7,7 +7,8 @@ const post = {
   "category": "Products",
   "date": "April 19, 2026",
   "readTime": "4 min read",
-  "image": "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Accessories-016.jpg?v=1746738998",
+  "image": "/blog-images/wet-brush-1200.webp",
+  "imageAlt": "Wet brushes from the Hair Pinns shelf",
   "author": "Jena Pinn",
   "content": {
     "introduction": "Both Wet Brush and Tangle Teezer make brushes for wet detangling. The useful comparison is between specific models, not a blanket winner for every head of hair. Hair Pinns sells Wet Brush; this guide explains the differences without pretending we've run a controlled comparison.",

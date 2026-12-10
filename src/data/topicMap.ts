@@ -50,11 +50,11 @@ export const topics: Topic[] = [
     name: 'Smoothing Treatments',
     hub: { kind: 'service', path: 'smoothing/mid-length-straight-up-smoothing', label: 'Straight Up Smoothing' },
     blogSlugs: [
+      'whats-a-straight-up-smoothing-treatment',
+      'truth-about-shampoo-after-straight-up-treatment',
       'how-long-does-keratin-smoothing-last',
       'keratin-vs-brazilian-blowout-vs-straight-up',
       'keratin-smoothing-sydney-prices-brands',
-      'whats-a-straight-up-smoothing-treatment',
-      'truth-about-shampoo-after-straight-up-treatment',
       'qiqi-vega-vs-nanoplasty-whats-the-difference',
       'sulfate-free-shampoo-australia',
       'say-goodbye-to-frizzy-hair-march-2025',

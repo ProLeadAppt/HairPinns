@@ -10,7 +10,8 @@ const post = {
     date: "April 19, 2026",
     updatedDate: "2026-12-05",
     readTime: "5 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-091.jpg?v=1747026587",
+    image: "/blog-images/foils-1200.webp",
+  imageAlt: "Long blonde hair from behind after a foils package at Hair Pinns",
     author: "Jena Pinn",
     content: {
       introduction: "The cost of a full head of foils varies with hair length, density, starting colour and what the booking includes. At Hair Pinns in Bangor, the [full head foils package](/services/foil-packages/full-head-foils-package/) includes foils, a cut and blow-dry; toner is not included. Check the [current booking menu](/booking/) and discuss your hair with Jena before confirming an appointment.",

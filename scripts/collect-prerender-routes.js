@@ -208,6 +208,11 @@ export async function collectRoutes() {
   shopifyBlogHandles.map((handle) => `/blog/${handle}`).filter(isIndexableRoute)
     .forEach((route) => routes.push(route));
 
+  const topicNav = readFileSync(resolve(root, 'src/data/blogTopics.ts'), 'utf8');
+  const topicBlock = topicNav.match(/export const blogTopicNav = \[([\s\S]*?)\];/);
+  if (!topicBlock) throw new Error('[prerender] blogTopicNav is missing');
+  [...topicBlock[1].matchAll(/slug: "([^"]+)"/g)].forEach((match) => routes.push(`/blog/topic/${match[1]}`));
+
   // State-level shipping landing pages — one per AU state/territory. Auto-
   // discovered from src/data/shippingStates.ts so adding a new entry there
   // automatically gets the page prerendered.

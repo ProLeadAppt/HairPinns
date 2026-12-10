@@ -13,6 +13,10 @@ import {
   sanitisePublicArticleHtml,
   type ShopifyPublicArticle,
 } from "@/lib/shopifyContent";
+import RelatedPosts from "@/components/blog/RelatedPosts";
+import PostLayout from "@/components/blog/PostLayout";
+import { shopifyHeroFallbacks, topicForPost } from "@/data/blogTopics";
+import { readTimeFromText } from "@/lib/blogFormat";
 import {
   generateBlogPostSchema,
   generateBreadcrumbSchema,
@@ -91,7 +95,12 @@ const UpdatePost = ({ blogHandle = "updates", basePath = "/updates" }: { blogHan
   const canonical = "https://hairpinns.com" + basePath + "/" + article.handle;
   const description = article.seo?.description || publicExcerpt(article.excerpt, cleanHtml, 155);
   const author = article.author?.name || "Jena Pinn";
-  const wordCount = cleanHtml.replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+  const plain = cleanHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const wordCount = plain.split(/\s+/).filter(Boolean).length;
+  const topic = basePath === "/blog" ? topicForPost(article.handle) : undefined;
+  const fallbackHero = shopifyHeroFallbacks[article.handle];
+  const heroSrc = article.image?.url || fallbackHero?.src || topic?.image;
+  const heroAlt = article.image?.altText || fallbackHero?.alt || topic?.imageAlt || article.title;
   const schemas = [
     generateOrganizationSchema(),
     generateBlogPostSchema({
@@ -99,16 +108,59 @@ const UpdatePost = ({ blogHandle = "updates", basePath = "/updates" }: { blogHan
       description,
       author,
       datePublished: article.publishedAt,
-      image: article.image?.url || getOGImage("blog"),
+      image: heroSrc || getOGImage("blog"),
+      articleSection: topic?.title,
       url: canonical,
       wordCount,
     }),
     generateBreadcrumbSchema([
       { name: "Home", url: "https://hairpinns.com/" },
-      { name: sectionLabel, url: "https://hairpinns.com" + basePath },
+      { name: basePath === "/blog" ? "Advice" : sectionLabel, url: "https://hairpinns.com" + basePath },
+      ...(topic ? [{ name: topic.title, url: `https://hairpinns.com/blog/topic/${topic.slug}` }] : []),
       { name: article.title, url: canonical },
     ]),
   ];
+
+  if (basePath === "/blog") {
+    return (
+      <PostLayout
+        className="editorial-route"
+        seo={(
+          <SEOHead
+            title={article.seo?.title || article.title}
+            description={description}
+            canonical={canonical}
+            ogImage={heroSrc || getOGImage("blog")}
+            ogType="article"
+            schemaJson={schemas}
+          />
+        )}
+        title={article.title}
+        excerpt={article.excerpt?.trim() ? publicExcerpt(article.excerpt, "", 220) : undefined}
+        author={author === "Jena Pinn" ? "Jena Pinn, hairdresser at Hair Pinns, Bangor" : author}
+        dateLabel={formatDate(article.publishedAt)}
+        readTime={readTimeFromText(plain)}
+        topic={topic}
+        heroSrc={heroSrc}
+        heroAlt={heroAlt}
+        heroCaption={article.image?.url ? undefined : "Photo from the Hair Pinns shelf."}
+        contents={[]}
+        shortcuts={[{ href: "#article-content", label: "Read the guide" }]}
+        shareUrl={canonical}
+        after={<RelatedPosts currentSlug={article.handle} />}
+      >
+        <div className="journal-body" data-public-article-body="" dangerouslySetInnerHTML={{ __html: cleanHtml }} />
+        <aside className="journal-next-step">
+          <p className="font-heading text-2xl">A useful next step</p>
+          <p className="mt-3 text-base leading-7">Browse the salon shelf, or book a time with Jena in Bangor.</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link to="/collections" className="inline-flex min-h-11 items-center bg-[hsl(var(--hp-purple))] px-4 text-sm font-semibold text-white">Shop products</Link>
+            <Link to="/booking" className="inline-flex min-h-11 items-center text-sm font-semibold text-[hsl(var(--hp-purple))] underline">Book the salon</Link>
+          </div>
+        </aside>
+      </PostLayout>
+    );
+  }
 
   return (
     <div className="editorial-route min-h-screen bg-[hsl(var(--hp-white))] text-[hsl(var(--hp-ink))]">
@@ -116,14 +168,14 @@ const UpdatePost = ({ blogHandle = "updates", basePath = "/updates" }: { blogHan
         title={article.seo?.title || article.title}
         description={description}
         canonical={canonical}
-        ogImage={article.image?.url || getOGImage("blog")}
+        ogImage={heroSrc || getOGImage("blog")}
         ogType="article"
         schemaJson={schemas}
       />
       <Header />
       <div className="border-b border-[hsl(var(--hp-ink)/0.14)] bg-[hsl(var(--hp-lavender))] px-4 pt-5 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[78rem]">
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: sectionLabel, href: basePath }, { label: article.title }]} variant="dark" />
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: basePath === "/blog" ? "Advice" : sectionLabel, href: basePath }, ...(topic ? [{ label: topic.title, href: `/blog/topic/${topic.slug}` }] : []), { label: article.title }]} variant="dark" />
         </div>
       </div>
       <main id="main-content" tabIndex={-1} data-public-update="">
@@ -137,7 +189,7 @@ const UpdatePost = ({ blogHandle = "updates", basePath = "/updates" }: { blogHan
               </div>
               <dl className="grid grid-cols-2 border-y border-[hsl(var(--hp-ink)/0.2)] py-5 text-sm">
                 <div><dt className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-[hsl(var(--hp-ink)/0.56)]">From</dt><dd className="mt-2">{author}</dd></div>
-                <div className="border-l border-[hsl(var(--hp-ink)/0.16)] pl-4"><dt className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-[hsl(var(--hp-ink)/0.56)]">Published</dt><dd className="mt-2">{formatDate(article.publishedAt)}</dd></div>
+                <div className="border-l border-[hsl(var(--hp-ink)/0.16)] pl-4"><dt className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-[hsl(var(--hp-ink)/0.56)]">Published</dt><dd className="mt-2">{formatDate(article.publishedAt)}</dd><dd className="mt-2 tabular-nums">{readTimeFromText(plain)}</dd></div>
               </dl>
             </div>
           </header>
@@ -172,6 +224,7 @@ const UpdatePost = ({ blogHandle = "updates", basePath = "/updates" }: { blogHan
             </aside>
           </div>
         </article>
+        {basePath === "/blog" ? <RelatedPosts currentSlug={article.handle} /> : null}
         <section className="bg-[hsl(var(--hp-lavender))]">
           <div className="mx-auto flex max-w-[78rem] flex-col gap-5 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
             <p className="max-w-2xl text-sm leading-6 text-[hsl(var(--hp-ink)/0.72)]">More hair care advice and thoughtful picks from Jena.</p>

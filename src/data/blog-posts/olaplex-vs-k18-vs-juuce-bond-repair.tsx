@@ -7,7 +7,8 @@ const post = {
   "category": "Products",
   "date": "May 6, 2026",
   "readTime": "4 min read",
-  "image": "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-119.jpg?v=1747030697",
+  "image": "/blog-images/long-blonde-1200.webp",
+  "imageAlt": "Long blonde hair from behind in the Hair Pinns salon chair",
   "author": "Jena Pinn",
   "content": {
     "introduction": "Olaplex, K18 and Juuce offer different products and routines. Compare the exact bottle and application steps before choosing: a pre-wash treatment, leave-in mask and shampoo-and-conditioner pair are not like-for-like replacements. Hair Pinns sells Juuce; the manufacturer links below help you check the other options without an unsupported “best” ranking.",

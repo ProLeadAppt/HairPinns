@@ -101,6 +101,8 @@ interface BlogPostData {
   image: string;
   url: string;
   wordCount?: number;
+  articleSection?: string;
+  about?: string;
 }
 
 interface HowToData {
@@ -508,6 +510,8 @@ export const generateBlogPostSchema = (post: BlogPostData) => {
   if (post.wordCount) {
     schema.wordCount = post.wordCount;
   }
+  if (post.articleSection) schema.articleSection = post.articleSection;
+  if (post.about) schema.about = { '@type': 'Service', name: post.about };
 
   return schema;
 };
@@ -992,7 +996,7 @@ export const generateBlogItemListSchema = (items: Array<{
 }>) => ({
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'Hair Care Tips & Product Advice | Hair Pinns Blog',
+  name: 'Advice from Jena | Hair Pinns Blog',
   description: 'Expert hair care tips and product advice from Jena at Hair Pinns. Salon-quality recommendations for Australian hair. Shipped Australia-wide.',
   url: `${BASE_URL}/blog`,
   numberOfItems: items.length,

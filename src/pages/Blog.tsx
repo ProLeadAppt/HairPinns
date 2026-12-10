@@ -1,260 +1,227 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { Search, X } from "lucide-react";
-import { getOGImage } from "@/lib/sitemap";
-import { generateWebPageSchema, generateBreadcrumbSchema, generateBlogItemListSchema } from "@/lib/schema";
+import { FormEvent, useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { Search } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import FeaturedPost from "@/components/blog/FeaturedPost";
-import BlogCard from "@/components/blog/BlogCard";
-import { blogSummaries } from "@/data/blogSummaries";
-import { BOOK_URL, trackBookingClick } from "@/config/bookingConfig";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import SEOHead from "@/components/SEOHead";
+import BlogCard from "@/components/blog/BlogCard";
+import JournalFeature from "@/components/blog/JournalFeature";
+import { blogTopics, pinnedGuideSlugs } from "@/data/blogTopics";
+import { BOOK_URL, trackBookingClick } from "@/config/bookingConfig";
+import { BUSINESS_NAP } from "@/config/businessConfig";
 import { filterBlogSummaries } from "@/lib/blogSearch";
-import { getPublicBlog, publicExcerpt } from "@/lib/shopifyContent";
-import { SHOPIFY_JOURNAL_START } from "@/config/journalPublication";
+import { useJournalPosts } from "@/hooks/useJournalPosts";
+import { generateBlogItemListSchema, generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
+
+const SUGGESTIONS = [
+  { label: "Frizz", href: "/blog/?q=frizz" },
+];
 
 const Blog = () => {
-  const [activeCategory, setActiveCategory] = useState("all");
-  const [visibleCount, setVisibleCount] = useState(12);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [shopifyPosts, setShopifyPosts] = useState<typeof blogSummaries>([]);
-  const [contentLoading, setContentLoading] = useState(true);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const queryFromUrl = searchParams.get("q") || "";
+  const [searchQuery, setSearchQuery] = useState(queryFromUrl);
+  const [visibleCount, setVisibleCount] = useState(6);
+  const { posts, loading } = useJournalPosts();
+
   useEffect(() => {
-    let active = true;
-    getPublicBlog("blogs").then((blog) => {
-      if (!active) return;
-      const legacySlugs = new Set(blogSummaries.map((post) => post.slug));
-      setShopifyPosts((blog?.articles.nodes || []).filter((article) => !legacySlugs.has(article.handle) && Date.parse(article.publishedAt) >= Date.parse(SHOPIFY_JOURNAL_START)).map((article) => ({
-        slug: article.handle, title: article.title,
-        excerpt: publicExcerpt(article.excerpt, article.contentHtml),
-        image: article.image?.url || getOGImage("blog"),
-        date: article.publishedAt, author: article.author?.name || "Jena Pinn",
-        category: "Hair care", readTime: "3 min read",
-      })));
-    }).catch((error) => console.error("Shopify journal unavailable:", error))
-      .finally(() => { if (active) setContentLoading(false); });
-    return () => { active = false; };
-  }, []);
-  const visiblePosts = [...shopifyPosts, ...blogSummaries.filter((post) => !post.archived)];
-  const categories = ["all", ...Array.from(new Set(visiblePosts.map((post) => post.category)))];
-  const searchedPosts = filterBlogSummaries(visiblePosts, searchQuery);
-  const filteredPosts = activeCategory === "all"
-    ? searchedPosts
-    : searchedPosts.filter((post) => post.category === activeCategory);
-  const featuredPost = filteredPosts[0];
-  const remainingPosts = filteredPosts.slice(1);
-  const displayedPosts = remainingPosts.slice(0, visibleCount);
-  const hasMorePosts = visibleCount < remainingPosts.length;
+    setSearchQuery(queryFromUrl);
+  }, [queryFromUrl]);
+
+  useEffect(() => {
+    const handle = window.setTimeout(() => {
+      const next = searchQuery.trim();
+      const current = queryFromUrl.trim();
+      if (next === current) return;
+      const params = new URLSearchParams(searchParams);
+      if (next) params.set("q", next);
+      else params.delete("q");
+      setSearchParams(params, { replace: true });
+    }, 150);
+    return () => window.clearTimeout(handle);
+  }, [searchQuery, queryFromUrl, searchParams, setSearchParams]);
+
+  const visiblePosts = posts;
+  const filteredPosts = useMemo(() => filterBlogSummaries(visiblePosts, searchQuery), [visiblePosts, searchQuery]);
+  const pinned = pinnedGuideSlugs
+    .map((slug) => posts.find((post) => post.slug === slug))
+    .filter((post): post is NonNullable<typeof post> => Boolean(post));
+  const feature = posts.find((post) => post.slug === "whats-a-straight-up-smoothing-treatment");
+  const companions = pinned.filter((post) => post.slug !== "whats-a-straight-up-smoothing-treatment");
+  const searching = searchQuery.trim().length > 0;
+  const latest = searching ? filteredPosts : posts.filter((post) => !pinnedGuideSlugs.includes(post.slug as typeof pinnedGuideSlugs[number]));
+  const shown = latest.slice(0, visibleCount);
+  const canonical = "https://hairpinns.com/blog";
 
   const schemas = [
     generateWebPageSchema({
-      name: "Hair Tips & Product Advice | Hair Pinns Blog",
-      description: "Hair care tips and product advice from Jena at Hair Pinns. Professional recommendations for Australian hair. Shipped Australia-wide.",
-      url: "https://hairpinns.com/blog",
+      name: "Advice from Jena | Hair Pinns Bangor",
+      description: "Straight answers from the Bangor salon chair. Search smoothing, colour, gifts and everyday hair care.",
+      url: canonical,
     }),
     generateBreadcrumbSchema([
       { name: "Home", url: "https://hairpinns.com/" },
-      { name: "Blog", url: "https://hairpinns.com/blog" },
+      { name: "Advice", url: canonical },
     ]),
-    generateBlogItemListSchema(visiblePosts.map((post) => ({
+    generateBlogItemListSchema(posts.map((post) => ({
       name: post.title,
       url: `https://hairpinns.com/blog/${post.slug}`,
       datePublished: post.date,
     }))),
   ];
 
+  const onSearch = (event: FormEvent) => {
+    event.preventDefault();
+  };
+
   return (
-    <div className="min-h-screen bg-[hsl(var(--after-hours-paper))]">
+    <div className="min-h-screen bg-[hsl(var(--after-hours-paper))] text-[hsl(var(--hp-ink))]">
       <SEOHead
-        title="Hair Tips & Product Advice | Hair Pinns Blog Australia"
-        description="Hair care tips and product advice from Jena at Hair Pinns. Professional recommendations for Australian hair. Shipped Australia-wide."
-        canonical="https://hairpinns.com/blog"
-        ogImage={getOGImage("blog")}
+        title="Advice from Jena | Hair Pinns Bangor"
+        description="Straight answers from the Bangor salon chair. Find Straight Up smoothing, colour care, gifts and everyday routines."
+        canonical={canonical}
         ogType="website"
+        noIndex={searching}
         schemaJson={schemas}
-        prerenderReady={!contentLoading}
+        prerenderReady={!loading}
       />
       <Header />
-
       <div className="border-b border-[hsl(var(--hp-ink)/0.16)] bg-[hsl(var(--hp-lavender))] px-4 pt-5 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[78rem]">
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Journal" }]} variant="dark" />
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Advice" }]} variant="dark" className="[&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center" />
         </div>
       </div>
-
       <main id="main-content" tabIndex={-1} data-blog-index="">
-        <section className="bg-[hsl(var(--hp-lavender))] text-[hsl(var(--hp-ink))]" aria-labelledby="journal-title">
-          <div className="mx-auto grid max-w-[78rem] gap-6 px-4 pb-10 pt-8 sm:px-6 sm:pb-16 sm:pt-12 lg:grid-cols-[0.68fr_0.32fr] lg:gap-20 lg:px-8 lg:pb-24 lg:pt-20">
-            <div>
-              <p className="after-hours-kicker text-[hsl(var(--after-hours-copper))]">Hair Pinns / The journal</p>
-              <h1 id="journal-title" className="mt-4 max-w-[12ch] font-heading text-[clamp(3rem,9vw,8rem)] font-semibold leading-[0.9] tracking-[-0.055em] text-[hsl(var(--hp-ink))]">
-                Good hair starts with honest advice.
-              </h1>
-            </div>
-            <div className="self-end border-t border-[hsl(var(--hp-ink)/0.3)] pt-4 lg:pt-6">
-              <p className="max-w-[31rem] text-base leading-7 text-[hsl(var(--hp-ink)/0.76)]">
-                The advice Jena gives behind the chair, written down. Hair care, product notes, salon answers, and practical routines for Australian hair.
-              </p>
-              <p className="mt-4 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-[hsl(var(--after-hours-copper))] lg:mt-8">
-                {visiblePosts.length} field notes / Bangor, NSW
-              </p>
-            </div>
+        <section className="bg-[hsl(var(--hp-lavender))] px-4 pb-10 pt-8 sm:px-6 lg:px-8 lg:pb-14 lg:pt-12" aria-labelledby="journal-title">
+          <div className="mx-auto max-w-[78rem]">
+            <p className="text-[0.8125rem] font-medium tracking-[0.08em] text-[hsl(var(--hp-purple))] uppercase">The Bangor journal</p>
+            <h1 id="journal-title" className="mt-2 max-w-[14ch] font-heading text-[clamp(2.25rem,7vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-balance">
+              Advice from Jena
+            </h1>
+            <p className="mt-4 max-w-[36ch] text-lg leading-7">Straight answers from the Bangor salon chair.</p>
+            <nav aria-label="Filter journal stories" className="mt-6 max-w-3xl">
+              <form role="search" onSubmit={onSearch} className="flex gap-2">
+                <label htmlFor="journal-search" className="sr-only">Search journal stories</label>
+                <div className="relative min-w-0 flex-1">
+                  <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--hp-ink)/0.5)]" aria-hidden="true" />
+                  <input
+                    id="journal-search"
+                    type="search"
+                    value={searchQuery}
+                    onChange={(event) => {
+                      setSearchQuery(event.target.value);
+                      setVisibleCount(12);
+                    }}
+                    placeholder="Search advice"
+                    className="h-12 w-full border border-[hsl(var(--hp-ink)/0.2)] bg-white pl-11 pr-4 text-base text-[hsl(var(--hp-ink))] outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--hp-purple))] lg:h-14"
+                  />
+                </div>
+                <button type="submit" className="h-12 shrink-0 bg-[hsl(var(--hp-purple))] px-5 text-sm font-semibold text-white lg:h-14">
+                  Search
+                </button>
+              </form>
+              <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+                {blogTopics.map((topic) => (
+                  <Link key={topic.slug} to={`/blog/topic/${topic.slug}`} className="inline-flex min-h-11 shrink-0 snap-start items-center border border-[hsl(var(--hp-ink)/0.2)] bg-white px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--hp-purple))]">
+                    {topic.title}
+                  </Link>
+                ))}
+                {SUGGESTIONS.map((item) => (
+                  <Link key={item.label} to={item.href} className="inline-flex min-h-11 shrink-0 snap-start items-center border border-[hsl(var(--hp-ink)/0.2)] bg-white px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--hp-purple))]">
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </nav>
           </div>
         </section>
 
-        <nav aria-label="Filter journal stories" className="sticky top-16 z-30 border-b border-[hsl(var(--after-hours-plum)/0.2)] bg-[hsl(var(--after-hours-paper)/0.96)] backdrop-blur-sm">
-          <div className="mx-auto max-w-[78rem] px-4 sm:px-6 lg:px-8">
-            <div className="relative border-b border-[hsl(var(--after-hours-plum)/0.14)] py-3">
-              <label htmlFor="journal-search" className="sr-only">Search journal stories</label>
-              <Search className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[hsl(var(--hp-ink)/0.56)]" aria-hidden="true" />
-              <input
-                id="journal-search"
-                type="search"
-                value={searchQuery}
-                onChange={(event) => {
-                  setSearchQuery(event.target.value);
-                  setVisibleCount(12);
-                }}
-                placeholder="Search hair advice, products or services"
-                className="min-h-11 w-full bg-transparent pl-7 pr-12 text-sm text-[hsl(var(--hp-ink))] outline-none placeholder:text-[hsl(var(--hp-ink)/0.5)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[hsl(var(--after-hours-copper))]"
-              />
-              {searchQuery ? (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-[hsl(var(--hp-ink)/0.68)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--after-hours-copper))]"
-                  aria-label="Clear journal search"
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
-              ) : null}
-            </div>
-            <div className="overflow-x-auto">
-            <div className="flex min-w-max items-center gap-7 py-4">
-              <span className="font-mono text-[0.61rem] font-semibold uppercase tracking-[0.16em] text-[hsl(var(--hp-ink)/0.5)]">{filteredPosts.length} found /</span>
-              {categories.map((category) => {
-                const isActive = activeCategory === category;
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => {
-                      setActiveCategory(category);
-                      setVisibleCount(12);
-                    }}
-                    aria-pressed={isActive}
-                    className={`min-h-11 border-b py-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] transition-colors ${isActive ? "border-[hsl(var(--after-hours-copper))] text-[hsl(var(--hp-ink))]" : "border-transparent text-[hsl(var(--hp-ink)/0.58)] hover:border-[hsl(var(--after-hours-plum)/0.34)] hover:text-[hsl(var(--hp-ink))]"}`}
-                  >
-                    {category === "all" ? "All stories" : category}
-                  </button>
-                );
-              })}
-            </div>
-            </div>
-          </div>
-        </nav>
+        {!searching && feature ? (
+          <section className="mx-auto max-w-[78rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-16" aria-labelledby="feature-title">
+            <h2 id="feature-title" className="sr-only">Featured story</h2>
+            <JournalFeature post={feature} />
+            {companions.length > 0 ? (
+              <div className="mt-12 grid gap-8 border-t border-[hsl(var(--hp-ink)/0.12)] pt-10 md:grid-cols-2">
+                {companions.map((post) => <BlogCard key={post.slug} post={post} />)}
+              </div>
+            ) : null}
+          </section>
+        ) : null}
 
-        {filteredPosts.length === 0 ? (
-          <section className="bg-[hsl(var(--after-hours-paper))] py-14 sm:py-20" aria-live="polite">
-            <div className="mx-auto max-w-[78rem] px-4 sm:px-6 lg:px-8">
-              <p className="after-hours-kicker text-[hsl(var(--hp-ink)/0.66)]">No matching notes</p>
-              <h2 className="mt-4 font-heading text-3xl text-[hsl(var(--hp-ink))]">Try a broader hair question.</h2>
+
+        <section className="mx-auto max-w-[78rem] px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="latest-title">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="latest-title" className="font-heading text-[clamp(1.75rem,3vw,2.25rem)] font-medium">{searching ? "Search results" : "Latest"}</h2>
+            <p className="text-sm tabular-nums" aria-live="polite">{filteredPosts.length} {filteredPosts.length === 1 ? "guide" : "guides"}</p>
+          </div>
+          {shown.length === 0 ? (
+            <div className="mt-8 border-t border-[hsl(var(--hp-ink)/0.14)] py-8">
+              <h3 className="font-heading text-3xl text-balance">Nothing found for "{searchQuery.trim()}".</h3>
+              <p className="mt-3 max-w-[46ch] text-base leading-7">Try smoothing, or message Jena and she will point you to the right note.</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link to="/blog/topic/smoothing" className="inline-flex min-h-11 items-center text-[hsl(var(--hp-purple))] underline">Smoothing</Link>
+                <Link to="/blog/topic/colour" className="inline-flex min-h-11 items-center text-[hsl(var(--hp-purple))] underline">Colour</Link>
+                <Link to="/blog/topic/gifts-products" className="inline-flex min-h-11 items-center text-[hsl(var(--hp-purple))] underline">Gifts</Link>
+                <a href={BUSINESS_NAP.phone.sms} className="inline-flex min-h-11 items-center text-[hsl(var(--hp-purple))] underline">Message Jena</a>
+              </div>
               <button
                 type="button"
                 onClick={() => {
                   setSearchQuery("");
-                  setActiveCategory("all");
+                  setVisibleCount(12);
                 }}
-                className="mt-6 min-h-11 border-b border-[hsl(var(--after-hours-copper))] text-sm font-semibold text-[hsl(var(--hp-ink))]"
+                className="mt-4 min-h-11 border-b border-[hsl(var(--hp-purple))] text-sm font-semibold"
               >
                 Clear search and filters
               </button>
             </div>
-          </section>
-        ) : null}
-
-        {featuredPost ? (
-          <section className="bg-[hsl(var(--after-hours-paper))] py-12 sm:py-16 lg:py-24">
-            <div className="mx-auto max-w-[78rem] px-4 sm:px-6 lg:px-8">
-              <FeaturedPost post={featuredPost} />
-            </div>
-          </section>
-        ) : null}
-
-        {remainingPosts.length > 0 ? (
-          <section className="border-t border-[hsl(var(--after-hours-plum)/0.2)] bg-[hsl(var(--after-hours-cream))] py-16 lg:py-24" aria-labelledby="all-stories-title">
-            <div className="mx-auto max-w-[78rem] px-4 sm:px-6 lg:px-8">
-              <div className="grid gap-6 border-t border-[hsl(var(--after-hours-plum)/0.24)] pt-5 md:grid-cols-[0.72fr_1.28fr] md:items-end">
-                <div>
-                  <p className="after-hours-kicker text-[hsl(var(--hp-ink)/0.68)]">02 / From Jena’s chair</p>
-                  <h2 id="all-stories-title" className="mt-4 max-w-[9ch] font-heading text-[clamp(2.8rem,7vw,6rem)] font-normal leading-[0.92] tracking-[-0.05em] text-[hsl(var(--hp-ink))]">
-                    Notes worth keeping.
-                  </h2>
+          ) : (
+            <div className="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {shown.map((post, index) => (
+                <div key={post.slug} className={!searching && index === 0 ? "md:col-span-2 lg:col-span-3" : undefined}>
+                  <BlogCard post={post} priority={index === 0} layout={!searching && index === 0 ? "wide" : "regular"} />
                 </div>
-                <p className="max-w-[38rem] text-sm leading-6 text-[hsl(var(--hp-ink)/0.66)] md:justify-self-end">
-                  Filter by concern or browse the full journal. Every guide is grounded in the questions clients ask in the Bangor salon.
-                </p>
-              </div>
-
-              <div className="mt-12 grid grid-cols-1 gap-x-7 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-                {displayedPosts.map((post, index) => <BlogCard key={post.slug} post={post} index={index + 1} />)}
-              </div>
-
-              {hasMorePosts ? (
-                <div className="mt-12 border-t border-[hsl(var(--after-hours-plum)/0.24)] pt-6 text-center">
-                  <button
-                    type="button"
-                    onClick={() => setVisibleCount((count) => count + 12)}
-                    className="inline-flex min-h-12 items-center justify-between gap-10 border border-[hsl(var(--after-hours-plum)/0.36)] px-5 text-sm font-semibold text-[hsl(var(--hp-ink))] transition-colors hover:border-[hsl(var(--after-hours-copper))]"
-                    aria-label={`Show more journal stories. ${remainingPosts.length - visibleCount} remaining`}
-                  >
-                    <span>Show more stories</span>
-                    <span aria-hidden="true">+{Math.min(12, remainingPosts.length - visibleCount)}</span>
-                  </button>
-                </div>
-              ) : null}
-
-              <details className="mt-12 border-y border-[hsl(var(--after-hours-plum)/0.24)] py-5">
-                <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-[hsl(var(--hp-ink))]">
-                  Browse all journal guides
-                </summary>
-                <ul className="grid gap-x-8 pt-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {visiblePosts.map((post) => (
-                    <li key={post.slug} className="border-t border-[hsl(var(--after-hours-plum)/0.14)]">
-                      <Link
-                        to={`/blog/${post.slug}`}
-                        className="flex min-h-11 items-center py-2 text-sm leading-5 text-[hsl(var(--hp-ink)/0.78)] hover:text-[hsl(var(--after-hours-copper))]"
-                      >
-                        {post.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </details>
+              ))}
             </div>
-          </section>
-        ) : null}
+          )}
+          {visibleCount < latest.length ? (
+            <button
+              type="button"
+              onClick={() => setVisibleCount((count) => count + 12)}
+              className="mt-8 inline-flex min-h-11 items-center border border-[hsl(var(--hp-ink)/0.3)] px-5 text-sm font-semibold"
+            >
+              Show more
+            </button>
+          ) : null}
+        </section>
 
-        <section className="bg-[hsl(var(--hp-lavender))] text-[hsl(var(--hp-ink))]">
-          <div className="mx-auto grid max-w-[78rem] gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.65fr_0.35fr] lg:gap-20 lg:px-8 lg:py-24">
+        <nav aria-label="Browse all advice" className="mx-auto max-w-[78rem] px-4 py-10 sm:px-6 lg:px-8">
+          <h2 className="font-heading text-2xl font-medium">Browse all advice</h2>
+          <ul className="mt-4 columns-1 gap-x-8 text-sm sm:columns-2 lg:columns-3">
+            {visiblePosts.map((post) => (
+              <li key={post.slug} className="break-inside-avoid">
+                <Link to={`/blog/${post.slug}`} className="inline-flex min-h-11 items-center text-[hsl(var(--hp-ink))] underline-offset-4 hover:underline">{post.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <section className="bg-[hsl(var(--hp-lavender))]">
+          <div className="mx-auto flex max-w-[78rem] flex-col gap-4 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
             <div>
-              <p className="after-hours-kicker text-[hsl(var(--after-hours-copper))]">Need a human answer?</p>
-              <h2 className="mt-5 max-w-[12ch] font-heading text-[clamp(3rem,6vw,6rem)] font-normal leading-[0.92] tracking-[-0.05em] text-[hsl(var(--hp-ink))]">
-                Bring the question to Jena.
-              </h2>
+              <h2 className="font-heading text-3xl font-medium">Can't find it? Message Jena.</h2>
+              <p className="mt-2 text-base leading-7">She would rather answer the question than leave you hunting.</p>
             </div>
-            <div className="self-end border-t border-[hsl(var(--hp-ink)/0.28)] pt-6">
-              <p className="text-sm leading-6 text-[hsl(var(--hp-ink)/0.7)]">For advice that needs a closer look, book a consultation at Hair Pinns in Bangor.</p>
+            <div className="flex flex-wrap gap-4">
+              <a href={BUSINESS_NAP.phone.tel} className="inline-flex min-h-11 items-center text-sm font-semibold underline">{BUSINESS_NAP.phone.display}</a>
               <a
                 href={BOOK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackBookingClick("blog_cta", "/blog")}
-                className="mt-7 flex min-h-12 items-center justify-between bg-[hsl(var(--after-hours-cream))] px-5 text-sm font-semibold !text-[hsl(var(--hp-ink))] hover:bg-[hsl(var(--hp-lilac))] hover:no-underline"
+                onClick={() => trackBookingClick("blog_index_close", window.location.pathname)}
+                className="inline-flex min-h-11 items-center bg-[hsl(var(--hp-purple))] px-5 text-sm font-semibold text-white"
               >
-                Book with Jena <span aria-hidden="true">↗</span>
+                Book with Jena
               </a>
             </div>
           </div>

@@ -3,21 +3,41 @@ interface BeforeAfterProps {
   afterImage: string;
   beforeAlt: string;
   afterAlt: string;
+  beforeWidth?: number;
+  beforeHeight?: number;
+  afterWidth?: number;
+  afterHeight?: number;
   caption?: string;
 }
 
-const BeforeAfter = ({ beforeImage, afterImage, beforeAlt, afterAlt, caption }: BeforeAfterProps) => (
-  <figure className="my-14">
-    <div className="grid gap-px bg-[hsl(var(--after-hours-plum)/0.24)] md:grid-cols-2">
+const BeforeAfter = ({
+  beforeImage,
+  afterImage,
+  beforeAlt,
+  afterAlt,
+  beforeWidth = 1000,
+  beforeHeight = 1333,
+  afterWidth = 1000,
+  afterHeight = 886,
+  caption,
+}: BeforeAfterProps) => (
+  <figure className="my-10">
+    <div className="grid gap-4 md:grid-cols-2">
       {[
-        { src: beforeImage, alt: beforeAlt, label: "Before / 01" },
-        { src: afterImage, alt: afterAlt, label: "After / 02" },
+        { src: beforeImage, alt: beforeAlt, label: "Before", width: beforeWidth, height: beforeHeight },
+        { src: afterImage, alt: afterAlt, label: "After", width: afterWidth, height: afterHeight },
       ].map((image) => (
-        <div key={image.label} className="bg-[hsl(var(--after-hours-paper))]">
-          <div className="aspect-[4/3] overflow-hidden">
-            <img src={image.src} alt={image.alt} className="h-full w-full object-cover" loading="lazy" decoding="async" width="800" height="600" />
-          </div>
-          <p className="border-t border-[hsl(var(--after-hours-plum)/0.2)] px-4 py-3 text-[0.62rem] font-semibold uppercase tracking-[0.15em] text-[hsl(var(--hp-ink)/0.72)]">{image.label}</p>
+        <div key={image.label} className="bg-[hsl(var(--hp-lavender))]">
+          <img
+            src={image.src}
+            alt={image.alt}
+            className="h-auto w-full"
+            loading="lazy"
+            decoding="async"
+            width={image.width}
+            height={image.height}
+          />
+          <p className="px-4 py-3 text-sm font-semibold text-[hsl(var(--hp-ink))]">{image.label}</p>
         </div>
       ))}
     </div>

@@ -7,7 +7,8 @@ const post = {
     category: "Colour",
     date: "May 5, 2026",
     readTime: "6 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-091.jpg?v=1747026587",
+    image: "/blog-images/foils-1200.webp",
+  imageAlt: "Long blonde hair from behind after a foils package at Hair Pinns",
     author: "Jena Pinn",
     content: {
       introduction: "I get a steady flow of clients in my chair after a box-dye disaster. They wanted highlights, spent thirty bucks at the chemist, and now they're sitting in front of me with patchy bands, brassy roots, or hair that won't take colour properly. So let me be straight with you about what box-dye highlights actually do at home, and when paying for foils is worth it.",

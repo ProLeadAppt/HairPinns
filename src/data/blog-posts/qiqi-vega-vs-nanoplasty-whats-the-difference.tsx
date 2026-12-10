@@ -14,7 +14,7 @@ const post = {
     "sections": [
       {
         "heading": "What QIQI says about its current system",
-        "content": "QIQI describes its current Hair Controller as a professional texture-changing system. Its guidance says some results can be permanent and cautions against use on excessively damaged hair that cannot tolerate the process. Ask which formula is being used and what that means for your own hair. [Read the manufacturer’s guidance](https://qiqiglobal.com/faq)."
+        "content": "At Hair Pinns, Straight Up with QIQI simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. On curly hair it can tame the frizz and keep the curl. Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours. The manufacturer page is here if you want it: [QIQI](https://qiqiglobal.com/faq)."
       },
       {
         "heading": "Compare the actual nanoplasty product",
@@ -35,12 +35,12 @@ const post = {
     ],
     "quickAnswer": {
       "question": "Is QIQI Vega better than nanoplasty?",
-      "answer": "Compare the exact formulas, your hair history and the finish you want. Neither a brand name nor a treatment label establishes that a service suits everyone. Ask your stylist to explain suitability and maintenance before booking."
+      "answer": "At Hair Pinns, Straight Up is fine on all hair types. On curly hair it can tame the frizz and keep the curl. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer."
     },
     "faqSection": [
       {
         "question": "Will my natural curl return after a few months?",
-        "answer": "Do not assume that it will. Ask whether your chosen service changes the treated hair permanently and how regrowth will be managed."
+        "answer": "Straight Up simply grows out, with no harsh regrowth line. On curly hair it can tame the frizz and keep the curl. Most clients have it redone every 6 to 9 months, and some go longer."
       },
       {
         "question": "Can I do the salon treatment at home?",

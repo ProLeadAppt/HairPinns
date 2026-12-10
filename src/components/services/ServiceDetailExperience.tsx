@@ -3,6 +3,7 @@ import { renderInlineLinks } from "@/lib/renderInlineLinks";
 import { Link } from "react-router-dom";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import RelatedContent from "@/components/RelatedContent";
+import ServiceGuides from "@/components/services/ServiceGuides";
 import ReviewProofBadge from "@/components/reviews/ReviewProofBadge";
 import { BOOK_CTA_LABEL, BOOK_URL, trackBookingClick } from "@/config/bookingConfig";
 import { BUSINESS_NAP } from "@/config/businessConfig";
@@ -253,6 +254,7 @@ const ServiceDetailExperience = ({
         </section>
       )}
 
+      <ServiceGuides categorySlug={categorySlug} />
       <RelatedContent topics={topics} excludeSlug={`${categorySlug}/${serviceSlug}`} heading="Learn more about this treatment" />
 
       <section data-service-detail-close="" className="bg-[hsl(var(--hp-lavender))] text-[hsl(var(--hp-ink))]">

@@ -122,6 +122,20 @@ const HeroHome = () => (
             ))}
           </div>
 
+          <nav aria-label="Popular questions" className="mt-4 grid gap-1 border-t border-[hsl(var(--hp-lilac))] pt-3 sm:grid-cols-2">
+            {[
+              ["/blog/whats-a-straight-up-smoothing-treatment", "What is Straight Up Smoothing?"],
+              ["/services/smoothing/mid-length-straight-up-smoothing", "How much is smoothing?"],
+              ["/services/kids-formal/high-school-formal-hairstyle", "Do you do kids formals?"],
+              ["/booking", "Salon gift cards"],
+            ].map(([href, label]) => (
+              <Link key={href} to={href} className="inline-flex min-h-11 items-center text-sm font-semibold text-[hsl(var(--hp-purple))] underline-offset-4 hover:underline">
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-[hsl(var(--hp-ink)/0.78)]">Fresha gift cards can be used in the salon on services or products. They expire after 3 years.</p>
+
           <div className="mt-8 flex max-w-md items-center gap-3 border-t border-[hsl(var(--hp-lilac))] pt-5 sm:mt-11 sm:gap-4 sm:pt-6">
             <picture className="shrink-0">
               <source

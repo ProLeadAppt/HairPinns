@@ -5,6 +5,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { BOOK_CTA_LABEL, BOOK_URL, trackBookingClick, trackPromoClick } from "@/config/bookingConfig";
 import { useCart } from "@/contexts/CartContext";
 import { SHOP_TAXONOMY } from "@/config/commerceNavigation";
+import { blogTopicNav } from "@/data/blogTopics";
 import { getHeaderPromotion } from "@/config/promotions";
 import { usePromotionNow } from "@/hooks/use-promotion-now";
 
@@ -23,6 +24,7 @@ const Header = () => {
   const { pathname } = useLocation();
   const [showPromo, setShowPromo] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [guidesOpen, setGuidesOpen] = useState(false);
   const [mobileMenuRequested, setMobileMenuRequested] = useState(false);
   const [showDesktopEnhancements, setShowDesktopEnhancements] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(min-width: 1280px)").matches
@@ -108,7 +110,19 @@ const Header = () => {
               ) : (
                 <Link to="/collections" className={navLinkClass}>Shop</Link>
               )}
-              <Link to="/blog" className={navLinkClass}>Hair care guides</Link>
+              <div className="relative" onMouseEnter={() => setGuidesOpen(true)} onMouseLeave={() => setGuidesOpen(false)}>
+                <Link to="/blog" className={navLinkClass} aria-expanded={guidesOpen} onFocus={() => setGuidesOpen(true)}>Advice</Link>
+                {guidesOpen ? (
+                  <div className="absolute left-0 top-full z-40 w-72 border border-[hsl(var(--hp-ink)/0.12)] bg-[hsl(var(--hp-lavender))] p-3 shadow-none">
+                    <Link to="/blog" className="flex min-h-11 items-center px-2 text-sm font-semibold" onClick={() => setGuidesOpen(false)}>All advice</Link>
+                    {blogTopicNav.map((topic) => (
+                      <Link key={topic.slug} to={`/blog/topic/${topic.slug}`} className="flex min-h-11 items-center px-2 text-sm" onClick={() => setGuidesOpen(false)}>
+                        {topic.title}
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
               <Link to="/about" className={navLinkClass}>About Jena</Link>
               <Link to="/services" className={navLinkClass}>Salon</Link>
               <Link to="/contact" className={navLinkClass}>Contact</Link>
@@ -199,7 +213,7 @@ const Header = () => {
                       <div className="mb-6 [&_input]:h-11 [&_input]:rounded-none [&_input]:border-[hsl(var(--after-hours-plum)/0.28)] [&_input]:bg-transparent">
                         {mobileMenuOpen ? (
                           <Suspense fallback={<div className="flex h-11 items-center border border-[hsl(var(--after-hours-plum)/0.28)] px-3 text-sm text-[hsl(var(--hp-ink)/0.58)]">Search products and articles...</div>}>
-                            <ProductSearch placeholder="Search shop + guides" maxResults={5} />
+                            <ProductSearch placeholder="Search shop and advice" maxResults={5} />
                           </Suspense>
                         ) : null}
                       </div>
@@ -230,7 +244,14 @@ const Header = () => {
                       </div>
 
                       <div className="mt-7 flex flex-col border-b border-[hsl(var(--after-hours-plum)/0.16)]">
-                        <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className={mobileNavLinkClass}>Hair care guides</Link>
+                        <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className={mobileNavLinkClass}>Advice</Link>
+                        <div className="grid grid-cols-1 border-b border-[hsl(var(--after-hours-plum)/0.16)] pb-2">
+                          {blogTopicNav.map((topic) => (
+                            <Link key={topic.slug} to={`/blog/topic/${topic.slug}`} onClick={() => setMobileMenuOpen(false)} className="inline-flex min-h-11 items-center pl-3 text-sm text-[hsl(var(--hp-ink))]">
+                              {topic.title}
+                            </Link>
+                          ))}
+                        </div>
                         <Link to="/about" onClick={() => setMobileMenuOpen(false)} className={mobileNavLinkClass}>About Jena</Link>
                         <Link to="/services" onClick={() => setMobileMenuOpen(false)} className={mobileNavLinkClass}>Salon services</Link>
                         <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className={mobileNavLinkClass}>Contact</Link>

@@ -7,7 +7,8 @@ const post = {
     category: "Education",
     date: "April 19, 2026",
     readTime: "5 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-118.jpg?v=1747030560",
+    image: "/blog-images/hot-towel-1200.webp",
+  imageAlt: "A hot towel treatment at the Hair Pinns basin",
     author: "Jena Pinn",
     content: {
       introduction: "How often you wash your hair is one of the top questions [I get asked in the salon](/blog/meet-jena-15-years-sutherland-shire). The honest answer depends on your hair type, scalp, and routine, not a universal rule. Here's a direct breakdown so you can figure out what's right for you.",

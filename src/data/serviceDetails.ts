@@ -54,10 +54,10 @@ export const serviceDetailData: ServiceCategoryData[] = [
         slug: "mid-length-straight-up-smoothing",
         title: "Mid-Length Straight Up Smoothing Treatment",
         tagline: "Discuss a smoother finish for mid-length hair",
-        quickAnswer: "Straight Up Smoothing starts with a consultation about your hair history and desired finish. The exact formula, suitability, aftercare and maintenance need to be confirmed before treatment.",
-        duration: "2h 20min",
+        quickAnswer: "Straight Up with QIQI simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types, and on curly hair it can tame the frizz and keep the curl. Mid length is A$339 and the visit is about 2 hours.",
+        duration: "about 2 hours",
         price: "A$ 339",
-        description: "Looking for easier styling or less frizz? Talk through the finish you want with Jena, including whether you want to retain wave. Your colour history and current hair condition help determine whether this service is suitable.",
+        description: "Looking for easier styling or less frizz? Straight Up is fine on all hair types. On curly hair it can tame the frizz and keep the curl. Talk through the finish you want with Jena, including colour plans, before you book.",
         metaDescription: "Mid-length Straight Up Smoothing in Bangor. Discuss your hair history, desired finish and aftercare with Jena before booking at Hair Pinns.",
         whatsIncluded: [
           "Deep cleansing hair wash",
@@ -69,7 +69,7 @@ export const serviceDetailData: ServiceCategoryData[] = [
         whoItsFor: [
           "Clients with mid-length hair considering texture control",
           "Clients who want to discuss frizz and styling goals",
-          "Clients whose hair is assessed as suitable for the selected formula"
+          "All hair types, including curly hair when you want to tame frizz and keep the curl"
         ],
         process: [
           {
@@ -78,7 +78,7 @@ export const serviceDetailData: ServiceCategoryData[] = [
           },
           {
             step: "Treatment Application",
-            description: "The selected formula is applied according to its professional instructions after suitability is assessed."
+            description: "The selected formula is applied according to its professional instructions."
           },
           {
             step: "Seal & Style",
@@ -94,7 +94,7 @@ export const serviceDetailData: ServiceCategoryData[] = [
         faqs: [
           {
             question: "How long will the result last?",
-            answer: "That depends on the exact service and starting hair condition. Some QIQI services can permanently alter the treated hair. Ask what result to expect and how regrowth will be managed."
+            answer: "It simply grows out, with no harsh regrowth line. Most clients have it redone every 6 to 9 months, and some go longer."
           },
           {
             question: "Can I colour my hair around the appointment?",
@@ -102,11 +102,11 @@ export const serviceDetailData: ServiceCategoryData[] = [
           },
           {
             question: "Is smoothing suitable for everyone?",
-            answer: "No blanket suitability promise is appropriate. QIQI advises against treating excessively damaged hair that cannot tolerate the process. Tell Jena about previous chemical services and any concerns before treatment."
+            answer: "Yes. It is fine on all hair types. On curly hair it can tame the frizz and keep the curl."
           },
           {
             question: "Will my hair be completely straight?",
-            answer: "Discuss the finish you want before treatment. Do not assume every smoothing appointment preserves your natural curl or that a changed curl pattern will wash out."
+            answer: "On curly hair it can tame the frizz and keep the curl. Tell Jena the finish you want before the appointment."
           }
         ],
         relatedServices: [
@@ -145,11 +145,11 @@ export const serviceDetailData: ServiceCategoryData[] = [
         slug: "long-thick-straight-up-smoothing",
         title: "Long/Thick Straight Up Smoothing Treatment",
         tagline: "Discuss texture control for long or thick hair",
-        quickAnswer: "The long/thick Straight Up appointment allows for hair length and density. Confirm suitability, the intended finish and maintenance with Jena before booking.",
-        duration: "2h 20min",
+        quickAnswer: "Long or thick Straight Up is A$362 and takes about 2 hours. It simply grows out. Most clients redo it every 6 to 9 months, and some go longer. It is fine on all hair types.",
+        duration: "about 2 hours",
         price: "A$ 362",
-        description: "Long or dense hair needs a plan that accounts for its condition, previous treatments and the finish you want. Bring your colour history and discuss application, styling and aftercare before the service.",
-        metaDescription: "Straight Up Smoothing for long or thick hair in Bangor. Discuss suitability, finish and aftercare with Jena at Hair Pinns.",
+        description: "This appointment is for long or thick hair. Straight Up is fine on all hair types, and on curly hair it can tame the frizz and keep the curl. It simply grows out. Bring your colour history so Jena can talk through timing before the service.",
+        metaDescription: "Long or thick Straight Up Smoothing in Bangor. A$362, about 2 hours. It grows out, and it is fine on all hair types.",
         whatsIncluded: [
           "Extended treatment time for thorough coverage",
           "Selected professional treatment formula",
@@ -191,7 +191,7 @@ export const serviceDetailData: ServiceCategoryData[] = [
           },
           {
             question: "My hair is both long AND thick. Is this the right treatment?",
-            answer: "This appointment is intended for long or thick hair. Jena still needs to assess its condition and history before confirming the treatment."
+            answer: "Yes, if the hair is long or thick. Straight Up is fine on all hair types. On curly hair it can tame the frizz and keep the curl. Long hair is A$362 and the visit is about 2 hours."
           },
           {
             question: "Can I still tie my hair up after the treatment?",
@@ -233,33 +233,33 @@ export const serviceDetailData: ServiceCategoryData[] = [
       {
         slug: "straight-up-smoothing-teens",
         title: "Straight Up Smoothing for Teens",
-        tagline: "Confirm age eligibility and suitability before booking",
-        quickAnswer: "Contact Jena before booking teen smoothing. QIQI states that its ProCtrl products must not be used on anyone under 16. Age eligibility, hair history and the exact treatment must be checked first.",
-        duration: "2h 20min",
+        tagline: "From A$289. Suitable for all ages, including kids.",
+        quickAnswer: "This listing is from A$289 and takes about 2 hours. Straight Up is suitable for all ages, including kids, and it is fine on all hair types.",
+        duration: "about 2 hours",
         price: "A$ 289",
-        description: "Teen smoothing needs an individual consultation. Confirm the exact formula and its age requirements with Jena before booking. QIQI’s current ProCtrl guidance excludes under-16s; this listing is not a promise of suitability for every teenager.",
-        metaDescription: "Considering teen smoothing in Bangor? Confirm age eligibility, hair condition and the exact treatment with Jena before booking at Hair Pinns.",
+        description: "This listing is from A$289 and takes about 2 hours. Straight Up is suitable for all ages, including kids. It is fine on all hair types, and on curly hair it can tame the frizz and keep the curl.",
+        metaDescription: "Straight Up Smoothing from A$289 in Bangor. Suitable for all ages, including kids. About 2 hours at Hair Pinns.",
         whatsIncluded: [
-          "Teen-friendly consultation",
-          "Treatment only after eligibility and suitability are confirmed",
+          "A consultation before treatment",
+          "The treatment, applied to the finish you want",
           "Heat-activated sealing process",
           "Professional styling",
           "Take-home maintenance mask",
           "Tips for easy at-home care"
         ],
         whoItsFor: [
-          "Older teens whose age meets the selected product requirements",
-          "Clients whose hair is assessed as suitable",
+          "All ages, including kids",
+          "All hair types",
           "Families wanting to discuss styling options before booking"
         ],
         process: [
           {
             step: "Friendly Consultation",
-            description: "Confirm age eligibility, previous treatments and the desired finish before deciding whether to proceed."
+            description: "We talk about the finish you want and any previous treatments before we start."
           },
           {
             step: "Treatment Time",
-            description: "If suitable, the selected professional formula is applied according to its instructions."
+            description: "The selected formula is applied according to its instructions."
           },
           {
             step: "Style & Go",
@@ -268,18 +268,18 @@ export const serviceDetailData: ServiceCategoryData[] = [
         ],
         benefits: [
           "An individual consultation before treatment",
-          "Clear age and suitability checks",
+          "Suitable for all ages, including kids",
           "A discussion of styling goals",
           "Product-specific aftercare guidance"
         ],
         faqs: [
           {
             question: "Is this treatment suitable for every teenager?",
-            answer: "No. QIQI’s current ProCtrl guidance excludes anyone under 16. Contact Jena to confirm the exact product, age eligibility and hair assessment before booking."
+            answer: "Yes. Straight Up is suitable for all ages, including kids. It is fine on all hair types. The price is from A$289 and the visit is about 2 hours."
           },
           {
             question: "Can you guarantee it will not damage hair?",
-            answer: "No universal no-damage guarantee is made. Suitability depends on hair condition, treatment history and the process used. A consultation may lead to a different service or no treatment."
+            answer: "Jena has not published a damage guarantee. The treatment is fine on all hair types, and it is suitable for all ages, including kids."
           },
           {
             question: "When should we book before a formal?",

@@ -7,7 +7,8 @@ const post = {
     category: "Products",
     date: "April 20, 2025",
     readTime: "5 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-064.jpg?v=1744178553",
+    image: "/blog-images/jena-products-1200.webp",
+  imageAlt: "Jena holding the hair products she uses at Hair Pinns",
     author: "Jena Pinn",
     content: {
       introduction: "Let's be honest, we've all grabbed a $6 shampoo bottle from the supermarket thinking we scored a bargain. But what if we told you that \"cheap\" product might be costing you more in the long run? Here's the lowdown on why salon products from Hair Pinns (like Juuce and Pure) are a smarter, healthier choice for your hair.",

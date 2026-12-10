@@ -8,7 +8,8 @@ const post = {
     category: "Salon",
     date: "April 20, 2025",
     readTime: "2 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-042.jpg?v=1744250283",
+    image: "/blog-images/salon-interior-1200.webp",
+    imageAlt: "The Hair Pinns salon in Bangor, with chairs, basins and the product wall",
     author: "Jena Pinn",
     content: {
       introduction: "Hair Pinns does not offer a sauna, and Jena does not claim that infrared heat strengthens hair, clears toxins, or stops shedding.",

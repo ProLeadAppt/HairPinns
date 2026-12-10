@@ -37,6 +37,7 @@ export default function ProductSearch({
   const [results, setResults] = useState<Product[]>([]);
   const [isSearching, setIsSearching] = useState(false);
   const [showResults, setShowResults] = useState(false);
+  const [searchFocused, setSearchFocused] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
   const [searchError, setSearchError] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
@@ -133,7 +134,11 @@ export default function ProductSearch({
           placeholder={placeholder}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          onFocus={() => trimmedQuery.length >= 2 && setShowResults(true)}
+          onFocus={() => {
+            setSearchFocused(true);
+            if (trimmedQuery.length >= 2) setShowResults(true);
+          }}
+          onBlur={() => setSearchFocused(false)}
           onKeyDown={(event) => {
             if (event.key === "Escape") {
               event.preventDefault();
@@ -154,6 +159,18 @@ export default function ProductSearch({
           </button>
         )}
       </form>
+
+      {searchFocused && trimmedQuery.length < 2 ? (
+        <div className="absolute right-0 top-full z-50 mt-2 w-[min(26rem,calc(100vw-2rem))] border border-[hsl(var(--after-hours-plum)/0.3)] bg-[hsl(var(--after-hours-cream))] p-3" onMouseDown={(event) => event.preventDefault()}>
+          <p className="text-[0.8125rem] font-medium text-[hsl(var(--hp-ink)/0.66)]">Try</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <Link to="/blog/topic/smoothing" className="inline-flex min-h-11 items-center border border-[hsl(var(--hp-ink)/0.2)] px-3 text-sm">Straight Up smoothing</Link>
+            <Link to="/blog/topic/colour" className="inline-flex min-h-11 items-center border border-[hsl(var(--hp-ink)/0.2)] px-3 text-sm">Colour</Link>
+            <Link to="/booking" className="inline-flex min-h-11 items-center border border-[hsl(var(--hp-ink)/0.2)] px-3 text-sm">Salon gift cards</Link>
+            <p className="basis-full text-sm leading-6 text-[hsl(var(--hp-ink)/0.78)]">Fresha gift cards can be used in the salon on services or products. They expire after 3 years.</p>
+          </div>
+        </div>
+      ) : null}
 
       {panelVisible && (
         <section id={suggestionsId} data-search-suggestions="" aria-label="Search suggestions" className="absolute right-0 top-full z-50 mt-2 max-h-[min(32rem,70vh)] w-[min(26rem,calc(100vw-2rem))] overflow-y-auto border border-[hsl(var(--after-hours-plum)/0.3)] bg-[hsl(var(--after-hours-cream))] text-[hsl(var(--hp-ink))] shadow-[0_1rem_3rem_hsl(var(--after-hours-plum)/0.18)]">

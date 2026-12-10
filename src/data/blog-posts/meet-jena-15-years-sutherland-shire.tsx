@@ -8,7 +8,8 @@ const post = {
   category: "About",
   date: "April 19, 2026",
   readTime: "5 min read",
-  image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-091.jpg?v=1747026587",
+  image: "/blog-images/jena-headshot-1200.webp",
+  imageAlt: "Jena Pinn, hairdresser and owner of Hair Pinns in Bangor",
   author: "Jena Pinn",
   content: {
     introduction: "I'm Jena Pinn, the founder and stylist behind Hair Pinns in Bangor. Hair Pinns has served local clients since 2009. I built the salon around clear advice, continuity, and hair care that fits the person sitting in the chair.",

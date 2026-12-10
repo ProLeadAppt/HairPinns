@@ -8,7 +8,8 @@ const post = {
     category: "Seasonal",
     date: "May 22, 2025",
     readTime: "6 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-119.jpg?v=1747030697",
+    image: "",
+  imageAlt: "Hair Pinns advice. This note has no photo yet.",
     author: "Jena Pinn",
     content: {
       introduction: "As the chilly winds and heavy rains roll into Sydney, our hair often bears the brunt of the season. Winter can leave strands dry, frizzy, and lacking shine, but with the right care (and products), your hair can stay healthy, hydrated, and looking fabulous all season long.",

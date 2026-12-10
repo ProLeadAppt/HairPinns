@@ -1,31 +1,47 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
-const ProgressBar = () => {
-  const [progress, setProgress] = useState(0);
+/** Slim reading meter under the sticky header. Updates the bar directly so scrolling does not re-render the article. */
+export default function ProgressBar() {
+  const bar = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const calculateProgress = () => {
-      const windowHeight = window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight;
-      const scrollTop = window.scrollY;
-      const trackLength = documentHeight - windowHeight;
-      const percentage = (scrollTop / trackLength) * 100;
-      setProgress(Math.min(100, Math.max(0, percentage)));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const header = document.querySelector("header");
+      const top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 64;
+      if (track.current) track.current.style.top = `${top}px`;
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = room > 0 ? Math.min(100, Math.max(0, (window.scrollY / room) * 100)) : 0;
+      if (bar.current) bar.current.style.transform = `scaleX(${percent / 100})`;
+      track.current?.setAttribute("aria-valuenow", String(Math.round(percent)));
     };
-
-    calculateProgress();
-    window.addEventListener("scroll", calculateProgress);
-    return () => window.removeEventListener("scroll", calculateProgress);
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-muted/30">
-      <div 
-        className="h-full bg-brand-500 transition-all duration-150 ease-out"
-        style={{ width: `${progress}%` }}
-      />
+    <div
+      ref={track}
+      className="fixed inset-x-0 top-16 z-[60] h-0.5 bg-[hsl(var(--hp-ink)/0.12)]"
+      role="progressbar"
+      aria-label="Reading progress"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={0}
+    >
+      <div ref={bar} className="h-full w-full origin-left scale-x-0 bg-[hsl(var(--hp-purple))]" />
     </div>
   );
-};
-
-export default ProgressBar;
+}

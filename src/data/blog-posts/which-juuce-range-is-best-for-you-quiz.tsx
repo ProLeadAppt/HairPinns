@@ -7,7 +7,8 @@ const post = {
     category: "Education",
     date: "April 20, 2025",
     readTime: "5 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-091.jpg?v=1747026587",
+    image: "/blog-images/jena-products-1200.webp",
+  imageAlt: "Jena holding the hair products she uses at Hair Pinns",
     author: "Jena Pinn",
     content: {
       introduction: "Your dream hair is one quiz away. Answer these 7 quick questions and find your perfect Juuce match, made to suit your hair type, vibe, and lifestyle.",
