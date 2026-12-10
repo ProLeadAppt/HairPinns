@@ -10,11 +10,11 @@ const post = {
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-064.jpg?v=1744178553",
     author: "Jena Pinn",
     content: {
-      introduction: "'How long does keratin smoothing last?' is asked before almost every booking. The honest answer: anywhere from 4 weeks to 5 months, it varies more than any other treatment category. Here's what actually controls it, and how to maximise your result.",
+      introduction: "For Straight Up at Hair Pinns, it simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. On curly hair it can tame the frizz and keep the curl.",
       sections: [
         {
           heading: "By Treatment Type",
-          content: "Straight Up Smoothing: how long it lasts depends on your hair and the service. Jena will tell you at your consult. Some QIQI services can permanently alter the treated hair. Other treatment names (keratin, nanoplasty, Brazilian Blowout) are not the same service, and this page does not give them a month count until Jena confirms it. Read the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment)."
+          content: "Straight Up Smoothing simply grows out, with no harsh regrowth line. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours. Other treatment names are not the same service, and this page does not give them a month count. Read the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment)."
         },
         {
           heading: "The Single Biggest Factor: Aftercare Shampoo",
@@ -30,28 +30,28 @@ const post = {
         },
         {
           heading: "When to Book Your Refresh",
-          content: "Signs you need a refresh: frizz returning in humidity, hair feeling less manageable at the mid-lengths, blow-dry time increasing back to pre-treatment levels. Don't wait until it's completely gone, book when you're 70 to 80% to that point so you never fully lose the result. Most Hair Pinns clients book refreshes at the 10-week mark for Straight Up, 14-week mark for QIQI Vega."
+          content: "Straight Up simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. Book again when frizz is back in humidity, the mid-lengths feel less manageable, or the blow-dry is taking longer."
         }
       ],
       quickAnswer: {
         question: "How long does keratin smoothing last?",
-        answer: "For Straight Up Smoothing, how long it lasts depends on your hair and the service. Jena will tell you at your consult. This page does not give a month count for other treatment names until she confirms them."
+        answer: "Straight Up simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. This page does not give a month count for other treatment names."
       },
       keyTakeaways: [
-        "Straight Up: length of result is confirmed at your consult, not as a fixed month count",
+        "Straight Up simply grows out. Most clients redo it every 6 to 9 months, and some go longer",
         "Sulfate-free shampoo is the #1 factor, drugstore shampoo kills treatments fast",
         "Chlorine, sun, heat above 200°C, and hard water all shorten results",
         "Leave-in + silk pillowcase + weekly bond mask = advertised duration",
-        "Book your refresh at 70 to 80% fade, not 100%, never fully lose the result"
+        "Most clients book Straight Up again every 6 to 9 months, and some go longer"
       ],
       faqSection: [
         {
           question: "What is keratin smoothing?",
-          answer: "It is a salon smoothing service. At Hair Pinns that means Straight Up Smoothing, after Jena checks your hair. How long it lasts depends on your hair and the service.",
+          answer: "At Hair Pinns that means Straight Up Smoothing. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types.",
         },
         {
           question: "How much does keratin smoothing cost in Sydney?",
-          answer: "From $200 (short) to $450 (long), depending on hair length, density, and the specific treatment. Hair Pinns publishes prices online and offers free in-salon consultations.",
+          answer: "At Hair Pinns, Straight Up is teens from A$289, mid length A$339 and long A$362. The visit is about 2 hours.",
         },
         {
           question: "Is keratin smoothing the same as a Brazilian Blowout?",
@@ -63,7 +63,7 @@ const post = {
         },
         {
           question: "How long does keratin smoothing last?",
-          answer: "How long it lasts depends on your hair and the service. Jena will tell you what to expect at your consult, including how regrowth will be managed.",
+          answer: "Straight Up simply grows out, with no harsh regrowth line. Most clients have it redone every 6 to 9 months, and some go longer.",
         }
       ],
     },

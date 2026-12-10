@@ -1387,7 +1387,7 @@ test('after-hours service directory shows only verified public Fresha options at
   await expect(disclosure).toHaveAttribute('open', '');
   await expect(disclosure.getByText('Discuss the intended finish, hair history and aftercare', { exact: false })).toBeVisible();
   await expect(detailedService.getByText('A$ 362', { exact: true })).toBeVisible();
-  await expect(detailedService.getByText('2h 20min · 2 services', { exact: true })).toBeVisible();
+  await expect(detailedService.getByText('about 2 hours · 2 services', { exact: true })).toBeVisible();
 
   const close = page.locator('[data-services-close]');
   await close.scrollIntoViewIfNeeded();
@@ -1415,7 +1415,7 @@ test('after-hours service detail keeps booking, guidance and schemas intact at F
   const detail = page.locator('[data-service-detail]');
   await expect(detail.getByRole('heading', { level: 1, name: 'Mid-Length Straight Up Smoothing Treatment' })).toBeVisible();
   await expect(page.locator('[data-service-detail-hero]').getByText('A$ 339', { exact: true })).toBeVisible();
-  await expect(page.locator('[data-service-detail-hero]').getByText('2h 20min', { exact: true })).toBeVisible();
+  await expect(page.locator('[data-service-detail-hero]').getByText('about 2 hours', { exact: true })).toBeVisible();
   await expect(page.locator('[data-service-detail-hero] .speakable-quick-answer')).toBeVisible();
 
   const heroBooking = page.locator('[data-service-detail-hero]').getByRole('link', { name: 'Book now' });

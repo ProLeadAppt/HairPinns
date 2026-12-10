@@ -1,4 +1,6 @@
 import { BlogPostTemplate } from "@/pages/BlogPost";
+import beforePhoto from "@/assets/blog/straight-up-before-1200.webp";
+import afterPhoto from "@/assets/blog/straight-up-after-1200.webp";
 
 const post = {
     slug: "truth-about-shampoo-after-straight-up-treatment",
@@ -7,10 +9,23 @@ const post = {
     category: "Treatments",
     date: "May 25, 2025",
     readTime: "5 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Aromaganics-1.jpg?v=1746879807",
+    image: afterPhoto,
+    imageAlt: "The same long brunette hair from behind after Straight Up smoothing at Hair Pinns, sleek and glossy",
+    imageCaption: "After Straight Up smoothing. The pair below is the same hair, from behind, before and after.",
     author: "Jena Pinn",
     content: {
-      introduction: "I genuinely want my clients to get the best, longest-lasting results from their QIQI Straight Up Treatment. As a stylist, I never want to overwhelm my clients with product rules, but when it comes to QIQI Vega (Straight Up Treatment), aftercare really does matter. I recommend this treatment because it transforms your hair. Soft, smooth, frizz-free, and I want you to enjoy those results for as long as possible. But here's the thing: the wrong shampoo can undo it fast. And I've seen it happen more than once.",
+      introduction: "Straight Up with QIQI simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. The shampoo you use in between is what I want you to get right, because the wrong one can make the hair feel rough again before you are ready to redo it.",
+      beforeAfter: {
+        beforeImage: beforePhoto,
+        afterImage: afterPhoto,
+        beforeAlt: "Long brunette hair from behind before a Straight Up smoothing treatment at Hair Pinns, with frizz and wave visible",
+        afterAlt: "The same long brunette hair from behind after Straight Up smoothing at Hair Pinns, sleek and glossy",
+        beforeWidth: 1200,
+        beforeHeight: 1600,
+        afterWidth: 1200,
+        afterHeight: 1063,
+        caption: "Before and after Straight Up smoothing at Hair Pinns. This is the result the aftercare is looking after.",
+      },
       sections: [
         {
           heading: "Why Can One Wash Make a Difference?",
@@ -47,7 +62,7 @@ const post = {
       faqSection: [
         {
           question: "What is a Straight Up Smoothing treatment?",
-          answer: "A QIQI smoothing service at Hair Pinns. Jena checks your hair history and the finish you want before she books it. How long it lasts depends on your hair and the service. Some QIQI services can permanently alter the treated hair. Read the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment).",
+          answer: "A QIQI smoothing service at Hair Pinns. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. Teens from A$289, mid length A$339, long A$362. About 2 hours. Read the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment).",
         },
         {
           question: "What shampoo should I use after Straight Up Smoothing?",
@@ -59,7 +74,7 @@ const post = {
         },
         {
           question: "How long does Straight Up Smoothing last?",
-          answer: "How long it lasts depends on your hair and the service. Jena will tell you what to expect at your consult, including how regrowth will be managed.",
+          answer: "It simply grows out, with no harsh regrowth line. Most clients have it redone every 6 to 9 months, and some go longer.",
         },
         {
           question: "Is Straight Up Smoothing safe for coloured hair?",

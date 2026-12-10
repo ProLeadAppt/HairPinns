@@ -166,7 +166,8 @@ export default function ProductSearch({
           <div className="mt-2 flex flex-wrap gap-2">
             <Link to="/blog/topic/smoothing" className="inline-flex min-h-11 items-center border border-[hsl(var(--hp-ink)/0.2)] px-3 text-sm">Straight Up smoothing</Link>
             <Link to="/blog/topic/colour" className="inline-flex min-h-11 items-center border border-[hsl(var(--hp-ink)/0.2)] px-3 text-sm">Colour</Link>
-            <Link to="/products/hair-pinns-gift-card" className="inline-flex min-h-11 items-center border border-[hsl(var(--hp-ink)/0.2)] px-3 text-sm">Gift cards</Link>
+            <Link to="/booking" className="inline-flex min-h-11 items-center border border-[hsl(var(--hp-ink)/0.2)] px-3 text-sm">Salon gift cards</Link>
+            <p className="basis-full text-sm leading-6 text-[hsl(var(--hp-ink)/0.78)]">Fresha gift cards can be used in the salon on services or products. They expire after 3 years.</p>
           </div>
         </div>
       ) : null}

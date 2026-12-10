@@ -40,7 +40,7 @@ for (const match of entries) {
   const postPath = join(root, "src/data/blog-posts", `${slug}.tsx`);
   try {
     const source = readFileSync(postPath, "utf8");
-    if (!/figure:|<img/.test(source)) warnings.push(`${slug}: priority post has no in-body figure in the file`);
+    if (!/figure:|beforeAfter:|<img/.test(source)) warnings.push(`${slug}: priority post has no in-body figure in the file`);
   } catch {
     warnings.push(`${slug}: priority post has no local file, so the page must supply a fallback photo`);
   }

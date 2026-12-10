@@ -1,3 +1,5 @@
+import straightUpAfter from "@/assets/blog/straight-up-after-1200.webp";
+
 export type HomeFeaturedGuide = {
   slug: string;
   title: string;
@@ -13,11 +15,11 @@ export const homeFeaturedGuides: HomeFeaturedGuide[] = [
   {
     slug: "whats-a-straight-up-smoothing-treatment",
     title: "What's a Straight Up Smoothing Treatment?",
-    excerpt: "A QIQI smoothing service at Hair Pinns in Bangor. Jena checks your hair first, then talks through the finish, the time and the price.",
+    excerpt: "Straight Up with QIQI simply grows out. Most clients redo it every 6 to 9 months. Teens from A$289, mid length A$339, long A$362. About 2 hours.",
     category: "Treatments",
     readTime: "5 min read",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-050.jpg?v=1744178399",
-    imageAlt: "Juuce Botanic Oil Serum, a finishing product from the salon shelf",
+    image: straightUpAfter,
+    imageAlt: "Long brunette hair from behind after Straight Up smoothing at Hair Pinns, sleek and glossy",
   },
   {
     slug: "coloured-hair-care-routine",

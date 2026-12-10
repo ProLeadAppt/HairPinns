@@ -52,22 +52,22 @@ export const serviceCategories: ServiceCategory[] = [
       services: [
         {
           title: "Mid-Length Straight Up Smoothing Treatment",
-          duration: "2h 20min",
+          duration: "about 2 hours",
           serviceCount: "2 services",
           price: "A$ 339"
         },
         {
           title: "Long/Thick Straight Up Smoothing Treatment",
-          duration: "2h 20min",
+          duration: "about 2 hours",
           serviceCount: "2 services",
           description: "Discuss the intended finish, hair history and aftercare with Jena before choosing this service.",
           price: "A$ 362"
         },
         {
           title: "Straight Up Smoothing for Teens",
-          duration: "2h 20min",
+          duration: "about 2 hours",
           serviceCount: "2 services",
-          description: "Confirm age eligibility and suitability with Jena before booking. QIQI ProCtrl products are not for under-16s.",
+          description: "From A$289, about 2 hours. Fine on all hair types. QIQI ProCtrl is not for under 16s, so contact Jena before booking.",
           price: "A$ 289"
         }
       ]

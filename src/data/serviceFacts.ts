@@ -38,23 +38,23 @@ export function serviceFacts(servicePath: string): QuickFacts | undefined {
   };
 }
 
-/** Prices and timing copied from the three live Straight Up service pages. */
+/** Jena, December 2026: Straight Up grows out, suits all hair types, and these are the prices and time. */
+export const straightUpWear =
+  "Straight Up with QIQI simply grows out. Most clients have it redone every 6 to 9 months, and some go longer.";
+export const straightUpHair =
+  "It is fine on all hair types. On curly hair it can tame the frizz and keep the curl.";
+export const straightUpPrice =
+  "Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours.";
+
 export function straightUpFacts(): QuickFacts {
-  const teens = findService("smoothing", "straight-up-smoothing-teens");
-  const mid = findService("smoothing", "mid-length-straight-up-smoothing");
-  const long = findService("smoothing", "long-thick-straight-up-smoothing");
-  const price = [teens, mid, long]
-    .filter((service): service is NonNullable<typeof service> => Boolean(service))
-    .map((service) => service.price.replace(/\s+/g, ""))
-    .join(" / ");
   return {
     title: "Straight Up Smoothing",
     rows: [
-      { label: "Price", value: `${price} (teens, mid-length, long or thick)` },
-      { label: "Time", value: mid?.duration || "2h 20min" },
-      { label: "Good for", value: "A chat about frizz and styling time" },
-      { label: "Not for", value: "Hair Jena assesses as unsuitable. QIQI ProCtrl is not for under 16s." },
-      { label: "Next step", value: "Jena checks your hair first" },
+      { label: "Price", value: "Teens from A$289, mid length A$339, long A$362" },
+      { label: "Time", value: "About 2 hours" },
+      { label: "How it wears", value: "It simply grows out. Most clients redo it every 6 to 9 months. Some go longer." },
+      { label: "Hair", value: "Fine on all hair types. On curly hair it can tame frizz and keep the curl." },
+      { label: "Age", value: "QIQI ProCtrl is not for under 16s. Contact Jena first for teens." },
     ],
     bookHref: BOOK_URL,
     messageHref: BUSINESS_NAP.phone.sms,

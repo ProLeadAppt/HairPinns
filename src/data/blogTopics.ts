@@ -1,4 +1,4 @@
-import smoothingImage from "@/assets/blog/qiqi-bare-repair-oil.webp";
+import smoothingImage from "@/assets/blog/straight-up-after-1200.webp";
 import colourImage from "@/assets/blog/lamellar-vitality-range.webp";
 import everydayImage from "@/assets/images/Juuce-038.webp";
 import repairImage from "@/assets/blog/heat-protection-products.webp";
@@ -37,10 +37,10 @@ export const blogTopics: BlogTopic[] = [
     slug: "smoothing",
     title: "Smoothing and Straight Up",
     description: "Straight Up Smoothing, keratin and frizz control.",
-    blurb: "What Straight Up Smoothing is, who it suits, and how to look after it.",
+    blurb: "Straight Up grows out, suits all hair types, and here is how to look after it.",
     serviceHub: {"label":"Straight Up Smoothing","href":"/services/smoothing/mid-length-straight-up-smoothing"},
     image: smoothingImage,
-    imageAlt: "QIQI Bare Repair Oil, a finishing product from the Hair Pinns shelf",
+    imageAlt: "Long brunette hair from behind after Straight Up smoothing at Hair Pinns, sleek and glossy",
     keywords: ["straight up","smoothing","keratin","qiqi","vega","frizz"],
     slugs: [
         "whats-a-straight-up-smoothing-treatment",

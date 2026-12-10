@@ -18,7 +18,7 @@ const post = {
         },
         {
           heading: "Pricing",
-          content: "The current starting prices on Fresha are A$289 for teens, A$339 for mid-length hair and A$362 for long or thick hair. Please check the live booking page for the final option and price before confirming. Treatment suitability and maintenance vary with your hair, so ask me if you are unsure which appointment to choose."
+          content: "Straight Up at Hair Pinns is teens from A$289, mid length A$339 and long A$362. The visit is about 2 hours. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types, and on curly hair it can tame the frizz and keep the curl."
         }
       ],
       faqSection: [

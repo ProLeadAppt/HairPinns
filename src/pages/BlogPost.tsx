@@ -12,6 +12,7 @@ import GiftGuideBody from "@/components/blog/GiftGuideBody";
 import QuickAnswer from "@/components/blog/QuickAnswer";
 import KeyTakeaways from "@/components/blog/KeyTakeaways";
 import ArticleFigure from "@/components/blog/ArticleFigure";
+import BeforeAfter from "@/components/blog/BeforeAfter";
 import SectionBody from "@/components/blog/SectionBody";
 import PostLayout from "@/components/blog/PostLayout";
 import SEOHead from "@/components/SEOHead";
@@ -160,6 +161,7 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
             <QuickAnswer question={post.content.quickAnswer.question} answer={post.content.quickAnswer.answer} />
           ) : null}
           <p className="mb-8 max-w-[68ch] text-[1.125rem] leading-[1.7] text-pretty">{renderInlineLinks(post.content.introduction)}</p>
+          {post.content.beforeAfter ? <BeforeAfter {...post.content.beforeAfter} /> : null}
           {post.content.stylistTip ? (
             <aside aria-label="From Jena" className="my-8 bg-[hsl(var(--hp-lavender))] p-5">
               <h2 className="font-heading text-2xl">From Jena</h2>
