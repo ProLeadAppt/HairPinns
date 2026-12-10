@@ -281,6 +281,13 @@ async function main() {
   urls.push(url(`${BASE}/contact`, 'monthly', 0.8, contactMod));
   urls.push(url(`${BASE}/collections`, 'weekly', 0.9, colMod));
   urls.push(url(`${BASE}/blog`, 'weekly', 0.8, blogIdxMod));
+  const topicNav = readFileSync(resolve(root, 'src/data/blogTopics.ts'), 'utf8');
+  const topicBlock = topicNav.match(/export const blogTopicNav = \[([\s\S]*?)\];/);
+  if (!topicBlock) throw new Error('[sitemap] blogTopicNav is missing');
+  const topicMod = gitLastMod('src/data/blogTopics.ts');
+  [...topicBlock[1].matchAll(/slug: "([^"]+)"/g)].forEach((match) => {
+    urls.push(url(`${BASE}/blog/topic/${match[1]}`, 'weekly', 0.7, topicMod));
+  });
   urls.push(url(`${BASE}/updates`, 'weekly', 0.6, updatesIdxMod));
 
   const updateEntries = await getShopifyUpdates();

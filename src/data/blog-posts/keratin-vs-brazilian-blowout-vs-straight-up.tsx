@@ -14,7 +14,7 @@ const post = {
       sections: [
         {
           heading: "The Three Categories, Clearly Defined",
-          content: "True keratin treatment: uses a keratin-based solution sealed with heat. Modern versions are formaldehyde-free. Results last 3 to 5 months. Reduces frizz significantly and can straighten curls depending on formulation. Brazilian blowout (brand name Brazilian Blowout®, also used generically): a specific protein-based treatment originally formulated in Brazil. Historically contained formaldehyde; current formulations have reformulated but concerns linger. Results last 2 to 3 months. Amino-acid smoothing (Straight Up Smoothing): a newer category using amino acids to smooth the cuticle without changing hair structure. No formaldehyde, no harsh chemicals. Results last 8 to 12 weeks. Hair keeps natural movement."
+          content: "True keratin treatment: uses a keratin-based solution sealed with heat. Modern versions are formaldehyde-free. Results last 3 to 5 months. Reduces frizz significantly and can straighten curls depending on formulation. Brazilian blowout (brand name Brazilian Blowout®, also used generically): a specific protein-based treatment originally formulated in Brazil. Historically contained formaldehyde; current formulations have reformulated but concerns linger. Results last 2 to 3 months. Straight Up Smoothing at Hair Pinns is a QIQI smoothing service. Jena checks suitability first. The live menu is 2h 20min, at A$289, A$339 or A$362 depending on the version. How long it lasts depends on your hair and the service. Some QIQI services can permanently alter the treated hair."
         },
         {
           heading: "Which Keeps Natural Movement, Which Flattens It?",
@@ -51,10 +51,10 @@ const post = {
       },
       quickAnswer: {
         question: "What's the difference between keratin, Brazilian blowout, and Straight Up Smoothing?",
-        answer: "Straight Up Smoothing uses amino acids, keeps natural movement, and lasts 8 to 12 weeks ($400 to $600). Keratin treatments use keratin sealed with heat, straighten more, and last 3 to 5 months ($500 to $900). Brazilian blowout uses protein and produces the straightest result but is the most polarising ($450 to $750). Choose Straight Up for gentle natural results, keratin for long-lasting straightness."
+        answer: "Straight Up Smoothing is the Hair Pinns service. The live menu is A$289, A$339 or A$362, and the visit is 2h 20min. How long it lasts depends on your hair and the service. Ask Jena before you compare it with treatments she does not do in the salon."
       },
       keyTakeaways: [
-        "Straight Up = amino acids, keeps natural wave, 8 to 12 weeks, gentlest",
+        "Straight Up = the Hair Pinns smoothing service. Jena checks your hair first. Length of result is confirmed at your consult",
         "Keratin = true keratin sealed with heat, 3 to 5 months, straighter result",
         "Brazilian blowout = protein concentrate, most polarising, straightest",
         "Pricing: $400 to $600 Straight Up, $500 to $900 keratin, $450 to $750 Brazilian",
@@ -63,7 +63,7 @@ const post = {
       faqSection: [
         {
           question: "Keratin vs Brazilian Blowout vs Straight Up, which should I get?",
-          answer: "Brazilian Blowout: soft, natural, lasts 3 months, OK for coloured hair. Keratin: stronger hold, lasts 4-6 months, takes 2-3 hours. Straight Up Smoothing: permanent, lasts 6-12 months, single 3-4 hour service. Jena does a free 10-minute consultation to match your hair to the right one.",
+          answer: "Straight Up Smoothing is the service Jena offers at Hair Pinns. It is 2h 20min on the live menu. How long it lasts depends on your hair and the service. Some QIQI services can permanently alter the treated hair. Ask her which finish you want before comparing it with treatments she does not perform.",
         },
         {
           question: "Is Brazilian Blowout safe?",

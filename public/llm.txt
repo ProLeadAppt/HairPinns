@@ -1,4 +1,4 @@
-# GENERATED FILE - DO NOT EDIT. Canonical source date: 2026-11-26
+# GENERATED FILE - DO NOT EDIT. Canonical source date: 2026-12-08
 
 # Hair Pinns: full crawler context
 
@@ -26,7 +26,7 @@ Timezone: Australia/Sydney. Hours source checked 2026-07-25.
 
 ## Published surfaces
 
-- 66 active guides
+- 75 active guides
 - 15 service detail pages
 - 18 salon service-area pages
 - 20 Australian shipping pages
@@ -52,6 +52,7 @@ Timezone: Australia/Sydney. Hours source checked 2026-07-25.
 
 ## Active guide URLs
 
+- https://hairpinns.com/blog/summer-hair-care-coloured-hair/
 - https://hairpinns.com/blog/plan-hair-appointment-before-event/
 - https://hairpinns.com/blog/kids-hair-gift-ideas/
 - https://hairpinns.com/blog/best-hair-products-australia-2025/
@@ -118,6 +119,14 @@ Timezone: Australia/Sydney. Hours source checked 2026-07-25.
 - https://hairpinns.com/blog/small-hair-gifts-under-30/
 - https://hairpinns.com/blog/how-to-use-juuce-hair-products/
 - https://hairpinns.com/blog/how-to-apply-hair-finishing-products/
+- https://hairpinns.com/blog/topic/smoothing/
+- https://hairpinns.com/blog/topic/colour/
+- https://hairpinns.com/blog/topic/everyday/
+- https://hairpinns.com/blog/topic/repair/
+- https://hairpinns.com/blog/topic/seasons/
+- https://hairpinns.com/blog/topic/kids-events/
+- https://hairpinns.com/blog/topic/gifts-products/
+- https://hairpinns.com/blog/topic/salon/
 
 ## Service URLs
 

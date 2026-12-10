@@ -47,7 +47,7 @@ const post = {
       faqSection: [
         {
           question: "What is a Straight Up Smoothing treatment?",
-          answer: "A chemical service that permanently relaxes the curl pattern at the bond level, leaving hair frizz-free, smooth, and blow-dryable in 5 minutes. Lasts 6-12 months depending on hair type and home care.",
+          answer: "A QIQI smoothing service at Hair Pinns. Jena checks your hair history and the finish you want before she books it. How long it lasts depends on your hair and the service. Some QIQI services can permanently alter the treated hair. Read the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment).",
         },
         {
           question: "What shampoo should I use after Straight Up Smoothing?",
@@ -55,15 +55,15 @@ const post = {
         },
         {
           question: "Can I colour my hair after Straight Up Smoothing?",
-          answer: "Yes, but wait 2 weeks. The cuticle needs time to settle. Always do a strand test, colour can grab differently on smoothed hair, especially if it's been pre-lightened.",
+          answer: "Discuss your colour and bleach plans before booking. QIQI notes that artificial colour may shift. Timing must follow the exact treatment and colour-service instructions.",
         },
         {
           question: "How long does Straight Up Smoothing last?",
-          answer: "6 months on fine hair, 9-12 months on coarse or virgin hair. The treatment grows out with your natural curl, so it's not 'gone', it just returns gradually at the root.",
+          answer: "How long it lasts depends on your hair and the service. Jena will tell you what to expect at your consult, including how regrowth will be managed.",
         },
         {
           question: "Is Straight Up Smoothing safe for coloured hair?",
-          answer: "Yes, but colour must go on AFTER smoothing, not before. The smoothing service opens the cuticle, and applying colour on top of freshly smoothed hair causes uneven grab. Jena sequences them 2-3 weeks apart.",
+          answer: "Do not assume a set gap. Discuss colour and bleach plans before booking, and follow the instructions for the exact treatment and colour service.",
         }
       ],
     },

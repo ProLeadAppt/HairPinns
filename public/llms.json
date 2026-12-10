@@ -1,7 +1,7 @@
 {
   "_meta": {
     "notice": "GENERATED FILE - DO NOT EDIT",
-    "sourceDate": "2026-11-26"
+    "sourceDate": "2026-12-08"
   },
   "@context": "https://schema.org",
   "@type": [
@@ -116,8 +116,8 @@
     "https://www.facebook.com/Hair.Pinns/"
   ],
   "routeSummary": {
-    "total": 291,
-    "blogs": 66,
+    "total": 300,
+    "blogs": 75,
     "services": 15,
     "areas": 18,
     "shipping": 20,
@@ -125,7 +125,7 @@
     "products": 132
   },
   "discovery": {
-    "sourceDate": "2026-11-26",
+    "sourceDate": "2026-12-08",
     "generatedFrom": [
       "src/config/entityRegistry.ts",
       "scripts/collect-prerender-routes.js"

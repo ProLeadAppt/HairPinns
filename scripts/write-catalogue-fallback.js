@@ -61,7 +61,7 @@ export async function writeCatalogueFallback(root) {
     for (let page = 1; page <= 20; page += 1) {
       const payload = await fetchJson(`/collections/${encodeURIComponent(handle)}/products.json?limit=250&page=${page}`);
       const batch = Array.isArray(payload?.products) ? payload.products : [];
-      collectionProducts.push(...batch);
+      collectionProducts.push(...batch.filter((product) => productHandles.includes(product.handle)));
       if (batch.length < 250) break;
     }
     collections[handle] = { collection: meta.collection, products: collectionProducts };

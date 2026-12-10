@@ -609,10 +609,10 @@ test('journal search finds advice by topic and recovers from no results', async 
   await expect(page.getByRole('heading', { name: /Prevent Heat Damage/i }).first()).toBeVisible();
 
   await search.fill('query-that-cannot-match-any-hair-guide');
-  await expect(page.getByRole('heading', { name: 'Try a broader hair question.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Nothing found for/ })).toBeVisible();
   await page.getByRole('button', { name: 'Clear search and filters' }).click();
   await expect(search).toHaveValue('');
-  await expect(page.getByText(/field notes \/ Bangor, NSW/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Hair advice from Jena' })).toBeVisible();
 });
 
 test('refreshed sulfate-free guide uses current verified product evidence', async ({ page }) => {

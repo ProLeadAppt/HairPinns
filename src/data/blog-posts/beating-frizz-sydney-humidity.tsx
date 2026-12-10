@@ -34,11 +34,11 @@ const post = {
         },
         {
           heading: "The Salon Treatment That Changes Everything: Straight Up Smoothing",
-          content: "If your hair is frizz-prone and humidity is ruining your life from October to March, a salon smoothing treatment is the biggest upgrade available. Straight Up Smoothing is our signature treatment, no formaldehyde, suits most hair types, and gives 8 to 12 weeks of frizz-free hair through Sydney humidity. It doesn't make hair poker-straight, it seals the cuticle so humidity can't penetrate. Most clients say it changed their relationship with hair in summer. Priced $220 to $480 depending on length. Book a consultation first if you've never had a smoothing treatment so we can assess your hair."
+          content: "If humidity is making styling harder, ask Jena about Straight Up Smoothing. She checks your hair first. The live menu lists teens at A$289, mid-length at A$339 and long or thick at A$362, each 2h 20min. How long it lasts depends on your hair and the service. Read the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment) before you book."
         },
         {
           heading: "When to Book Smoothing for Best Results",
-          content: "Smoothing treatments hold 8 to 12 weeks. To cover peak humidity (December to February), book a smoothing in late October or November. For year-round control, clients typically book twice a year, one pre-summer (October to November) and one mid-autumn (April to May). Aftercare is non-negotiable: sulfate-free shampoo only, or the smoothing washes out fast."
+          content: "If you want smoothing before the humid months, talk to Jena about timing. How long it lasts depends on your hair and the service. Aftercare follows the instructions for the exact product used. Do not assume a shampoo rule until she confirms it."
         },
         {
           heading: "When Frizz Means Damage, Not Humidity",
@@ -55,13 +55,13 @@ const post = {
       },
       quickAnswer: {
         question: "How do you beat frizz in Sydney humidity?",
-        answer: "Beat Sydney humidity frizz with sulfate-free shampoo, daily conditioner on mid-lengths to ends, a leave-in or oil before styling, and low-heat blow-drying with a heat protectant. For long-term control, a salon smoothing treatment like Straight Up Smoothing gives 8 to 12 weeks of frizz-free hair through peak humidity. Best booked in October to November for summer coverage."
+        answer: "For day to day frizz, ask Jena which shampoo, conditioner and heat protection suit your hair. Straight Up Smoothing is a salon option. How long it lasts depends on your hair and the service. Talk to her about timing before summer."
       },
       keyTakeaways: [
         "Frizz happens when humidity swells the hair cortex and lifts the cuticle",
         "Daily basics: sulfate-free shampoo, conditioner every wash, leave-in before styling",
         "Heat styling with protectant actually reduces frizz by sealing the cuticle",
-        "Straight Up Smoothing gives 8 to 12 weeks of humidity-proof hair",
+        "Straight Up Smoothing is booked after Jena checks your hair",
         "If hair frizzes in low humidity too, it's damage, fix with bond repair first"
       ],
       faqSection: [

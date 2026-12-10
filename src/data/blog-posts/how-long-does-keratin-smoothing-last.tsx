@@ -14,7 +14,7 @@ const post = {
       sections: [
         {
           heading: "By Treatment Type",
-          content: "Straight Up Smoothing (amino-acid based): 8 to 12 weeks. QIQI Vega / traditional keratin: 3 to 4 months. Nanoplasty: up to 5 months. Brazilian Blowout: 2 to 3 months. These are maximums with proper aftercare, realistic averages are often 20 to 30% shorter. If someone tells you 'keratin lasts 6 months', they're describing the absolute best case, not the average."
+          content: "Straight Up Smoothing: how long it lasts depends on your hair and the service. Jena will tell you at your consult. Some QIQI services can permanently alter the treated hair. Other treatment names (keratin, nanoplasty, Brazilian Blowout) are not the same service, and this page does not give them a month count until Jena confirms it. Read the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment)."
         },
         {
           heading: "The Single Biggest Factor: Aftercare Shampoo",
@@ -35,10 +35,10 @@ const post = {
       ],
       quickAnswer: {
         question: "How long does keratin smoothing last?",
-        answer: "Keratin smoothing lasts 2 months to 5 months depending on treatment type: Straight Up Smoothing 8 to 12 weeks, traditional keratin or QIQI Vega 3 to 4 months, Nanoplasty up to 5 months, and Brazilian Blowout 2 to 3 months. The single biggest factor determining duration is whether you use sulfate-free shampoo, sulfates dissolve the treatment and cut results by up to 70%."
+        answer: "For Straight Up Smoothing, how long it lasts depends on your hair and the service. Jena will tell you at your consult. This page does not give a month count for other treatment names until she confirms them."
       },
       keyTakeaways: [
-        "Straight Up 8 to 12 weeks, QIQI Vega 3 to 4 months, Nanoplasty up to 5 months",
+        "Straight Up: length of result is confirmed at your consult, not as a fixed month count",
         "Sulfate-free shampoo is the #1 factor, drugstore shampoo kills treatments fast",
         "Chlorine, sun, heat above 200°C, and hard water all shorten results",
         "Leave-in + silk pillowcase + weekly bond mask = advertised duration",
@@ -47,7 +47,7 @@ const post = {
       faqSection: [
         {
           question: "What is keratin smoothing?",
-          answer: "A chemical service that uses keratin protein to fill gaps in the cuticle and seal the hair shaft. Hair comes out frizz-free, smoother, and easier to blow-dry. Lasts 3-6 months.",
+          answer: "It is a salon smoothing service. At Hair Pinns that means Straight Up Smoothing, after Jena checks your hair. How long it lasts depends on your hair and the service.",
         },
         {
           question: "How much does keratin smoothing cost in Sydney?",
@@ -63,7 +63,7 @@ const post = {
         },
         {
           question: "How long does keratin smoothing last?",
-          answer: "3 months on fine hair, 6 months on coarse or virgin hair. The treatment grows out with your natural curl, so it doesn't 'end', it gradually returns at the root.",
+          answer: "How long it lasts depends on your hair and the service. Jena will tell you what to expect at your consult, including how regrowth will be managed.",
         }
       ],
     },

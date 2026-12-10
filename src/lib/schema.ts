@@ -101,6 +101,8 @@ interface BlogPostData {
   image: string;
   url: string;
   wordCount?: number;
+  articleSection?: string;
+  about?: string;
 }
 
 interface HowToData {
@@ -508,6 +510,8 @@ export const generateBlogPostSchema = (post: BlogPostData) => {
   if (post.wordCount) {
     schema.wordCount = post.wordCount;
   }
+  if (post.articleSection) schema.articleSection = post.articleSection;
+  if (post.about) schema.about = { '@type': 'Service', name: post.about };
 
   return schema;
 };

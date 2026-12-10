@@ -5,7 +5,6 @@ import blogImg04 from "@/assets/images/brunette-woman-getting-her-hair-washed.we
 import blogImg05 from "@/assets/blog/infrared-sauna-room.webp";
 import blogImg06 from "@/assets/blog/heat-protection-lifestyle.webp";
 import blogImg07 from "@/assets/images/hair.pinns_1773039624_3848857784473839298_2244281067.avif";
-import blogImg08 from "@/assets/blog/straight-up-smoothing-hero-1280w.webp";
 import blogImg09 from "@/assets/blog/shampoo-replacement-hero-1280w.webp";
 import blogImg10 from "@/assets/blog/infrared-sauna-experience.webp";
 import blogImg11 from "@/assets/blog/hot-towel-treatment.webp";
@@ -13,7 +12,6 @@ import blogImg12 from "@/assets/blog/qiqi-bare-repair-oil.webp";
 import blogImg13 from "@/assets/blog/pure-precious-ends.webp";
 import blogImg14 from "@/assets/blog/juuce-hairspray-collection.webp";
 import blogImg15 from "@/assets/blog/wet-brush-collection.webp";
-import blogImg16 from "@/assets/blog/qiqi-vega-comparison.webp";
 import blogImg17 from "@/assets/blog/hydration-bundle.webp";
 
 import blogImg19 from "@/assets/images/hair.pinns_1765910087_3789049150835962518_2244281067.avif";
@@ -70,7 +68,10 @@ export interface BlogSummary {
   date: string;
   readTime: string;
   image: string;
+  imageAlt?: string;
   author: string;
+  /** Derived at render. Do not hand edit. */
+  topic?: string;
 }
 
 export const blogSummaries: BlogSummary[] = [
@@ -167,7 +168,7 @@ export const blogSummaries: BlogSummary[] = [
   {
     slug: 'say-goodbye-to-frizzy-hair-march-2025',
     title: 'Say Goodbye to Frizzy Hair for Good? (March Edition)',
-    excerpt: 'Learn about our Straight Up treatment - all-natural straightening without harsh chemicals.',
+    excerpt: 'Questions to ask Jena before you book a smoothing treatment.',
     category: 'Treatments',
     date: 'March 21, 2025',
     readTime: '4 min read',
@@ -177,11 +178,12 @@ export const blogSummaries: BlogSummary[] = [
   {
     slug: 'whats-a-straight-up-smoothing-treatment',
     title: "What's a Straight Up Smoothing Treatment?",
-    excerpt: 'Smooth, soft, frizz-free hair with QIQI Vega, a hair-friendly smoothing system with no harsh chemicals, no downtime, and results that last up to 6 months.',
+    excerpt: 'A QIQI smoothing service at Hair Pinns in Bangor. Jena checks your hair first, then talks through the finish, the time and the price.',
     category: 'Treatments',
     date: 'September 02, 2025',
     readTime: '5 min read',
-    image: blogImg08,
+    image: 'https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-050.jpg?v=1744178399',
+    imageAlt: 'Juuce Botanic Oil Serum, a finishing product from the salon shelf',
     author: 'Jena Pinn',
   },
   {
@@ -261,7 +263,7 @@ export const blogSummaries: BlogSummary[] = [
     category: 'Treatments',
     date: 'June 12, 2025',
     readTime: '4 min read',
-    image: blogImg16,
+    image: blogImg12,
     author: 'Jena Pinn',
   },
   {

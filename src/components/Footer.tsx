@@ -6,6 +6,7 @@ import { useState, FormEvent } from "react";
 import { BOOK_CTA_LABEL } from "@/config/bookingConfig";
 import { BUSINESS_NAP, BUSINESS_WEEK_DISPLAY as salonHours } from "@/config/businessConfig";
 import { ENTITY_REGISTRY } from "@/config/entityRegistry";
+import { straightUpGuideSlugs } from "@/data/blogTopics";
 import { FREE_SHIPPING_THRESHOLD_DISPLAY } from "@/config/shippingConfig";
 import hairPinnsLogo from "@/assets/images/hair-pinns-logo-full.webp";
 import { subscribeToNewsletter } from "@/lib/newsletterSubscription";
@@ -222,7 +223,7 @@ const Footer = () => {
             </dl>
           </div>
 
-          <nav className="grid min-w-0 grid-cols-2 gap-7 md:col-span-7 md:border-l md:border-[hsl(var(--hp-purple)/0.18)] md:pl-10 lg:gap-12 lg:pl-14" aria-label="Footer navigation">
+          <nav className="grid min-w-0 grid-cols-2 gap-7 md:col-span-7 md:border-l md:border-[hsl(var(--hp-purple)/0.18)] md:pl-10 lg:grid-cols-3 lg:gap-8 lg:pl-14" aria-label="Footer navigation">
             <div>
               <p className="mb-3 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--after-hours-copper))]">
                 Shop & learn
@@ -232,6 +233,16 @@ const Footer = () => {
                   {label}
                 </Link>
               ))}
+            </div>
+            <div>
+              <p className="mb-3 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--after-hours-copper))]">
+                Popular guides
+              </p>
+              <Link to="/blog/whats-a-straight-up-smoothing-treatment" className={`${linkClass} w-full`}>Straight Up</Link>
+              <Link to="/blog/topic/colour" className={`${linkClass} w-full`}>Colour care</Link>
+              <Link to="/blog/?q=frizz" className={`${linkClass} w-full`}>Frizz</Link>
+              <Link to="/blog/topic/gifts-products" className={`${linkClass} w-full`}>Gifts</Link>
+              <Link to={`/blog/${straightUpGuideSlugs[1]}`} className={`${linkClass} w-full`}>Aftercare</Link>
             </div>
             <div>
               <p className="mb-3 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--after-hours-copper))]">

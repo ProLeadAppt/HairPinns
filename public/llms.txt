@@ -1,4 +1,4 @@
-# GENERATED FILE - DO NOT EDIT. Canonical source date: 2026-11-26
+# GENERATED FILE - DO NOT EDIT. Canonical source date: 2026-12-08
 
 # Hair Pinns
 
@@ -24,7 +24,7 @@ Timezone: Australia/Sydney. Hours source checked 2026-07-25.
 
 ## Published surfaces
 
-- 66 active guides
+- 75 active guides
 - 15 service detail pages
 - 18 salon service-area pages
 - 20 Australian shipping pages
