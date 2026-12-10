@@ -89,7 +89,7 @@ const Blog = () => {
       <Header />
       <div className="border-b border-[hsl(var(--hp-ink)/0.16)] bg-[hsl(var(--hp-lavender))] px-4 pt-5 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[78rem]">
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Hair advice" }]} variant="dark" />
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Hair advice" }]} variant="dark" className="[&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center" />
         </div>
       </div>
       <main id="main-content" tabIndex={-1} data-blog-index="">

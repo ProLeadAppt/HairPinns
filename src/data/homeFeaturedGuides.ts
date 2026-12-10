@@ -17,7 +17,7 @@ export const homeFeaturedGuides: HomeFeaturedGuide[] = [
     title: "What's a Straight Up Smoothing Treatment?",
     excerpt: "Straight Up with QIQI simply grows out. Most clients redo it every 6 to 9 months. Teens from A$289, mid length A$339, long A$362. About 2 hours.",
     category: "Treatments",
-    readTime: "5 min read",
+    readTime: "2 min read",
     image: straightUpAfter,
     imageAlt: "Long brunette hair from behind after Straight Up smoothing at Hair Pinns, sleek and glossy",
   },

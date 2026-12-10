@@ -13,7 +13,7 @@ const post = {
   date: "September 02, 2025",
   publishedDate: "2025-09-02",
   updatedDate: "2026-12-10",
-  readTime: "5 min read",
+  readTime: "2 min read",
   image: afterPhoto,
   imageAlt: "The same long brunette hair from behind after Straight Up smoothing at Hair Pinns, sleek and glossy",
   imageCaption: "After Straight Up smoothing at Hair Pinns. The before photo is in the pair below. Both are the same hair, from behind.",

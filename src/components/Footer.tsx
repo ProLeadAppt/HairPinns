@@ -171,7 +171,7 @@ const Footer = () => {
               </Button>
               <p className="text-xs leading-5 text-[hsl(var(--hp-ink)/0.72)] sm:col-span-2">
                 By joining, you agree to receive Hair Pinns emails. You can unsubscribe any time. See our{' '}
-                <Link to="/privacy" className="underline underline-offset-4 hover:text-[hsl(var(--hp-purple))]">
+                <Link to="/privacy" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[hsl(var(--hp-purple))]">
                   privacy policy
                 </Link>.
               </p>

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -9,6 +9,7 @@ import ArticleContents, { ArticleContentsMobile, type ContentItem } from "@/comp
 import PostHero from "@/components/blog/PostHero";
 import ProgressBar from "@/components/blog/ProgressBar";
 import { trackBookingClick } from "@/config/bookingConfig";
+import { useFloatingActions } from "@/contexts/FloatingActionsContext";
 import type { BlogTopic } from "@/data/blogTopics";
 import type { QuickFacts } from "@/data/serviceFacts";
 
@@ -64,6 +65,29 @@ export default function PostLayout({
   children,
   after,
 }: PostLayoutProps) {
+  const { dockRef, setDockVisible } = useFloatingActions();
+  const [barReady, setBarReady] = useState(false);
+  const bookBar = Boolean(showBookBar && facts);
+
+  useEffect(() => {
+    if (!bookBar) {
+      setBarReady(false);
+      setDockVisible(false);
+      return;
+    }
+    const update = () => setBarReady(window.scrollY > 420);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", update);
+      setDockVisible(false);
+    };
+  }, [bookBar, setDockVisible]);
+
+  useEffect(() => {
+    setDockVisible(bookBar && barReady);
+  }, [bookBar, barReady, setDockVisible]);
+
   const crumbs = [
     { label: "Home", href: "/" },
     { label: "Hair advice", href: "/blog" },
@@ -72,19 +96,19 @@ export default function PostLayout({
   ];
 
   return (
-    <div className={`min-h-screen bg-[hsl(var(--after-hours-paper))] text-[hsl(var(--hp-ink))] ${className}`}>
+    <div className={`min-h-screen bg-[hsl(var(--after-hours-paper))] text-[hsl(var(--hp-ink))] ${bookBar ? "pb-28 lg:pb-0" : ""} ${className}`}>
       {seo}
       <ProgressBar />
       <Header />
       <div className="border-b border-[hsl(var(--hp-ink)/0.16)] bg-[hsl(var(--hp-lavender))] px-4 pt-5 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[78rem]">
-          <Breadcrumbs items={crumbs} variant="dark" />
+          <Breadcrumbs items={crumbs} variant="dark" className="[&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center" />
         </div>
       </div>
-      <main id="main-content" tabIndex={-1} data-blog-article="" className={showBookBar ? "pb-24 lg:pb-0" : undefined}>
+      <main id="main-content" tabIndex={-1} data-blog-article="">
         <header className="mx-auto max-w-[48rem] px-4 pb-2 pt-8 sm:px-6 lg:px-8 lg:pt-12">
           {topic ? (
-            <Link to={`/blog/topic/${topic.slug}`} className="text-[0.8125rem] font-medium tracking-[0.06em] text-[hsl(var(--hp-purple))] uppercase">
+            <Link to={`/blog/topic/${topic.slug}`} className="inline-flex min-h-11 items-center text-[0.8125rem] font-medium tracking-[0.06em] text-[hsl(var(--hp-purple))] uppercase">
               {topic.title}
             </Link>
           ) : null}
@@ -133,8 +157,8 @@ export default function PostLayout({
         </div>
         {after}
       </main>
-      {showBookBar && facts ? (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[hsl(var(--hp-ink)/0.12)] bg-[hsl(var(--after-hours-paper))] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+      {bookBar && barReady ? (
+        <div ref={dockRef} className="fixed inset-x-0 bottom-0 z-40 border-t border-[hsl(var(--hp-ink)/0.12)] bg-[hsl(var(--after-hours-paper))] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
           <a
             href={facts.bookHref}
             target="_blank"

@@ -9,6 +9,9 @@ export default function ProgressBar() {
     let frame = 0;
     const update = () => {
       frame = 0;
+      const header = document.querySelector("header");
+      const top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 64;
+      if (track.current) track.current.style.top = `${top}px`;
       const room = document.documentElement.scrollHeight - window.innerHeight;
       const percent = room > 0 ? Math.min(100, Math.max(0, (window.scrollY / room) * 100)) : 0;
       if (bar.current) bar.current.style.transform = `scaleX(${percent / 100})`;
@@ -31,7 +34,7 @@ export default function ProgressBar() {
   return (
     <div
       ref={track}
-      className="fixed inset-x-0 top-16 z-50 h-0.5 bg-[hsl(var(--hp-ink)/0.12)]"
+      className="fixed inset-x-0 top-16 z-[60] h-0.5 bg-[hsl(var(--hp-ink)/0.12)]"
       role="progressbar"
       aria-label="Reading progress"
       aria-valuemin={0}
