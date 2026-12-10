@@ -71,6 +71,12 @@ const post = {
         "content": "Browse the gift collection, then choose for the person's routine. There's no need to add more just to make the present bigger.",
         "label": "Browse gifts",
         "href": "/collections/haircare-bundles-gift-sets"
+      },
+      {
+        "heading": "Prefer a salon gift card?",
+        "content": "Fresha gift cards can be used in the salon on services or products. They expire after 3 years.",
+        "label": "Salon gift cards",
+        "href": "/products/hair-pinns-gift-card"
       }
     ],
     "closing": "One useful job off the list. Start with the gift options and choose something that makes sense for them."

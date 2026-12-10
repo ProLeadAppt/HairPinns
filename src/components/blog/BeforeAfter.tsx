@@ -15,10 +15,10 @@ const BeforeAfter = ({
   afterImage,
   beforeAlt,
   afterAlt,
-  beforeWidth = 1200,
-  beforeHeight = 1600,
-  afterWidth = 1200,
-  afterHeight = 1063,
+  beforeWidth = 1000,
+  beforeHeight = 1333,
+  afterWidth = 1000,
+  afterHeight = 886,
   caption,
 }: BeforeAfterProps) => (
   <figure className="my-10">

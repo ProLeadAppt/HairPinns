@@ -86,7 +86,7 @@ const BlogTopic = () => {
               <p className="mt-4 max-w-[42ch] text-lg leading-7">{topic.blurb}</p>
             </div>
             {heroHeld ? null : (
-              <img src={topic.image} alt={topic.imageAlt} width="960" height="720" className="aspect-[4/3] w-full object-cover" />
+              <img src={topic.image} alt={topic.imageAlt} width="960" height="720" loading="eager" fetchPriority="high" decoding="async" sizes="(max-width: 1023px) 100vw, 42vw" className="aspect-[4/3] w-full object-cover" />
             )}
           </div>
         </section>
@@ -104,7 +104,11 @@ const BlogTopic = () => {
         <section className="mx-auto max-w-[78rem] px-4 pb-12 sm:px-6 lg:px-8" aria-labelledby="topic-guides-title">
           <h2 id="topic-guides-title" className="font-heading text-[clamp(1.75rem,3vw,2.25rem)] font-medium">All guides</h2>
           <div className="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {matches.map((post) => <BlogCard key={post.slug} post={post} />)}
+            {matches.map((post, index) => (
+              <div key={post.slug} className={index === 0 ? "md:col-span-2 lg:col-span-3" : undefined}>
+                <BlogCard post={post} priority={index === 0} layout={index === 0 ? "wide" : "regular"} />
+              </div>
+            ))}
           </div>
         </section>
         {questions.length > 0 ? (

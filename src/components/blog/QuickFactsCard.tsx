@@ -8,7 +8,7 @@ export default function QuickFactsCard({ facts }: { facts: QuickFacts }) {
       <dl className="mt-4 space-y-3">
         {facts.rows.map((row) => (
           <div key={row.label}>
-            <dt className="text-[0.8125rem] font-medium text-[hsl(var(--hp-ink)/0.62)]">{row.label}</dt>
+            <dt className="text-sm font-medium text-[hsl(var(--hp-ink))]">{row.label}</dt>
             <dd className="mt-1 text-base leading-6 tabular-nums">{row.value}</dd>
           </div>
         ))}

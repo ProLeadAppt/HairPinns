@@ -14,7 +14,9 @@ describe('scoped Christmas gift guide', () => {
     expect(markup.match(/<p /g)).toHaveLength(2);
   });
   it('keeps chooser links and main actions simple without promotional injections', () => {
-    expect(html.match(/<h3 /g)).toHaveLength(3);
+    expect(html.match(/<h3 /g)).toHaveLength(4);
+    expect(html).toContain('href="/products/hair-pinns-gift-card"');
+    expect(html).toContain('Fresha gift cards can be used in the salon on services or products.');
     expect(html.match(/>Browse gifts/g)).toHaveLength(3); // early CTA, chooser route, closing CTA
     expect(html).not.toMatch(/15%|LeadMagnet|newsletter|Shop the recommendation/);
     expect(html).toContain('Brushes are sold individually.');

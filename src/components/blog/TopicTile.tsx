@@ -6,7 +6,7 @@ export default function TopicTile({ topic, count }: { topic: BlogTopic; count: n
   const held = isHeldClientPhoto(topic.image);
   return (
     <Link to={`/blog/topic/${topic.slug}`} className="group block text-[hsl(var(--hp-ink))] no-underline">
-      <div className="aspect-square overflow-hidden bg-[hsl(var(--hp-lilac))] lg:aspect-[4/3]">
+      <div className="aspect-[4/3] overflow-hidden bg-[hsl(var(--hp-lilac))]">
         {held ? (
           <div className="flex h-full items-end bg-[hsl(var(--hp-lilac))] p-4">
             <span className="font-heading text-xl">Hair Pinns</span>
@@ -19,7 +19,7 @@ export default function TopicTile({ topic, count }: { topic: BlogTopic; count: n
             height="480"
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover transition-transform duration-150 group-hover:scale-[1.02] motion-reduce:transform-none"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none"
           />
         )}
       </div>

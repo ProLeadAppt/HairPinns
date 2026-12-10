@@ -13,7 +13,10 @@ import QuickAnswer from "@/components/blog/QuickAnswer";
 import KeyTakeaways from "@/components/blog/KeyTakeaways";
 import ArticleFigure from "@/components/blog/ArticleFigure";
 import BeforeAfter from "@/components/blog/BeforeAfter";
+import BookPrompt from "@/components/blog/BookPrompt";
+import PullQuote from "@/components/blog/PullQuote";
 import SectionBody from "@/components/blog/SectionBody";
+import SocialShareBar from "@/components/blog/SocialShareBar";
 import PostLayout from "@/components/blog/PostLayout";
 import SEOHead from "@/components/SEOHead";
 import RelatedContent from "@/components/RelatedContent";
@@ -160,7 +163,8 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
           {post.content.quickAnswer ? (
             <QuickAnswer question={post.content.quickAnswer.question} answer={post.content.quickAnswer.answer} />
           ) : null}
-          <p className="mb-8 max-w-[68ch] text-[1.125rem] leading-[1.7] text-pretty">{renderInlineLinks(post.content.introduction)}</p>
+          <p className="mb-10 max-w-[68ch] text-[1.125rem] leading-[1.75] text-pretty">{renderInlineLinks(post.content.introduction)}</p>
+          {post.content.pullQuote ? <PullQuote quote={post.content.pullQuote} /> : null}
           {post.content.beforeAfter ? <BeforeAfter {...post.content.beforeAfter} /> : null}
           {post.content.stylistTip ? (
             <aside aria-label="From Jena" className="my-8 bg-[hsl(var(--hp-lavender))] p-5">
@@ -169,7 +173,7 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
             </aside>
           ) : null}
           {(post.content.sections || []).map((section: any, index: number) => (
-            <section key={section.heading} id={headingId(section.heading, index)} className="mb-12 scroll-mt-28">
+            <section key={section.heading} id={headingId(section.heading, index)} className="mb-16 scroll-mt-28">
               <h2 className="mb-4 font-heading text-[clamp(1.75rem,3vw,2.25rem)] font-medium leading-[1.2] tracking-[-0.01em] text-balance">
                 {section.heading}
               </h2>
@@ -210,6 +214,7 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
               {index === 1 && post.cta ? (
                 <BlogCTA type={post.cta.type} servicePath={post.cta.servicePath} productPath={post.cta.productPath} customText={post.cta.customText} />
               ) : null}
+              {index === 2 && facts ? <BookPrompt facts={facts} placement="blog_mid_article" /> : null}
             </section>
           ))}
           {post.content.closing ? <p className="mb-8 text-[1.125rem] leading-[1.7]">{renderInlineLinks(post.content.closing)}</p> : null}
@@ -217,6 +222,11 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
           {post.cta ? (
             <BlogCTA type={post.cta.type} servicePath={post.cta.servicePath} productPath={post.cta.productPath} customText={post.cta.customText} />
           ) : null}
+          {facts ? <BookPrompt facts={facts} placement="blog_end_article" /> : null}
+          <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-[hsl(var(--hp-ink)/0.14)] pt-6">
+            <p className="text-sm font-semibold">Share this guide</p>
+            <SocialShareBar url={currentUrl} title={post.seoTitle || post.title} variant="inline" />
+          </div>
         </>
       )}
       {visibleFaqs.length > 0 ? (

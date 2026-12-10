@@ -20,15 +20,16 @@ const post = {
   author: "Jena Pinn",
   content: {
     introduction: "Straight Up Smoothing is a QIQI service at Hair Pinns in Bangor. It simply grows out, with no harsh regrowth line. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. On curly hair it can tame the frizz and keep the curl.",
+    pullQuote: "It simply grows out, with no harsh regrowth line.",
     beforeAfter: {
       beforeImage: beforePhoto,
       afterImage: afterPhoto,
       beforeAlt: "Long brunette hair from behind before a Straight Up smoothing treatment at Hair Pinns, with frizz and wave visible",
       afterAlt: "The same long brunette hair from behind after Straight Up smoothing at Hair Pinns, sleek and glossy",
-      beforeWidth: 1200,
-      beforeHeight: 1600,
-      afterWidth: 1200,
-      afterHeight: 1063,
+      beforeWidth: 1000,
+      beforeHeight: 1333,
+      afterWidth: 1000,
+      afterHeight: 886,
       caption: "Before and after Straight Up smoothing at Hair Pinns. The hair is shown from behind.",
     },
     sections: [

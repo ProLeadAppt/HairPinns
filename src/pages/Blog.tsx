@@ -6,8 +6,8 @@ import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import SEOHead from "@/components/SEOHead";
 import BlogCard from "@/components/blog/BlogCard";
-import TopicTile from "@/components/blog/TopicTile";
-import { blogTopics, pinnedGuideSlugs, topicForPost } from "@/data/blogTopics";
+import JournalFeature from "@/components/blog/JournalFeature";
+import { blogTopics, pinnedGuideSlugs } from "@/data/blogTopics";
 import { BOOK_URL, trackBookingClick } from "@/config/bookingConfig";
 import { BUSINESS_NAP } from "@/config/businessConfig";
 import { filterBlogSummaries } from "@/lib/blogSearch";
@@ -15,18 +15,14 @@ import { useJournalPosts } from "@/hooks/useJournalPosts";
 import { generateBlogItemListSchema, generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
 
 const SUGGESTIONS = [
-  { label: "Straight Up smoothing", href: "/blog/topic/smoothing" },
-  { label: "Coloured hair", href: "/blog/topic/colour" },
   { label: "Frizz", href: "/blog/?q=frizz" },
-  { label: "Gift ideas", href: "/blog/topic/gifts-products" },
-  { label: "Kids and formals", href: "/blog/topic/kids-events" },
 ];
 
 const Blog = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const queryFromUrl = searchParams.get("q") || "";
   const [searchQuery, setSearchQuery] = useState(queryFromUrl);
-  const [visibleCount, setVisibleCount] = useState(12);
+  const [visibleCount, setVisibleCount] = useState(6);
   const { posts, loading } = useJournalPosts();
 
   useEffect(() => {
@@ -51,6 +47,8 @@ const Blog = () => {
   const pinned = pinnedGuideSlugs
     .map((slug) => posts.find((post) => post.slug === slug))
     .filter((post): post is NonNullable<typeof post> => Boolean(post));
+  const feature = posts.find((post) => post.slug === "whats-a-straight-up-smoothing-treatment");
+  const companions = pinned.filter((post) => post.slug !== "whats-a-straight-up-smoothing-treatment");
   const searching = searchQuery.trim().length > 0;
   const latest = searching ? filteredPosts : posts.filter((post) => !pinnedGuideSlugs.includes(post.slug as typeof pinnedGuideSlugs[number]));
   const shown = latest.slice(0, visibleCount);
@@ -97,10 +95,11 @@ const Blog = () => {
       <main id="main-content" tabIndex={-1} data-blog-index="">
         <section className="bg-[hsl(var(--hp-lavender))] px-4 pb-10 pt-8 sm:px-6 lg:px-8 lg:pb-14 lg:pt-12" aria-labelledby="journal-title">
           <div className="mx-auto max-w-[78rem]">
-            <h1 id="journal-title" className="max-w-[16ch] font-heading text-[clamp(1.75rem,6vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-balance">
+            <p className="text-[0.8125rem] font-medium tracking-[0.08em] text-[hsl(var(--hp-purple))] uppercase">The Bangor journal</p>
+            <h1 id="journal-title" className="mt-2 max-w-[14ch] font-heading text-[clamp(2.25rem,7vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-balance">
               Hair advice from Jena
             </h1>
-            <p className="mt-4 max-w-[42ch] text-lg leading-7">Straight answers from the Bangor salon chair.</p>
+            <p className="mt-4 max-w-[36ch] text-lg leading-7">Straight answers from the Bangor salon chair.</p>
             <nav aria-label="Filter journal stories" className="mt-6 max-w-3xl">
               <form role="search" onSubmit={onSearch} className="flex gap-2">
                 <label htmlFor="journal-search" className="sr-only">Search journal stories</label>
@@ -122,9 +121,14 @@ const Blog = () => {
                   Search
                 </button>
               </form>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+                {blogTopics.map((topic) => (
+                  <Link key={topic.slug} to={`/blog/topic/${topic.slug}`} className="inline-flex min-h-11 shrink-0 snap-start items-center border border-[hsl(var(--hp-ink)/0.2)] bg-white px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--hp-purple))]">
+                    {topic.title}
+                  </Link>
+                ))}
                 {SUGGESTIONS.map((item) => (
-                  <Link key={item.label} to={item.href} className="inline-flex min-h-11 items-center border border-[hsl(var(--hp-ink)/0.2)] bg-white px-3 text-sm">
+                  <Link key={item.label} to={item.href} className="inline-flex min-h-11 shrink-0 snap-start items-center border border-[hsl(var(--hp-ink)/0.2)] bg-white px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--hp-purple))]">
                     {item.label}
                   </Link>
                 ))}
@@ -133,27 +137,18 @@ const Blog = () => {
           </div>
         </section>
 
-        {!searching ? (
-          <section className="mx-auto max-w-[78rem] px-4 py-12 sm:px-6 lg:px-8 lg:py-16" aria-labelledby="topics-title">
-            <h2 id="topics-title" className="font-heading text-[clamp(1.75rem,3vw,2.25rem)] font-medium leading-[1.2]">Browse by topic</h2>
-            <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-              {blogTopics.map((topic) => (
-                <TopicTile key={topic.slug} topic={topic} count={posts.filter((post) => topicForPost(post.slug)?.slug === topic.slug).length} />
-              ))}
-            </div>
+        {!searching && feature ? (
+          <section className="mx-auto max-w-[78rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-16" aria-labelledby="feature-title">
+            <h2 id="feature-title" className="sr-only">Featured story</h2>
+            <JournalFeature post={feature} />
+            {companions.length > 0 ? (
+              <div className="mt-12 grid gap-8 border-t border-[hsl(var(--hp-ink)/0.12)] pt-10 md:grid-cols-2">
+                {companions.map((post) => <BlogCard key={post.slug} post={post} />)}
+              </div>
+            ) : null}
           </section>
         ) : null}
 
-        {!searching && pinned.length > 0 ? (
-          <section className="border-t border-[hsl(var(--hp-ink)/0.12)] bg-[hsl(var(--after-hours-cream))]" aria-labelledby="start-here-title">
-            <div className="mx-auto max-w-[78rem] px-4 py-12 sm:px-6 lg:px-8">
-              <h2 id="start-here-title" className="font-heading text-[clamp(1.75rem,3vw,2.25rem)] font-medium">Start here</h2>
-              <div className="mt-6 grid gap-8 lg:grid-cols-3">
-                {pinned.map((post) => <BlogCard key={post.slug} post={post} priority />)}
-              </div>
-            </div>
-          </section>
-        ) : null}
 
         <section className="mx-auto max-w-[78rem] px-4 py-12 sm:px-6 lg:px-8" aria-labelledby="latest-title">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -183,7 +178,11 @@ const Blog = () => {
             </div>
           ) : (
             <div className="mt-6 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {shown.map((post, index) => <BlogCard key={post.slug} post={post} priority={index === 0} />)}
+              {shown.map((post, index) => (
+                <div key={post.slug} className={!searching && index === 0 ? "md:col-span-2 lg:col-span-3" : undefined}>
+                  <BlogCard post={post} priority={index === 0} layout={!searching && index === 0 ? "wide" : "regular"} />
+                </div>
+              ))}
             </div>
           )}
           {visibleCount < latest.length ? (

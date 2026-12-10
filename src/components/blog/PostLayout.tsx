@@ -7,6 +7,7 @@ import SocialShareBar from "@/components/blog/SocialShareBar";
 import QuickFactsCard from "@/components/blog/QuickFactsCard";
 import ArticleContents, { ArticleContentsMobile, type ContentItem } from "@/components/blog/ArticleContents";
 import PostHero from "@/components/blog/PostHero";
+import ProgressBar from "@/components/blog/ProgressBar";
 import { trackBookingClick } from "@/config/bookingConfig";
 import type { BlogTopic } from "@/data/blogTopics";
 import type { QuickFacts } from "@/data/serviceFacts";
@@ -73,6 +74,7 @@ export default function PostLayout({
   return (
     <div className={`min-h-screen bg-[hsl(var(--after-hours-paper))] text-[hsl(var(--hp-ink))] ${className}`}>
       {seo}
+      <ProgressBar />
       <Header />
       <div className="border-b border-[hsl(var(--hp-ink)/0.16)] bg-[hsl(var(--hp-lavender))] px-4 pt-5 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[78rem]">
@@ -110,7 +112,7 @@ export default function PostLayout({
 
         <PostHero src={heroSrc} alt={heroAlt} caption={heroCaption} focal={heroFocal} />
 
-        <div className="mx-auto grid max-w-[78rem] gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[14rem_minmax(0,42rem)] lg:px-8 xl:grid-cols-[14rem_minmax(0,42rem)_18rem]">
+        <div className="mx-auto grid max-w-[78rem] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[14rem_minmax(0,68ch)] lg:gap-12 lg:px-8 lg:py-16 xl:grid-cols-[14rem_minmax(0,68ch)_18rem]">
           <div className="hidden lg:block">
             <div className="sticky top-24">
               <ArticleContents items={contents} />
@@ -140,7 +142,7 @@ export default function PostLayout({
             onClick={() => trackBookingClick("blog_sticky_book", window.location.pathname)}
             className="flex h-14 items-center justify-center bg-[hsl(var(--hp-purple))] text-base font-semibold text-white"
           >
-            Book with Jena
+            Book now
           </a>
         </div>
       ) : null}
