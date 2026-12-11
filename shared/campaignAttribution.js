@@ -64,12 +64,12 @@ export function sanitiseReferrer(value) {
   }
 }
 
-export function sanitiseLanding(value) {
+export function sanitiseLanding(value, allowMarketingIdentifiers = true) {
   if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')) return '';
   try {
     const url = new URL(value, 'https://hairpinns.com');
     const kept = new URLSearchParams();
-    for (const key of [...CAMPAIGN_KEYS, ...CLICK_ID_KEYS]) {
+    for (const key of [...CAMPAIGN_KEYS, ...(allowMarketingIdentifiers ? CLICK_ID_KEYS : [])]) {
       const entry = url.searchParams.get(key);
       const pattern = CLICK_ID_KEYS.includes(key) ? CLICK_ID_VALUE : UTM_VALUE;
       if (entry && pattern.test(entry)) kept.set(key, entry);
@@ -105,24 +105,24 @@ function fillMissingSource(result) {
   }
 }
 
-export function sanitiseCampaign(input) {
+export function sanitiseCampaign(input, allowMarketingIdentifiers = true) {
   const result = {};
   if (!input || typeof input !== 'object' || Array.isArray(input)) return result;
   for (const key of CAMPAIGN_KEYS) {
     const value = input[key];
     if (typeof value === 'string' && UTM_VALUE.test(value)) result[key] = value;
   }
-  for (const key of CLICK_ID_KEYS) {
+  for (const key of allowMarketingIdentifiers ? CLICK_ID_KEYS : []) {
     const value = input[key];
     if (typeof value === 'string' && CLICK_ID_VALUE.test(value)) result[key] = value;
   }
   const referrer = sanitiseReferrer(input.referrer);
-  const landing = sanitiseLanding(input.landing);
+  const landing = sanitiseLanding(input.landing, allowMarketingIdentifiers);
   if (referrer) result.referrer = referrer;
   if (landing) result.landing = landing;
   if (landing) {
     const params = new URL(landing, 'https://hairpinns.com').searchParams;
-    for (const key of [...CAMPAIGN_KEYS, ...CLICK_ID_KEYS]) {
+    for (const key of [...CAMPAIGN_KEYS, ...(allowMarketingIdentifiers ? CLICK_ID_KEYS : [])]) {
       if (result[key]) continue;
       const value = params.get(key);
       const pattern = CLICK_ID_KEYS.includes(key) ? CLICK_ID_VALUE : UTM_VALUE;
@@ -154,16 +154,20 @@ export function isCheckoutHost(hostname) {
   return CHECKOUT_HOSTS.has(String(hostname || '').toLowerCase());
 }
 
-export function checkoutWithCampaign(checkoutUrl, campaign, linker) {
-  const clean = sanitiseCampaign(campaign);
+export function checkoutWithCampaign(checkoutUrl, campaign, linker, allowMarketingIdentifiers = true) {
+  const clean = sanitiseCampaign(campaign, allowMarketingIdentifiers);
   const queryKeys = [...CAMPAIGN_KEYS, ...CLICK_ID_KEYS].filter((key) => clean[key]);
-  const gl = sanitiseLinker(linker);
-  if (!queryKeys.length && !gl) return checkoutUrl;
+  const gl = allowMarketingIdentifiers ? sanitiseLinker(linker) : "";
+  if (!queryKeys.length && !gl && allowMarketingIdentifiers) return checkoutUrl;
   try {
     const url = new URL(checkoutUrl);
     if (url.protocol !== 'https:' || !isCheckoutHost(url.hostname)) return checkoutUrl;
-    // Replace a campaign as a unit, without inheriting labels from another send.
-    for (const key of [...CAMPAIGN_KEYS, ...CLICK_ID_KEYS]) url.searchParams.delete(key);
+    // Never retain ad identifiers or linker on a checkout hop without permission.
+    if (!allowMarketingIdentifiers) {
+      for (const key of [...CLICK_ID_KEYS, '_gl']) url.searchParams.delete(key);
+    }
+    // Replace a campaign as a unit only when a new campaign was supplied.
+    if (queryKeys.length) for (const key of [...CAMPAIGN_KEYS, ...CLICK_ID_KEYS]) url.searchParams.delete(key);
     for (const key of queryKeys) url.searchParams.set(key, clean[key]);
     if (gl) url.searchParams.set('_gl', gl);
     return url.toString();

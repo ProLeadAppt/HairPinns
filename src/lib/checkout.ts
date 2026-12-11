@@ -1,4 +1,4 @@
-import { isCheckoutHost, sanitiseLinker } from '../../shared/campaignAttribution.js';
+import { isCheckoutHost, sanitiseLinker, checkoutWithCampaign } from '../../shared/campaignAttribution.js';
 import { marketingAttributionAllowed } from './attributionConsent';
 
 const GA_MEASUREMENT_ID = 'G-N6Y1TJMWGG';
@@ -37,7 +37,7 @@ export function readCheckoutLinker(timeoutMs = LINKER_WAIT_MS): Promise<string> 
       if (settled) return;
       settled = true;
       window.clearTimeout(timer);
-      resolve(sanitiseLinker(value));
+      resolve(marketingAttributionAllowed() ? sanitiseLinker(value) : '');
     };
     const timer = window.setTimeout(() => finish(''), timeoutMs);
     const gtag = window.gtag;
@@ -61,6 +61,7 @@ export function readCheckoutLinker(timeoutMs = LINKER_WAIT_MS): Promise<string> 
 
 export async function decorateCheckoutUrl(url: string): Promise<string> {
   const linker = await readCheckoutLinker();
+  if (!marketingAttributionAllowed()) return checkoutWithCampaign(url, {}, '', false);
   if (!linker) return url;
   try {
     const parsed = new URL(url);

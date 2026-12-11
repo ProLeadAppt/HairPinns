@@ -1,30 +1,51 @@
-import { sanitiseCampaign } from '../../shared/campaignAttribution.js';
+import { sanitiseCampaign, CLICK_ID_KEYS } from '../../shared/campaignAttribution.js';
 import { marketingAttributionAllowed } from './attributionConsent';
 
 const STORAGE_KEY = 'hp_campaign_v1';
 const MAX_AGE = 30 * 60 * 1000;
-const CLICK_IDS = ['gclid', 'fbclid', 'gbraid', 'wbraid'] as const;
 let memory: { capturedAt: number; campaign: Record<string, string> } | undefined;
 let lastSearch: string | undefined;
+let lastAllowed: boolean | undefined;
 
 function currentReferrer() {
-  try {
-    return typeof document === 'undefined' ? '' : document.referrer || '';
-  } catch {
-    return '';
-  }
+  try { return typeof document === 'undefined' ? '' : document.referrer || ''; } catch { return ''; }
 }
 
 function currentLanding() {
   try {
-    if (typeof window === 'undefined') return '/';
-    return `${window.location.pathname || '/'}${window.location.search || ''}`;
-  } catch {
-    return '/';
+    return typeof window === 'undefined' ? '/' : `${window.location.pathname || '/'}${window.location.search || ''}`;
+  } catch { return '/'; }
+}
+
+function persist() {
+  try {
+    if (memory) sessionStorage.setItem(STORAGE_KEY, JSON.stringify(memory));
+    else sessionStorage.removeItem(STORAGE_KEY);
+  } catch { /* Memory still works. */ }
+}
+
+function hydrate(now: number, allowed: boolean) {
+  if (!memory) {
+    try { memory = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null') || undefined; } catch { /* No attribution. */ }
+  }
+  if (!memory) return;
+  if (!Number.isFinite(memory.capturedAt) || now < memory.capturedAt || now - memory.capturedAt >= MAX_AGE) {
+    memory = undefined;
+    persist();
+    return;
+  }
+  const previous = memory.campaign;
+  const clean = sanitiseCampaign(previous, allowed) as Record<string, string>;
+  if (!Object.keys(clean).length) {
+    memory = undefined;
+    persist();
+  } else if (JSON.stringify(previous) !== JSON.stringify(clean)) {
+    memory = { ...memory, campaign: clean };
+    persist();
   }
 }
 
-/** Retain the landing visit across internal navigation for this tab only. */
+/** Keep the original visit through SPA navigation; only a newly tagged visit replaces it. */
 export function captureCampaign(
   search?: string,
   now = Date.now(),
@@ -32,30 +53,32 @@ export function captureCampaign(
   landing = currentLanding(),
 ) {
   const query = search ?? (typeof window === 'undefined' ? '' : window.location.search);
-  const campaign = sanitiseCampaign({
-    ...Object.fromEntries(new URLSearchParams(query)),
-    referrer,
-    landing,
-  });
-  if (Object.keys(campaign).length && query !== lastSearch) {
-    memory = { capturedAt: now, campaign };
-    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(memory)); } catch { /* Memory still works. */ }
+  const allowed = marketingAttributionAllowed();
+  hydrate(now, allowed);
+  if (query === lastSearch && allowed === lastAllowed) return;
+  const params = new URLSearchParams(query);
+  const explicitlyTagged = params.has('utm_source') || (allowed && CLICK_ID_KEYS.some(key => params.has(key)));
+  // document.referrer belongs to the document, not to every React route.
+  // Use it on the first capture only, not as a new visit on internal links.
+  const firstExternalVisit = lastSearch === undefined && !memory;
+  if (explicitlyTagged || firstExternalVisit) {
+    const campaign = sanitiseCampaign({
+      ...Object.fromEntries(params),
+      referrer: firstExternalVisit ? referrer : '',
+      landing,
+    }, allowed) as Record<string, string>;
+    if (Object.keys(campaign).length) {
+      memory = { capturedAt: now, campaign };
+      persist();
+    }
   }
   lastSearch = query;
+  lastAllowed = allowed;
 }
 
 export function getCampaign(now = Date.now()): Record<string, string> {
   if (typeof window === 'undefined') return {};
   captureCampaign(window.location.search, now);
-  if (!memory) {
-    try { memory = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null') || undefined; } catch { /* No attribution. */ }
-  }
-  if (!memory || !Number.isFinite(memory.capturedAt) || now < memory.capturedAt || now - memory.capturedAt >= MAX_AGE) {
-    memory = undefined;
-    try { sessionStorage.removeItem(STORAGE_KEY); } catch { /* Storage is optional. */ }
-    return {};
-  }
-  const campaign = sanitiseCampaign(memory.campaign) as Record<string, string>;
-  if (marketingAttributionAllowed()) return campaign;
-  return Object.fromEntries(Object.entries(campaign).filter(([key]) => !CLICK_IDS.includes(key as typeof CLICK_IDS[number])));
+  hydrate(now, marketingAttributionAllowed());
+  return memory?.campaign ?? {};
 }

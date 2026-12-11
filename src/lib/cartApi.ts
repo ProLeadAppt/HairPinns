@@ -1,5 +1,6 @@
 import { clearCartId, getCartId, saveCartId } from "./cartManagement";
 import { getCampaign } from './campaignAttribution';
+import { marketingAttributionAllowed } from './attributionConsent';
 
 export interface CartMoney {
   amount: string;
@@ -84,7 +85,7 @@ async function postCartAction(payload: CartActionRequest): Promise<CartSnapshot>
   const options: RequestInit = {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(Object.keys(campaign).length ? { ...payload, campaign } : payload),
+    body: JSON.stringify(payload.action === 'add' || payload.action === 'checkout' ? { ...payload, campaign, marketingAllowed: marketingAttributionAllowed() } : payload),
   };
   const origin = typeof window === "undefined" ? "http://localhost" : window.location.origin;
   let response = await fetch(new URL("/api/checkout", origin).href, options);

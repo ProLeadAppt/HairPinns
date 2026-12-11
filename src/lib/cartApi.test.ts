@@ -70,6 +70,8 @@ describe("cart API boundary", () => {
     });
     expect(JSON.parse(String(fetchSpy.mock.calls[1]?.[1]?.body))).toEqual({
       action: "add",
+      campaign: {},
+      marketingAllowed: false,
       lines: [{ merchandiseId: "gid://shopify/ProductVariant/1", quantity: 1 }],
     });
     expect(cartManagement.clearCartId).toHaveBeenCalledOnce();
