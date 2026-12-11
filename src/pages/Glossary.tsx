@@ -90,7 +90,7 @@ const Glossary = () => {
               honest answer with the trade-offs, you're in the right place.
             </p>
             <p className="mb-10 text-sm text-muted-foreground">
-              Updated <time dateTime={GLOSSARY_DATE_MODIFIED}>3 December 2026</time>.
+              Updated <time dateTime={GLOSSARY_DATE_MODIFIED}>11 December 2026</time>.
             </p>
 
             {/* Jump links */}

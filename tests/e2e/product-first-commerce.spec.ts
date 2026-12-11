@@ -322,7 +322,6 @@ test('featured brand catalogue remains visible and responsive', async ({ page })
     'The Perfect Pony',
     'Brushworx',
     'Silver Bullet',
-    'Rose Sunkiss',
   ];
 
   for (const viewport of viewports) {
@@ -346,7 +345,7 @@ test('featured brand catalogue remains visible and responsive', async ({ page })
     );
     await expect(brandPanel.getByRole('link', { name: /Brushworx/i })).toHaveAttribute('href', '/products/brushworx-mystique-round-brush/');
     await expect(brandPanel.getByRole('link', { name: /Silver Bullet/i })).toHaveAttribute('href', '/products/untitled-sep30_09-20-43/');
-    await expect(brandPanel.getByRole('link', { name: /Rose Sunkiss/i })).toHaveAttribute('href', '/products/rose-sunkiss-fix-hands-feet-face-tan-mist/');
+    await expect(brandPanel.getByRole('link', { name: /Rose Sunkiss/i })).toHaveCount(0);
     await expect(brandPanel.getByRole('link', { name: /Brushworx/i }).locator('img')).toHaveAttribute('src', /20882.jpg/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
   }
