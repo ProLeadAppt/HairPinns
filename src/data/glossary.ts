@@ -25,7 +25,7 @@ export interface GlossaryTerm {
 
 /** First glossary publish, and the last content change recorded in the repo. */
 export const GLOSSARY_DATE_PUBLISHED = "2026-05-18";
-export const GLOSSARY_DATE_MODIFIED = "2026-12-03";
+export const GLOSSARY_DATE_MODIFIED = "2026-12-11";
 
 export const glossary: GlossaryTerm[] = [
   // --- Treatments ---
@@ -41,7 +41,7 @@ export const glossary: GlossaryTerm[] = [
     id: "straight-up-smoothing",
     term: "Straight Up Smoothing",
     definition:
-      "A natural, formaldehyde-free amino-acid smoothing treatment that reduces frizz by up to 90% without flattening movement. Holds 8 to 12 weeks. Suits hair that wants smoothness but not stick-straight.",
+      "Straight Up with QIQI simply grows out naturally. Most clients have it redone every 6 to 9 months, and some go longer. The visit takes about 2 hours, it works on all hair types including curly hair, where it can tame the frizz and keep the curl, and it is suitable for all ages, including kids.",
     link: { label: "Straight Up Smoothing service", href: "/services/smoothing/mid-length-straight-up-smoothing" },
     category: "treatments",
   },

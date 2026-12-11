@@ -22,17 +22,17 @@ export const comprehensiveFAQs: FAQ[] = [
   {
     id: 'keratin-vs-smoothing',
     question: "What's the difference between keratin and smoothing?",
-    answer: "Keratin (formaldehyde-free modern formulas) restructures more deeply and reduces frizz for 2 to 4 months; smoothing is lighter, ideal for colour-treated or fine hair, lasting 4 to 8 weeks. Aftercare decides longevity: sulphate-free cleanser, low heat, UV protection, and regular hydration masks. Start with smoothing if you're new or blonde; move to keratin if your hair is coarse or highly porous.",
+    answer: "At Hair Pinns, smoothing is Straight Up with QIQI. It simply grows out naturally. Most clients have it redone every 6 to 9 months, and some go longer. It works on all hair types, including curly hair, where it can tame the frizz and keep the curl, and it is suitable for all ages, including kids. The visit is about 2 hours. Teens from A$289, mid length A$339, long A$362. Other treatment names are not the same service.",
     category: 'treatments',
     relatedLinks: [
-      { text: 'Book Keratin Treatment', url: '/services#smoothing' },
+      { text: 'View Straight Up Smoothing', url: '/services#smoothing' },
       { text: 'Shop Treatment Products', url: '/collections' },
     ]
   },
   {
     id: 'smoothing-duration',
     question: "How long do smoothing results last?",
-    answer: "Typically 4 to 8 weeks. Wash less frequently, use heat protectant, and avoid salt/chlorine to maximise life. A silk pillowcase and microfibre towel help keep the cuticle smooth between washes.",
+    answer: "Straight Up with QIQI simply grows out naturally. Most clients have it redone every 6 to 9 months, and some go longer. It works on all hair types, including curly hair, and it is suitable for all ages, including kids. The visit is about 2 hours. Teens from A$289, mid length A$339, long A$362. Use sulphate-free aftercare and a heat protectant, and skip salt and chlorine, so the hair stays in good condition between visits.",
     category: 'treatments',
     relatedLinks: [
       { text: 'View Smoothing Services', url: '/services#smoothing' },

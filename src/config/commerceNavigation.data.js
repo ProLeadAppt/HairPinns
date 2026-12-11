@@ -84,7 +84,6 @@ export const FEATURED_BRANDS = [
   { name: "The Perfect Pony", shortName: "Perfect Pony", handle: "the-perfect-pony-hair", href: "/collections/the-perfect-pony-hair", description: "Ponytail pieces and styling options.", image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/A96B9D56-5A54-458F-9D5C-DAF26AF03C8C.jpg?v=1753072697" },
   { name: "Brushworx", shortName: "Brushworx", handle: "brushworx-mystique-round-brush", href: "/products/brushworx-mystique-round-brush", description: "Round brushes for blow-drying and styling, in four sizes.", image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/20882.jpg?v=1794968199" },
   { name: "Silver Bullet", shortName: "Silver Bullet", handle: "untitled-sep30_09-20-43", href: "/products/untitled-sep30_09-20-43", description: "City Chic straightening and heated styling tools.", image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/3E48B843-2196-4CBA-9AE2-D8FDC70D1F46.png?v=1790724950" },
-  { name: "Rose Sunkiss", shortName: "Rose Sunkiss", handle: "rose-sunkiss-fix-hands-feet-face-tan-mist", href: "/products/rose-sunkiss-fix-hands-feet-face-tan-mist", description: "Tanning mist for hands, feet and face.", image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/IMG-0232.webp?v=1769558542" },
 ];
 
 export const SECONDARY_BRANDS = [];
