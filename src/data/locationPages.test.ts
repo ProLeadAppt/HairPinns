@@ -73,7 +73,7 @@ describe("local page claim policy", () => {
     }
 
     expect(locationPages["bangor-2234"].seoTitle).toBe(
-      "Hairdresser in Bangor NSW 2234 | Hair Pinns",
+      "Hairdresser Bangor | One-on-One Salon | Hair Pinns",
     );
     expect(locationPages["bangor-2234"].metaDescription).toBe(
       "Appointment-only hair salon in Bangor at 60 Goorgool Road. One-on-one colour, blonding, smoothing and cuts with Jena. Book online or call 0416 037 663.",

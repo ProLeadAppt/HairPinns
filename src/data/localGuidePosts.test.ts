@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 const posts: Record<string, { seoTitle: string; metaDescription: string; areaPath: string }> = {
   "best-hair-salon-bangor.tsx": {
-    seoTitle: "Hair Salon in Bangor: Booking Guide | Hair Pinns",
+    seoTitle: "Before You Book in Bangor | Hair Pinns",
     metaDescription: "A practical guide to Hair Pinns at 60 Goorgool Road, Bangor, covering colour, smoothing, cuts, salon hours and how to book online with Jena.",
     areaPath: "/areas/bangor-2234",
   },
@@ -18,12 +18,12 @@ const posts: Record<string, { seoTitle: string; metaDescription: string; areaPat
     areaPath: "/areas/menai-2234",
   },
   "best-hair-salon-near-engadine.tsx": {
-    seoTitle: "Hair Salon Near Engadine: Local Guide | Hair Pinns",
+    seoTitle: "Planning Your Hair Appointment from Engadine | Hair Pinns",
     metaDescription: "Searching for a hair salon near Engadine? Discover one-on-one colour, smoothing and cuts with Jena at Hair Pinns in Bangor with easy street parking.",
     areaPath: "/areas/engadine-2233",
   },
   "best-hair-salon-near-miranda.tsx": {
-    seoTitle: "Hair Salon Near Miranda: Local Guide | Hair Pinns",
+    seoTitle: "Planning Your Hair Appointment from Miranda | Hair Pinns",
     metaDescription: "Tired of busy shopping-centre salons near Miranda? See why locals visit Hair Pinns in Bangor for calm one-on-one colour, smoothing and cuts with Jena.",
     areaPath: "/areas/miranda-2228",
   },

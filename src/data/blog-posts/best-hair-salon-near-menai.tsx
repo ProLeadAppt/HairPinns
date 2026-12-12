@@ -3,7 +3,7 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 
 const post = {
     slug: "best-hair-salon-near-menai",
-    title: "Best Hair Salon Near Menai: What the Locals Say",
+    title: "Planning Your Hair Appointment from Menai",
     seoTitle: "Planning Your Hair Appointment from Menai | Hair Pinns",
     metaDescription: "Planning a salon visit from Menai? Learn how Jena approaches colour consultations, foils and smoothing at Hair Pinns in Bangor, plus booking tips.",
     excerpt: "Looking for a hair salon near Menai? Here is the short trip to Hair Pinns in Bangor, and how Jena plans colour, smoothing and cuts one-on-one.",
@@ -14,7 +14,7 @@ const post = {
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-120.jpg?v=1747030506",
     author: "Jena Pinn",
     content: {
-      introduction: "If you are in Menai and looking for a hairdresser, Hair Pinns is Jena Pinn's one-on-one studio at " + BUSINESS_NAP.address.street + ", Bangor. This guide covers the short trip, what to book, and how a colour correction consultation actually works. For directions, hours and booking, start with the [hairdresser near Menai area page](/areas/menai-2234/).",
+      introduction: "Use the [hairdresser near Menai](/areas/menai-2234) page for the route, hours and booking. That is the Menai page. This article only helps you plan colour, smoothing and cuts with Jena at " + BUSINESS_NAP.address.street + ", Bangor.",
       sections: [
         {
           heading: "The short trip from Menai",

@@ -3,8 +3,8 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 
 const post = {
     slug: "best-hair-salon-near-miranda",
-    title: "Best Hair Salon Near Miranda: What the Locals Say",
-    seoTitle: "Hair Salon Near Miranda: Local Guide | Hair Pinns",
+    title: "Planning Your Hair Appointment from Miranda",
+    seoTitle: "Planning Your Hair Appointment from Miranda | Hair Pinns",
     metaDescription: "Tired of busy shopping-centre salons near Miranda? See why locals visit Hair Pinns in Bangor for calm one-on-one colour, smoothing and cuts with Jena.",
     excerpt: "Tired of busy shopping-centre salons near Miranda? Hair Pinns is Jena's calm one-on-one studio in Bangor.",
     category: "Local",
@@ -13,7 +13,7 @@ const post = {
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-091.jpg?v=1747026587",
     author: "Jena Pinn",
     content: {
-      introduction: "Miranda has no shortage of salons around the shopping centre. Hair Pinns is the quieter booking: Jena Pinn, one client at a time, at " + BUSINESS_NAP.address.street + ", Bangor. The [Miranda area page](/areas/miranda-2228) covers the drive and the hours.",
+      introduction: "Use the [hairdresser near Miranda](/areas/miranda-2228) page for the drive and the hours. That is the Miranda page. This note is about the quieter booking with Jena, one client at a time, at " + BUSINESS_NAP.address.street + ", Bangor.",
       sections: [
         {
           heading: "Skip the centre car park",
