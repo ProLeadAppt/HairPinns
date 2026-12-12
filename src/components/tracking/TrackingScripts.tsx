@@ -1,12 +1,14 @@
 import { useEffect } from "react";
 import { marketingAttributionAllowed } from "@/lib/attributionConsent";
+import { isProductionAnalyticsHost } from "@/lib/productionAnalyticsHost";
 
 /**
- * GA4, Meta Pixel and Microsoft Clarity initialization scripts
+ * GA4, Meta Pixel, Microsoft Clarity and Ahrefs Web Analytics.
  * Loaded after idle so they don't compete with first paint.
  *
  * The lightweight GA queue is created in index.html. The provider script is
  * loaded here after idle so analytics cannot compete with first paint.
+ * Ahrefs loads only on hairpinns.com and www.hairpinns.com.
  */
 
 const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID || "";
@@ -16,6 +18,8 @@ const GA4_MEASUREMENT_ID = "G-N6Y1TJMWGG";
 const GA4_SCRIPT_ID = "hp-ga4-script";
 const META_PIXEL_SCRIPT_ID = "hp-meta-pixel-inline";
 const CLARITY_SCRIPT_ID = "hp-clarity-inline";
+const AHREFS_ANALYTICS_SRC = "https://analytics.ahrefs.com/analytics.js";
+const AHREFS_ANALYTICS_KEY = "d2Zk/XQyE74K/ygD0c3GcA";
 
 const SHOPIFY_CONSENT_SCRIPT_ID = "hp-shopify-consent";
 
@@ -36,6 +40,18 @@ const TrackingScripts = () => {
       script.id = GA4_SCRIPT_ID;
       script.async = true;
       script.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`;
+      document.head.appendChild(script);
+    }
+
+    // Verbatim Ahrefs tag: src, data-key, async. Only the live .com hosts load it.
+    if (
+      isProductionAnalyticsHost(window.location.hostname) &&
+      !document.querySelector(`script[src="${AHREFS_ANALYTICS_SRC}"]`)
+    ) {
+      const script = document.createElement("script");
+      script.src = AHREFS_ANALYTICS_SRC;
+      script.async = true;
+      script.setAttribute("data-key", AHREFS_ANALYTICS_KEY);
       document.head.appendChild(script);
     }
 
