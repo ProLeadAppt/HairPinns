@@ -119,7 +119,11 @@ export default function PostLayout({
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-[hsl(var(--hp-ink)/0.14)] py-3 text-[0.8125rem]">
             <span>By {author}</span>
             <span className="tabular-nums">{dateLabel}</span>
-            {updatedLabel ? <span>Updated <time dateTime={updatedDate}>{updatedLabel}</time></span> : null}
+            {updatedLabel ? (
+              <span className="text-[hsl(var(--hp-ink)/0.62)]">
+                Updated <time dateTime={updatedDate}>{updatedLabel}</time>
+              </span>
+            ) : null}
             <span className="tabular-nums">{readTime}</span>
             <SocialShareBar url={shareUrl} title={title} variant="inline" />
           </div>

@@ -21,15 +21,24 @@ export const normaliseLastmod = (value) => {
     return Number.isNaN(parsed.getTime()) ? undefined : candidate;
   }
 
+  const months = [
+    'january', 'february', 'march', 'april', 'may', 'june',
+    'july', 'august', 'september', 'october', 'november', 'december',
+  ];
   const humanDate = value.match(/^([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})$/);
   if (humanDate) {
-    const months = [
-      'january', 'february', 'march', 'april', 'may', 'june',
-      'july', 'august', 'september', 'october', 'november', 'december',
-    ];
     const monthIndex = months.indexOf(humanDate[1].toLowerCase());
     if (monthIndex < 0) return undefined;
     const candidate = `${humanDate[3]}-${String(monthIndex + 1).padStart(2, '0')}-${String(humanDate[2]).padStart(2, '0')}`;
+    const parsed = new Date(`${candidate}T00:00:00Z`);
+    return Number.isNaN(parsed.getTime()) ? undefined : candidate;
+  }
+
+  const dayFirst = value.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+  if (dayFirst) {
+    const monthIndex = months.indexOf(dayFirst[2].toLowerCase());
+    if (monthIndex < 0) return undefined;
+    const candidate = `${dayFirst[3]}-${String(monthIndex + 1).padStart(2, '0')}-${String(dayFirst[1]).padStart(2, '0')}`;
     const parsed = new Date(`${candidate}T00:00:00Z`);
     return Number.isNaN(parsed.getTime()) ? undefined : candidate;
   }
@@ -39,16 +48,31 @@ export const normaliseLastmod = (value) => {
   return parsed.toISOString().slice(0, 10);
 };
 
+const readField = (block, name) =>
+  block.match(new RegExp(`\\b${name}["']?\\s*:\\s*["']([^"']+)["']`))?.[1];
+
+const freshnessFromBlock = (block) => normaliseLastmod(readField(block, 'updatedDate') || readField(block, 'date'));
+
 export const parseBlogFreshness = (source) => {
   const entries = [];
-  const pattern = /\bslug:\s*["']([^"']+)["'][\s\S]*?\bdate:\s*["']([^"']+)["']/g;
-  let match;
+  const slugs = [...source.matchAll(/\bslug["']?\s*:\s*["']([^"']+)["']/g)];
 
-  while ((match = pattern.exec(source)) !== null) {
-    entries.push({ slug: match[1], lastmod: normaliseLastmod(match[2]) });
-  }
+  slugs.forEach((match, index) => {
+    const end = index + 1 < slugs.length ? slugs[index + 1].index : source.length;
+    const block = source.slice(match.index, end);
+    entries.push({ slug: match[1], lastmod: freshnessFromBlock(block) });
+  });
 
   return entries;
+};
+
+/** Read one blog post module. lastmod is updatedDate when the file already has one. */
+export const parseBlogPostFreshness = (source) => {
+  const headerEnd = source.search(/\bcontent["']?\s*:/);
+  const header = headerEnd >= 0 ? source.slice(0, headerEnd) : source;
+  const slug = readField(header, 'slug');
+  if (!slug) return undefined;
+  return { slug, lastmod: freshnessFromBlock(header) };
 };
 
 export const parseLocationSlugs = (source) => {

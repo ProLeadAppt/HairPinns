@@ -14,7 +14,8 @@ describe("Hair Pinns search-intent recovery", () => {
   });
   it("answers shampoo and conditioner intent without fixed bundle prices", () => {
     const source = post("best-shampoo-colour-treated-hair-australia");
-    expect(source).toContain("Best Colour-Safe Shampoo for Coloured Hair");
+    expect(source).toContain('seoTitle: "Best Shampoo for Colour-Treated Hair | Hair Pinns"');
+    expect(source).not.toContain("Best Colour-Safe Shampoo for Coloured Hair");
     expect(source).toContain("/products/juuce-radiant-colour-conditioner");
     expect(source).toContain("sold separately");
   });

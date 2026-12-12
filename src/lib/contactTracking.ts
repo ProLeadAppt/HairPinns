@@ -1,6 +1,8 @@
+import { isProductionAnalyticsHost } from "@/lib/productionAnalyticsHost";
+
 /** Record an accepted enquiry without coupling the form outcome to optional pixels. */
 export function trackContactLead(): void {
-  if (typeof window === 'undefined' || !['hairpinns.com', 'www.hairpinns.com'].includes(window.location.hostname)) return;
+  if (typeof window === "undefined" || !isProductionAnalyticsHost(window.location.hostname)) return;
 
   try {
     if (typeof window.gtag !== 'function') {

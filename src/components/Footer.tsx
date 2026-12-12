@@ -273,7 +273,7 @@ const Footer = () => {
           </div>
           <div className="mt-6 flex flex-col gap-5 border-t border-[hsl(var(--hp-purple)/0.18)] pt-5 sm:flex-row sm:items-center sm:justify-between">
             <a
-              href="https://munyal.com.au"
+              href="https://www.munyal.com.au/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Built by Munyal · Personally crafted by Tyson Kaye"

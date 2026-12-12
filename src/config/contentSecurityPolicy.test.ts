@@ -20,4 +20,10 @@ describe('content security policy', () => {
   it('lets the Shopify Customer Privacy script load from the Shopify CDN', () => {
     expect(directive('script-src')).toContain('https://cdn.shopify.com');
   });
+
+  it('lets Ahrefs Web Analytics load and send events without widening the default source', () => {
+    expect(directive('script-src')).toContain('https://analytics.ahrefs.com');
+    expect(directive('connect-src')).toContain('https://analytics.ahrefs.com');
+    expect(directive('default-src')).not.toContain('ahrefs');
+  });
 });

@@ -36,6 +36,8 @@ interface SEOHeadProps {
   prerenderReady?: boolean;
   /** Kept for back-compat; ignored, add custom tags via the imperative API */
   children?: ReactNode;
+  /** ISO date for article:modified_time. Omit when the post has no updatedDate. */
+  articleModifiedTime?: string;
 }
 
 const canonicalizeSchemaUrls = (value: unknown): unknown => {
@@ -78,6 +80,7 @@ export const SEOHead = ({
   hrefLang = "en-AU",
   schemaJson,
   prerenderReady = true,
+  articleModifiedTime,
 }: SEOHeadProps) => {
   // Normalise inputs to absolute URLs
   const cleanCanonical = canonicalSiteUrl(canonical);
@@ -170,6 +173,9 @@ export const SEOHead = ({
     addMeta({ property: 'og:image:height', content: '630' });
     addMeta({ property: 'og:locale', content: 'en_AU' });
     addMeta({ property: 'og:site_name', content: 'Hair Pinns' });
+    if (articleModifiedTime) {
+      addMeta({ property: 'article:modified_time', content: articleModifiedTime });
+    }
 
     // Twitter
     addMeta({ name: 'twitter:card', content: 'summary_large_image' });
@@ -210,6 +216,7 @@ export const SEOHead = ({
     hrefLang,
     schemaJSON,
     prerenderReady,
+    articleModifiedTime,
   ]);
 
   return null;
