@@ -4,7 +4,7 @@ import { getPublishableProofById } from "./proofRegistry";
 describe("publishable proof lookup", () => {
   it("returns the current published Fresha venue proof", () => {
     expect(
-      getPublishableProofById("fresha-venue-rating", "2026-11-11")?.id,
+      getPublishableProofById("fresha-venue-rating", "2026-12-12")?.id,
     ).toBe("fresha-venue-rating");
   });
 

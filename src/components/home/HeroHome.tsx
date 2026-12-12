@@ -135,6 +135,13 @@ const HeroHome = () => (
             ))}
           </nav>
           <p className="mt-3 max-w-xl text-sm leading-6 text-[hsl(var(--hp-ink)/0.78)]">Fresha gift cards can be used in the salon on services or products. They expire after 3 years.</p>
+          <p className="mt-4 max-w-xl text-sm leading-6 text-[hsl(var(--hp-ink))]">
+            The salon is in Bangor. See the{" "}
+            <Link to="/areas/bangor-2234" className="font-semibold text-[hsl(var(--hp-purple))] underline-offset-4 hover:underline">
+              hairdresser in Bangor
+            </Link>{" "}
+            page for the address, hours and directions.
+          </p>
 
           <div className="mt-8 flex max-w-md items-center gap-3 border-t border-[hsl(var(--hp-lilac))] pt-5 sm:mt-11 sm:gap-4 sm:pt-6">
             <picture className="shrink-0">

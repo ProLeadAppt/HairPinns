@@ -2,8 +2,9 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 
 const post = {
     slug: "how-long-does-keratin-smoothing-last",
-    title: "How Long Does Keratin Smoothing Actually Last?",
-    excerpt: "A direct answer to how long keratin smoothing lasts, by treatment type, aftercare, and the single biggest factor that determines whether you get 4 weeks or 12.",
+    title: "How Long Does Keratin Smoothing Last?",
+    seoTitle: "How Long Does Keratin Smoothing Last? Guide | Hair Pinns",
+    excerpt: "Straight Up with QIQI simply grows out. Most clients have it redone every 6 to 9 months, and some go longer.",
     category: "Treatments",
     date: "April 19, 2026",
     readTime: "4 min read",
@@ -11,7 +12,7 @@ const post = {
   imageAlt: "Long brunette hair from behind after Straight Up smoothing at Hair Pinns",
     author: "Jena Pinn",
     content: {
-      introduction: "For Straight Up at Hair Pinns, it simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. On curly hair it can tame the frizz and keep the curl.",
+      introduction: "Straight Up with QIQI at Hair Pinns simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. On curly hair it can tame the frizz and keep the curl. This page does not give a month count for any other treatment name.",
       sections: [
         {
           heading: "By Treatment Type",
@@ -19,7 +20,7 @@ const post = {
         },
         {
           heading: "The Single Biggest Factor: Aftercare Shampoo",
-          content: "Sulfate shampoos dissolve smoothing treatments. Every wash with a sulfate shampoo shortens treatment life by days. Using a drugstore shampoo can turn a 12-week treatment into a 4-week treatment. The difference between clients who love their smoothing and clients who feel ripped off is almost always aftercare shampoo. Use QIQI Bare Repair, Pure Sacred, or any genuinely sulfate-free option."
+          content: "Sulfate shampoos can shorten a smoothing result. The shampoo you use at home is often the difference between a result that wears evenly and one that feels disappointing. Use QIQI Bare Repair, Pure Sacred, or another sulfate-free shampoo Jena has recommended for your hair."
         },
         {
           heading: "Other Factors That Shorten Treatment Life",
@@ -27,7 +28,7 @@ const post = {
         },
         {
           heading: "Factors That Extend It",
-          content: "Washing every 3 to 4 days instead of daily. Sulfate-free shampoo only. A [leave-in conditioner](/blog/when-do-i-use-a-leave-in-conditioner) (Pure Precious Ends or similar) after each wash. Silk pillowcase to reduce friction. Heat protection spray before any hot-tool styling. Weekly bond-repair mask (Juuce Bond Repair) to keep the treatment layer intact. Clients who follow all six get the advertised duration. Clients who skip most get a fraction."
+          content: "Washing every 3 to 4 days instead of daily. Sulfate-free shampoo only. A [leave-in conditioner](/blog/when-do-i-use-a-leave-in-conditioner) (Pure Precious Ends or similar) after each wash. Silk pillowcase to reduce friction. Heat protection spray before any hot-tool styling. Weekly bond-repair mask (Juuce Bond Repair) to keep the treatment layer intact. Clients who follow the aftercare usually see the result wear more evenly. Clients who skip most see it fade sooner."
         },
         {
           heading: "When to Book Your Refresh",
@@ -36,19 +37,19 @@ const post = {
       ],
       quickAnswer: {
         question: "How long does keratin smoothing last?",
-        answer: "Straight Up simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. This page does not give a month count for other treatment names."
+        answer: "Straight Up with QIQI simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. This page does not give a month count for other treatment names."
       },
       keyTakeaways: [
         "Straight Up simply grows out. Most clients redo it every 6 to 9 months, and some go longer",
-        "Sulfate-free shampoo is the #1 factor, drugstore shampoo kills treatments fast",
+        "A sulfate shampoo can shorten the result, so keep to the aftercare shampoo Jena recommends",
         "Chlorine, sun, heat above 200°C, and hard water all shorten results",
-        "Leave-in + silk pillowcase + weekly bond mask = advertised duration",
+        "A leave-in, a silk pillowcase and a weekly bond mask help the result wear more evenly",
         "Most clients book Straight Up again every 6 to 9 months, and some go longer"
       ],
       faqSection: [
         {
           question: "What is keratin smoothing?",
-          answer: "At Hair Pinns that means Straight Up Smoothing. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types.",
+          answer: "At Hair Pinns that means Straight Up with QIQI. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types.",
         },
         {
           question: "How much does keratin smoothing cost in Sydney?",
@@ -56,7 +57,7 @@ const post = {
         },
         {
           question: "Is keratin smoothing the same as a Brazilian Blowout?",
-          answer: "Brazilian Blowout is a specific brand of keratin treatment. They're a subset of keratin smoothing, not a separate service. Jena offers both Brazilian Blowout and in-house keratin treatments.",
+          answer: "At Hair Pinns, keratin smoothing means Straight Up with QIQI. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. This page does not treat other brand names as services Jena offers.",
         },
         {
           question: "Does keratin smoothing damage hair?",

@@ -48,7 +48,9 @@ const ServiceDirectory = ({ categories, activeSection, totalServices, serviceSlu
         </div>
         <div className="max-w-[32rem] border-t border-[hsl(var(--hp-ink)/0.22)] pt-6 lg:justify-self-end">
           <p className="text-base leading-7 text-[hsl(var(--hp-ink)/0.78)] sm:text-lg">
-            Browse the complete Hair Pinns booking menu by service. Prices and appointment times are shown as listed in the booking system.
+            Browse the complete Hair Pinns booking menu by service. Prices and appointment times are shown as listed in the booking system. The studio is in Bangor. The{" "}
+            <Link to="/areas/bangor-2234" className="font-semibold underline underline-offset-4">hairdresser in Bangor</Link>{" "}
+            page has the address and hours.
           </p>
           <a
             href={BOOK_URL}
@@ -75,7 +77,9 @@ const ServiceDirectory = ({ categories, activeSection, totalServices, serviceSlu
           </div>
           <div className="py-5 pl-3 sm:pl-6">
             <dt className="after-hours-kicker text-[hsl(var(--hp-ink)/0.52)]">Studio</dt>
-            <dd className="mt-2 font-heading text-2xl text-[hsl(var(--hp-ink))]">Bangor</dd>
+            <dd className="mt-2 font-heading text-2xl text-[hsl(var(--hp-ink))]">
+              <Link to="/areas/bangor-2234" className="underline-offset-4 hover:underline">Bangor</Link>
+            </dd>
           </div>
         </dl>
       </div>

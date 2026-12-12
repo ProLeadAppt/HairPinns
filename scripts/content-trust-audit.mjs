@@ -59,7 +59,7 @@ assert.deepEqual(
 );
 
 assert.match(summariesText, /title:\s*['"]Meet Jena: Hair Pinns Founder and Bangor Stylist['"]/);
-assert.match(summariesText, /title:\s*['"]Hair Salon in Bangor: What to Know Before Booking['"]/);
+assert.match(summariesText, /title:\s*['"]What to Check Before You Book in Bangor['"]/);
 assert.doesNotMatch(summariesText, /best hair salon in Bangor|15\+ Years Behind/i);
 
 console.log(`Trust audit passed across ${sourceFiles.length} source files and ${summarySlugs.size} active blog routes.`);

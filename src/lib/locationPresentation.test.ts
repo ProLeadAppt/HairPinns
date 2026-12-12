@@ -41,7 +41,7 @@ describe("location page presentation policy", () => {
     expect(getLocationHeading(locationPages["bangor-2234"])).toBe("Hairdresser in Bangor");
     expect(getLocationHeading(locationPages["menai-2234"])).toBe("Hairdresser near Menai");
     expect(getLocationSeoTitle(locationPages["bangor-2234"])).toBe(
-      "Hairdresser in Bangor NSW 2234 | Hair Pinns",
+      "Hairdresser Bangor | One-on-One Salon | Hair Pinns",
     );
   });
 

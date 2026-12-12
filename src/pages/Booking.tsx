@@ -79,7 +79,8 @@ const Booking = () => {
                 Your appointment starts here.
               </h1>
               <p className="mt-8 max-w-[42rem] text-base leading-7 text-[hsl(var(--hp-ink)/0.82)] sm:text-lg sm:leading-8">
-                Choose your service and see Hair Pinns’ live appointment availability in Fresha. You review the details there before anything is confirmed.
+                Choose your service and see Hair Pinns’ live appointment availability in Fresha. You review the details there before anything is confirmed. For the studio address and hours, see the{" "}
+                <Link to="/areas/bangor-2234" className="font-semibold underline underline-offset-4" style={{ color: "hsl(var(--hp-ink))" }}>hairdresser in Bangor</Link> page.
               </p>
             </div>
 

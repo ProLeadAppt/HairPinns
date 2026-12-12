@@ -367,7 +367,7 @@ export const blogSummaries: BlogSummary[] = [
   },
   {
     slug: 'best-hair-salon-near-menai',
-    title: 'Best Hair Salon Near Menai: What the Locals Say',
+    title: 'Planning Your Hair Appointment from Menai',
     excerpt: "Looking for a hair salon near Menai? Here is the short trip to Hair Pinns in Bangor, and how Jena plans colour, smoothing and cuts one-on-one.",
     category: 'Local',
     date: 'April 19, 2026',
@@ -450,8 +450,8 @@ export const blogSummaries: BlogSummary[] = [
   },
   {
     slug: 'how-long-does-keratin-smoothing-last',
-    title: 'How Long Does Keratin Smoothing Actually Last?',
-    excerpt: 'A direct answer to how long keratin smoothing lasts, by treatment type, aftercare, and the single biggest factor that determines whether you get 4 weeks or 12.',
+    title: 'How Long Does Keratin Smoothing Last?',
+    excerpt: 'Straight Up with QIQI simply grows out. Most clients have it redone every 6 to 9 months, and some go longer.',
     category: 'Treatments',
     date: 'April 19, 2026',
     readTime: '4 min read',
@@ -535,7 +535,7 @@ export const blogSummaries: BlogSummary[] = [
   },
   {
     slug: 'best-hair-salon-bangor',
-    title: 'Hair Salon in Bangor: What to Know Before Booking',
+    title: 'What to Check Before You Book in Bangor',
     excerpt: 'A practical introduction to Hair Pinns in Bangor, including its location, current service focus, and how to check live availability before booking.',
     category: 'Local',
     date: 'April 19, 2026',
@@ -585,7 +585,7 @@ export const blogSummaries: BlogSummary[] = [
   },
   {
     slug: 'best-hair-salon-near-miranda',
-    title: 'Best Hair Salon Near Miranda: What the Locals Say',
+    title: 'Planning Your Hair Appointment from Miranda',
     excerpt: "Tired of busy shopping-centre salons near Miranda? Hair Pinns is Jena's calm one-on-one studio in Bangor.",
     category: 'Local',
     date: 'April 19, 2026',
@@ -595,7 +595,7 @@ export const blogSummaries: BlogSummary[] = [
   },
   {
     slug: 'best-hair-salon-near-engadine',
-    title: 'Best Hair Salon Near Engadine: What the Locals Say',
+    title: 'Planning Your Hair Appointment from Engadine',
     excerpt: "Searching for a hair salon near Engadine? Hair Pinns is Jena's one-on-one studio in Bangor, with street parking and online booking.",
     category: 'Local',
     date: 'April 19, 2026',

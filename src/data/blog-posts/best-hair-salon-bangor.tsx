@@ -3,8 +3,8 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 
 const post = {
   slug: "best-hair-salon-bangor",
-  title: "Hair Salon in Bangor: What to Know Before Booking",
-  seoTitle: "Hair Salon in Bangor: Booking Guide | Hair Pinns",
+  title: "What to Check Before You Book in Bangor",
+  seoTitle: "Before You Book in Bangor | Hair Pinns",
   metaDescription: "A practical guide to Hair Pinns at " + BUSINESS_NAP.address.street + ", Bangor, covering colour, smoothing, cuts, salon hours and how to book online with Jena.",
   excerpt: "A practical introduction to Hair Pinns in Bangor, including its location, current service focus, and how to check live availability before booking.",
   category: "Local",
@@ -13,7 +13,7 @@ const post = {
   image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-119.jpg?v=1747030697",
   author: "Jena Pinn",
   content: {
-    introduction: "If you live in Bangor and are looking for a local hair salon, Hair Pinns is at " + BUSINESS_NAP.address.street + ". This guide covers the details you can verify before booking: who runs the salon, the current service focus, and where to find live prices and availability.",
+    introduction: "The page for the salon itself is the [hairdresser in Bangor](/areas/bangor-2234) guide. It has the address, hours and how to book. This article is only the checklist before you choose a service. Hair Pinns is Jena Pinn's one-on-one studio at " + BUSINESS_NAP.address.street + ".",
     sections: [
       {
         heading: "A Bangor Salon Since 2009",

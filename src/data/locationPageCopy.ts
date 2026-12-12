@@ -26,7 +26,7 @@ const eveningNote =
 
 export const PRIORITY_LOCATION_COPY: Record<PriorityLocationSlug, PriorityLocationCopy> = {
   "bangor-2234": {
-    seoTitle: "Hairdresser in Bangor NSW 2234 | Hair Pinns",
+    seoTitle: "Hairdresser Bangor | One-on-One Salon | Hair Pinns",
     metaDescription:
       "Appointment-only hair salon in Bangor at " + BUSINESS_NAP.address.street + ". One-on-one colour, blonding, smoothing and cuts with Jena. Book online or call " + BUSINESS_NAP.phone.display + ".",
     localIntro:

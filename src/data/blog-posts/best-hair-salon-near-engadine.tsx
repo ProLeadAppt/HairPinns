@@ -3,8 +3,8 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 
 const post = {
     slug: "best-hair-salon-near-engadine",
-    title: "Best Hair Salon Near Engadine: What the Locals Say",
-    seoTitle: "Hair Salon Near Engadine: Local Guide | Hair Pinns",
+    title: "Planning Your Hair Appointment from Engadine",
+    seoTitle: "Planning Your Hair Appointment from Engadine | Hair Pinns",
     metaDescription: "Searching for a hair salon near Engadine? Discover one-on-one colour, smoothing and cuts with Jena at Hair Pinns in Bangor with easy street parking.",
     excerpt: "Searching for a hair salon near Engadine? Hair Pinns is Jena's one-on-one studio in Bangor, with street parking and online booking.",
     category: "Local",
@@ -13,7 +13,7 @@ const post = {
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-064.jpg?v=1744178553",
     author: "Jena Pinn",
     content: {
-      introduction: "Engadine clients who want a one-on-one appointment come north to Hair Pinns in Bangor. Jena Pinn works from " + BUSINESS_NAP.address.street + ". The new [Engadine area page](/areas/engadine-2233) has the route, hours and booking notes.",
+      introduction: "Use the [hairdresser near Engadine](/areas/engadine-2233) page for the route, hours and booking. That is the Engadine page. This note covers what to book once you have decided to come north to Jena at " + BUSINESS_NAP.address.street + ".",
       sections: [
         {
           heading: "The drive north from Engadine",

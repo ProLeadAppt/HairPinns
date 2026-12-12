@@ -13,7 +13,7 @@ const post = {
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-050.jpg?v=1744178399",
     author: "Jena Pinn",
     content: {
-      introduction: "Choosing a colour-safe shampoo for coloured hair starts with the exact formula, your colour service and how your hair feels between washes. This guide explains what to compare and links to current Hair Pinns products. For advice specific to your colour and routine, [ask Jena](/contact) before adding another product to the bathroom shelf.",
+      introduction: "Juuce Radiant Colour Shampoo is the colour-treated shampoo listed at Hair Pinns, and Juuce Radiant Colour Conditioner is sold separately. Pure Sacred Mask is the rinse-out treatment on this page, not a shampoo. Match the formula to your colour service, then open each product page for the current price. For advice specific to your colour and routine, [ask Jena](/contact) before adding another product to the bathroom shelf.",
       sections: [
         {
           heading: "Start with colour-care directions and the full formula",
