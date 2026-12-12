@@ -16,4 +16,13 @@ describe('editorial article dates', () => {
     expect(dates.updatedLabel).toBeUndefined();
     expect(generateBlogPostSchema({ ...fixture, ...dates }).dateModified).toBe(dates.datePublished);
   });
+  it('hides the updated label when the rewrite day matches the publish day', () => {
+    const dates = articleDates({ date: 'July 26, 2026', publishedDate: '2026-07-26', updatedDate: '2026-07-26' });
+    expect(dates.dateModified).toBe('2026-07-26');
+    expect(dates.updatedLabel).toBeUndefined();
+  });
+  it('shows the updated label for a day-first publish date that differs', () => {
+    const dates = articleDates({ date: '5 September 2026', publishedDate: '2026-09-05', updatedDate: '2026-10-29' });
+    expect(dates.updatedLabel).toBe('29 October 2026');
+  });
 });

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   normaliseLastmod,
   parseBlogFreshness,
+  parseBlogPostFreshness,
   parseLocationSlugs,
   renderSitemapUrl,
 } from "./sitemap-utils.js";
@@ -10,6 +11,8 @@ describe("truthful sitemap freshness", () => {
   it("normalises trustworthy dates and rejects unavailable or invalid dates", () => {
     expect(normaliseLastmod("2025-04-11T10:20:30Z")).toBe("2025-04-11");
     expect(normaliseLastmod("April 11, 2025")).toBe("2025-04-11");
+    expect(normaliseLastmod("8 December 2026")).toBe("2026-12-08");
+    expect(normaliseLastmod("5 September 2026")).toBe("2026-09-05");
     expect(normaliseLastmod("")).toBeUndefined();
     expect(normaliseLastmod("not-a-date")).toBeUndefined();
   });
@@ -24,6 +27,37 @@ describe("truthful sitemap freshness", () => {
       { slug: "first-post", lastmod: "2025-02-25" },
       { slug: "second-post", lastmod: "2025-04-11" },
     ]);
+  });
+
+  it("uses an existing updatedDate instead of the original publish date", () => {
+    const source = `
+      slug: "colour-shampoo",
+      date: "April 19, 2026",
+      updatedDate: "2026-12-05",
+      content: "date: \\"not a field\\"",
+    `;
+
+    expect(parseBlogPostFreshness(source)).toEqual({
+      slug: "colour-shampoo",
+      lastmod: "2026-12-05",
+    });
+    expect(parseBlogFreshness(`{ ${source} }`)).toEqual([
+      { slug: "colour-shampoo", lastmod: "2026-12-05" },
+    ]);
+  });
+
+  it("reads quoted updatedDate fields from post modules", () => {
+    const source = `
+      "slug": "scalp-buildup-how-to-reset-hair",
+      "date": "July 26, 2026",
+      "updatedDate": "2026-10-17",
+      "content": { "introduction": "date: \\"ignore\\"" }
+    `;
+
+    expect(parseBlogPostFreshness(source)).toEqual({
+      slug: "scalp-buildup-how-to-reset-hair",
+      lastmod: "2026-10-17",
+    });
   });
 
   it("omits lastmod instead of publishing a fabricated current date", () => {

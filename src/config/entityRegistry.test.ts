@@ -135,9 +135,9 @@ describe("proof registry", () => {
       expect.objectContaining({
         id: "fresha-venue-rating",
         sourceType: "fresha",
-        checkedDate: "2026-11-11",
-        expiryDate: "2026-12-11",
-        value: { rating: 5, reviewCount: 1007 },
+        checkedDate: "2026-12-12",
+        expiryDate: "2027-01-11",
+        value: { rating: 5, reviewCount: 1031 },
       }),
     );
     expect(
@@ -150,7 +150,7 @@ describe("proof registry", () => {
 
   it("fails closed after dynamic proof expires", () => {
     expect(
-      getPublishableProof("2026-12-12").map((proof) => proof.id),
+      getPublishableProof("2027-01-12").map((proof) => proof.id),
     ).not.toContain("fresha-venue-rating");
   });
 

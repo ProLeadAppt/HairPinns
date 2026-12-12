@@ -3,7 +3,7 @@
  * Includes: static pages, location/area pages, blog posts, Shopify products & collections
  * Run before build: npm run generate-sitemap (or as prebuild)
  */
-import { writeFileSync, existsSync, readFileSync } from 'fs';
+import { writeFileSync, existsSync, readFileSync, readdirSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { execSync } from 'child_process';
@@ -11,6 +11,7 @@ import { SERVICE_ROUTES } from './service-routes.js';
 import {
   normaliseLastmod,
   parseBlogFreshness,
+  parseBlogPostFreshness,
   parseLocationSlugs,
   renderSitemapUrl,
 } from './sitemap-utils.js';
@@ -345,13 +346,24 @@ async function main() {
   // data is preserved for future migration, but we no longer surface these
   // URLs to crawlers.
 
-  // Blog posts - read slug from source
+  // Blog posts. Post files win over the listing summary so lastmod can use
+  // an updatedDate that already exists on the article. Do not invent one.
   const blogPath = resolve(root, 'src/data/blogSummaries.ts');
   const blogContent = existsSync(blogPath) ? readFileSync(blogPath, 'utf8') : '';
-  parseBlogFreshness(blogContent).filter(({ slug }) => isIndexableRoute(`/blog/${slug}`)).forEach(({ slug, lastmod }) => {
+  const blogBySlug = new Map(parseBlogFreshness(blogContent).map((entry) => [entry.slug, entry]));
+  const blogPostDir = resolve(root, 'src/data/blog-posts');
+  if (existsSync(blogPostDir)) {
+    for (const name of readdirSync(blogPostDir)) {
+      if (!name.endsWith('.tsx')) continue;
+      const parsed = parseBlogPostFreshness(readFileSync(resolve(blogPostDir, name), 'utf8'));
+      if (parsed?.slug) blogBySlug.set(parsed.slug, parsed);
+    }
+  }
+  const blogEntries = [...blogBySlug.values()];
+  blogEntries.filter(({ slug }) => isIndexableRoute(`/blog/${slug}`)).forEach(({ slug, lastmod }) => {
     urls.push(url(`${BASE}/blog/${slug}`, 'monthly', 0.6, lastmod));
   });
-  const existingBlogSlugs = new Set(parseBlogFreshness(blogContent).map(({ slug }) => slug));
+  const existingBlogSlugs = new Set(blogEntries.map(({ slug }) => slug));
   const shopifyBlogArticles = await getShopifyUpdates('blogs');
   shopifyBlogArticles.filter(({ handle }) => !existingBlogSlugs.has(handle) && isIndexableRoute(`/blog/${handle}`))
     .forEach(({ handle, publishedAt }) => urls.push(url(`${BASE}/blog/${handle}`, 'monthly', 0.6, publishedAt)));

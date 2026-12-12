@@ -11,8 +11,8 @@ describe("venue review proof", () => {
     ).toMatchObject({
       source: "fresha",
       rating: 5,
-      reviewCount: 1007,
-      label: "Hair Pinns venue on Fresha: 5.0 from 1007 reviews",
+      reviewCount: 1031,
+      label: "Hair Pinns venue on Fresha: 5.0 from 1031 reviews",
     });
   });
 
@@ -38,7 +38,7 @@ describe("venue review proof", () => {
     expect(
       resolveVenueReviewProof(
         { entityType: "service", entitySlug: "mid-length-straight-up-smoothing" },
-        "2026-12-12",
+        "2027-01-12",
       ),
     ).toBeNull();
   });

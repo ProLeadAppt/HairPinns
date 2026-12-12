@@ -13,7 +13,7 @@ describe("publishable proof lookup", () => {
       getPublishableProofById("google-rating-unresolved", "2026-07-26"),
     ).toBeUndefined();
     expect(
-      getPublishableProofById("fresha-venue-rating", "2026-12-12"),
+      getPublishableProofById("fresha-venue-rating", "2027-01-12"),
     ).toBeUndefined();
   });
 });

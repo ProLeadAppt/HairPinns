@@ -448,7 +448,7 @@ test('after-hours footer closes with complete commerce, salon, and legal paths',
   await expect(footer).toContainText(ENTITY_REGISTRY.contact.address.street);
   await expect(footer).toContainText('Bangor NSW 2234');
   await expect(footer).toContainText('Visa');
-  await expect(footer.getByRole('link', { name: 'Munyal' })).toHaveAttribute('href', 'https://munyal.com.au');
+  await expect(footer.getByRole('link', { name: 'Munyal' })).toHaveAttribute('href', 'https://www.munyal.com.au/');
 
   const metrics = await footer.evaluate(element => {
     const targets = Array.from(element.querySelectorAll<HTMLElement>('a, button, input'))

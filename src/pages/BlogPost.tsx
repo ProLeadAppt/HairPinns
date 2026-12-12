@@ -81,7 +81,7 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
       description: post.excerpt,
       author: post.author,
       datePublished: dates.datePublished,
-      dateModified: dates.dateModified || dates.datePublished,
+      dateModified: post.updatedDate || dates.datePublished,
       image: heroSrc || "https://hairpinns.com/og-default.jpg",
       url: currentUrl,
       wordCount,
@@ -103,7 +103,7 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
   ];
 
   if (post.slug === "plan-hair-appointment-before-event") {
-    return <EventEditorial post={post} seo={<SEOHead title={post.seoTitle} description={metaDescription} canonical={currentUrl} ogImage={heroSrc} ogType="article" hrefLang="en-AU" schemaJson={schemas} />} />;
+    return <EventEditorial post={post} seo={<SEOHead title={post.seoTitle} description={metaDescription} canonical={currentUrl} ogImage={heroSrc} ogType="article" hrefLang="en-AU" schemaJson={schemas} articleModifiedTime={post.updatedDate} />} />;
   }
 
   return (
@@ -118,6 +118,7 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
           ogType="article"
           hrefLang="en-AU"
           schemaJson={schemas}
+          articleModifiedTime={post.updatedDate}
         />
       )}
       title={post.title}

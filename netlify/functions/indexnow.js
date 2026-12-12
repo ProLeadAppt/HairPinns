@@ -15,11 +15,10 @@
  *           502 { ok: false, error: "indexnow upstream returned <N>" }
  */
 
-const INDEXNOW_KEY = 'index-now-47c88da6-45b8-45df-af0e-5104971be587';
-const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
-const SITE_HOST = 'hairpinns.com';
-const SITE_ORIGIN = `https://${SITE_HOST}`;
-const KEY_LOCATION = `${SITE_ORIGIN}/${INDEXNOW_KEY}.txt`;
+import { INDEXNOW_ENDPOINT, INDEXNOW_HOST, INDEXNOW_KEY, INDEXNOW_KEY_LOCATION } from '../../shared/indexnow.js';
+
+const SITE_HOST = INDEXNOW_HOST;
+const KEY_LOCATION = INDEXNOW_KEY_LOCATION;
 
 // IndexNow accepts up to 10,000 URLs per request — but a single page hitting
 // a function shouldn't be allowed to spam thousands. Cap at a sane batch size.
