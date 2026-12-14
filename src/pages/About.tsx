@@ -142,7 +142,7 @@ const About = () => {
                   Hair care, without the hard sell.
                 </h1>
                 <p className="mt-8 max-w-[42rem] text-base leading-7 text-[hsl(var(--hp-ink)/0.76)] sm:text-lg sm:leading-8">
-                  I’m Jena, founder and hairdresser at Hair Pinns in Bangor. I started in salons at 13, qualified at 17, and opened my own home salon in December 2009.
+                  I’m Jena, founder and hairdresser at Hair Pinns, a one-on-one salon at {BUSINESS_NAP.address.street}, Bangor. Call {BUSINESS_NAP.phone.display}, or book on Fresha. I started in salons at 13, qualified at 17, and opened my own home salon in December 2009.
                 </p>
               </div>
 

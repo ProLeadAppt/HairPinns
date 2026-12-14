@@ -1,10 +1,4 @@
 import { Link } from "react-router-dom";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { ExternalLink } from "lucide-react";
 import FaqFeedbackWidget from "./FaqFeedbackWidget";
 import { FAQ } from "@/data/faqs";
@@ -20,8 +14,8 @@ interface FAQSectionProps {
 /**
  * FAQSection Component
  * 
- * Reusable FAQ display with accordion, internal links, and optional feedback
- * Generates FAQPage schema automatically
+ * Reusable FAQ display with the answer visible in the page, plus links and optional feedback.
+ * Page schema is emitted by the page that owns these questions, using the same answer text.
  * 
  * @example
  * <FAQSection 
@@ -51,28 +45,22 @@ export const FAQSection = ({
           )}
         </div>
 
-        <Accordion type="single" collapsible className="space-y-4">
+        <div className="space-y-4">
           {faqs.map((faq) => (
-            <AccordionItem
+            <article
               key={faq.id}
-              value={faq.id}
-              className="bg-card border border-border rounded-card px-6"
+              id={faq.id}
+              className="bg-card border border-border rounded-card px-6 py-5"
             >
-              <AccordionTrigger
-                id={faq.id}
-                className="text-left font-semibold text-heading hover:text-brand-500"
-              >
-                {faq.question}
-              </AccordionTrigger>
-              <AccordionContent className="text-foreground leading-relaxed">
-                <p className="mb-4">{faq.answer}</p>
+              <h3 className="text-left font-semibold text-heading">{faq.question}</h3>
+              <div className="text-foreground leading-relaxed">
+                <p className="mt-3 mb-4">{faq.answer}</p>
 
-                {/* Related Links */}
                 {faq.relatedLinks && faq.relatedLinks.length > 0 && (
                   <div className="flex flex-wrap gap-3 pt-2 border-t border-border mt-4">
-                    {faq.relatedLinks.map((link, index) => (
+                    {faq.relatedLinks.map((link) => (
                       <Link
-                        key={index}
+                        key={link.url}
                         to={link.url}
                         className="inline-flex items-center gap-1 text-sm text-brand-500 hover:text-brand-600 font-semibold transition-colors"
                       >
@@ -83,16 +71,15 @@ export const FAQSection = ({
                   </div>
                 )}
 
-                {/* Feedback Widget */}
                 {showFeedback && (
                   <div className="mt-4">
                     <FaqFeedbackWidget faqId={faq.id} question={faq.question} />
                   </div>
                 )}
-              </AccordionContent>
-            </AccordionItem>
+              </div>
+            </article>
           ))}
-        </Accordion>
+        </div>
       </div>
     </section>
   );

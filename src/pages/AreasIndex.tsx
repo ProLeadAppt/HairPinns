@@ -5,6 +5,7 @@ import SEOHead from "@/components/SEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getOGImage } from "@/lib/sitemap";
 import { getAllLocationSlugs, getLocationData } from "@/data/locationPages";
+import { BOOK_URL, trackBookingClick } from "@/config/bookingConfig";
 import { BUSINESS_NAP } from "@/config/businessConfig";
 
 const AreasIndex = () => {
@@ -52,7 +53,9 @@ const AreasIndex = () => {
             </div>
             <div className="self-end border-t border-[hsl(var(--hp-ink)/0.28)] pt-6">
               <p className="text-base leading-7 text-[hsl(var(--hp-ink)/0.74)]">
-                One-on-one colour, smoothing, cuts, and honest advice from Jena. Easy parking in Bangor, without the shopping-centre salon rush.
+                Hair Pinns is Jena Pinn's one-on-one salon at {BUSINESS_NAP.address.street}, Bangor. Call {BUSINESS_NAP.phone.display}, or{" "}
+                <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4" onClick={() => trackBookingClick("areas_index_answer", "/areas")}>book on Fresha</a>
+                . These pages cover nearby suburbs. The salon itself stays in Bangor.
               </p>
               <dl className="mt-8 grid grid-cols-2 gap-5 border-t border-[hsl(var(--hp-ink)/0.18)] pt-5">
                 <div><dt className="text-[0.58rem] font-semibold uppercase tracking-[0.14em] text-[hsl(var(--hp-ink)/0.5)]">Studio</dt><dd className="mt-2 text-sm">{BUSINESS_NAP.address.street}</dd></div>
@@ -70,7 +73,7 @@ const AreasIndex = () => {
                 <h2 id="area-directory-title" className="mt-5 max-w-[10ch] font-heading text-[clamp(2.8rem,6vw,5.7rem)] font-normal leading-[0.92] tracking-[-0.05em] text-[hsl(var(--hp-ink))]">Find your way to Jena.</h2>
               </div>
               <p className="max-w-[39rem] text-sm leading-6 text-[hsl(var(--hp-ink)/0.66)] md:justify-self-end">
-                Choose your suburb for local directions, travel time, service recommendations, and practical answers for your area.
+                Choose your suburb for the route to Bangor, street parking at the studio, and how to book.
               </p>
             </div>
 

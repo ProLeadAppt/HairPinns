@@ -24,7 +24,6 @@ describe("local page claim policy", () => {
   });
 
   it("keeps evidence-pending suburb records factual and non-prescriptive", () => {
-    const priority = new Set<string>(PRIORITY_LOCATION_SLUGS);
     const evidencePending = Object.values(locationPages).filter(
       (location) => location.slug !== "bangor-2234",
     );
@@ -34,7 +33,7 @@ describe("local page claim policy", () => {
         driveTime: "Check live directions",
         evidenceStatus: "pending-local-evidence",
       });
-      expect(location.faqs).toHaveLength(priority.has(location.slug) ? 3 : 0);
+      expect(location.faqs).toHaveLength(3);
       const copy = [
         location.localIntro,
         ...location.faqs.flatMap((faq) => [faq.question, faq.answer]),

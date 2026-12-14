@@ -7,6 +7,7 @@ import Section from "@/components/design-system/Section";
 import SectionHeader from "@/components/design-system/SectionHeader";
 import { generateBreadcrumbSchema } from "@/lib/schema";
 import { shippingStates } from "@/data/shippingStates";
+import { shippingCities } from "@/data/shippingCities";
 import { BUSINESS_NAP } from "@/config/businessConfig";
 
 
@@ -113,6 +114,20 @@ const Shipping = () => {
                   <span className="block text-xs text-muted-foreground">
                     {s.standardDeliveryDays} business days
                   </span>
+                </Link>
+              ))}
+            </div>
+
+            <h2 className="text-h2 font-heading text-heading mt-8 mb-4">City delivery pages</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 mb-8 not-prose">
+              {Object.values(shippingCities).map((city) => (
+                <Link
+                  key={city.slug}
+                  to={`/shipping-to/${city.slug}`}
+                  className="block border border-[hsl(var(--after-hours-plum)/0.18)] bg-[hsl(var(--after-hours-paper))] px-3 py-2 text-center transition-colors hover:border-[hsl(var(--after-hours-copper))] hover:text-[hsl(var(--after-hours-copper))]"
+                >
+                  <span className="text-sm font-medium">{city.name}</span>
+                  <span className="block text-xs text-muted-foreground">{city.stateCode}</span>
                 </Link>
               ))}
             </div>

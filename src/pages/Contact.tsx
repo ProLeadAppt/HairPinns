@@ -74,7 +74,7 @@ const Contact = () => {
                 Come by. Call. Or leave a note.
               </h1>
               <p className="mt-8 max-w-[42rem] text-base leading-7 text-[hsl(var(--hp-ink)/0.82)] sm:text-lg sm:leading-8">
-                Find the Bangor studio, contact Jena directly, or send a message through the form below.
+                Hair Pinns is Jena Pinn's one-on-one salon at {BUSINESS_NAP.address.full}. Call or text {BUSINESS_NAP.phone.display}, or send a note in the form below.
               </p>
             </div>
 

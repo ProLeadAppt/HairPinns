@@ -270,7 +270,10 @@ export const generateLocalBusinessSchema = (pageUrl = BASE_URL) => ({
   name: ENTITY_REGISTRY.business.name,
   image: LOGO_URL,
   description:
-    'Boutique hair salon in Bangor specializing in Colour and Blonding, Smoothing Treatments, and Cuts and Styling. Run by Jena since 2009, serving Sutherland Shire. Professional hair care products shipped Australia-wide.',
+    'One-on-one hair salon in Bangor for colour, blonding, smoothing and cuts. Run by Jena since 2009, serving the Sutherland Shire. Hair care shipped Australia-wide.',
+  parentOrganization: {
+    '@id': ENTITY_REGISTRY.ids.organization,
+  },
   address: {
     '@type': 'PostalAddress',
     ...SALON_ADDRESS,
@@ -325,8 +328,8 @@ export const generateLocalBusinessSchema = (pageUrl = BASE_URL) => ({
         itemListElement: [
           {
             '@type': 'Service',
-            name: 'Keratin Smoothing',
-            description: 'Reduce frizz and add shine for 3-4 months',
+            name: 'Straight Up Smoothing',
+            description: 'Straight Up with QIQI. It grows out. Most clients have it redone every 6 to 9 months.',
           },
           {
             '@type': 'Service',
@@ -342,7 +345,7 @@ export const generateLocalBusinessSchema = (pageUrl = BASE_URL) => ({
           {
             '@type': 'Service',
             name: 'Precision Cut',
-            description: 'Expert cutting tailored to your face shape and hair texture',
+            description: 'Cuts and styling with Jena, one client at a time',
           },
           {
             '@type': 'Service',
@@ -624,6 +627,9 @@ export const generateStoreSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'Store',
   '@id': ENTITY_REGISTRY.ids.store,
+  parentOrganization: {
+    '@id': ENTITY_REGISTRY.ids.organization,
+  },
   name: ENTITY_REGISTRY.business.name,
   description:
     'Australia-wide hair care retailer. Picked by Jena since 2009. Free shipping over $150. Juuce, QIQI, Pure, Wet Brush and more. Ships to every state and territory.',

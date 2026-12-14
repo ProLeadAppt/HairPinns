@@ -12,6 +12,14 @@ export const PRIORITY_LOCATION_SLUGS = [
   "engadine-2233",
   "caringbah-2229",
   "gymea-2227",
+  "como-2226",
+  "jannali-2226",
+  "oyster-bay-2225",
+  "kareela-2232",
+  "sylvania-2224",
+  "padstow-2211",
+  "barden-ridge-2234",
+  "alfords-point-2234",
 ] as const;
 
 export type PriorityLocationSlug = (typeof PRIORITY_LOCATION_SLUGS)[number];
@@ -269,6 +277,206 @@ export const PRIORITY_LOCATION_COPY: Record<PriorityLocationSlug, PriorityLocati
         question: "Are Saturday and evening times available from Gymea?",
         answer:
           "Saturday is 8am to 2pm. Wednesday is 4pm to 9pm and Thursday is 9am to 9pm. Sunday and Monday are closed.",
+      },
+    ],
+  },
+  "como-2226": {
+    seoTitle: "Hairdresser Near Como 2226 | Hair Pinns",
+    metaDescription:
+      "Hair salon near Como for one-on-one colour and cuts with Jena in Bangor. The usual roads are the Princes Highway and Old Illawarra Road. Call " + BUSINESS_NAP.phone.display + ".",
+    localIntro:
+      "Como station is on the Illawarra line, beside the Woronora River. A common drive to Hair Pinns is toward the Princes Highway, then north on Old Illawarra Road into Bangor. Check live directions before you leave. The studio is Jena's appointment-only room at " + BUSINESS_NAP.address.street + ", with street parking, for one-on-one colour, blonding, smoothing and cuts. " +
+      eveningNote,
+    faqs: [
+      {
+        question: "How do Como clients usually drive to Bangor?",
+        answer:
+          "Toward the Princes Highway, then north on Old Illawarra Road. Check live directions on the day. The studio is at " + BUSINESS_NAP.address.street + ", with street parking.",
+      },
+      {
+        question: "Is there a station in Como?",
+        answer:
+          "Yes. Como station is on the Illawarra line. The salon itself is in Bangor, so plan the rest of the trip by car and check live directions.",
+      },
+      {
+        question: "Who does the appointment if I come from Como?",
+        answer:
+          "Jena does. Hair Pinns is a one-on-one studio. Book on Fresha or call " + BUSINESS_NAP.phone.display + ".",
+      },
+    ],
+  },
+  "jannali-2226": {
+    seoTitle: "Hairdresser Near Jannali 2226 | Hair Pinns",
+    metaDescription:
+      "Hair salon near Jannali for one-on-one colour and cuts with Jena in Bangor. Shops sit on Box Road. The drive goes through Sutherland. Call " + BUSINESS_NAP.phone.display + ".",
+    localIntro:
+      "Jannali station is on the Illawarra line, and the shops sit along Box Road. A common drive to Bangor is north through Sutherland, then onto Old Illawarra Road. Check live directions before you leave. Hair Pinns is Jena's appointment-only studio at " + BUSINESS_NAP.address.street + ", with street parking. " +
+      eveningNote,
+    faqs: [
+      {
+        question: "Which road do Jannali clients often take to Bangor?",
+        answer:
+          "North through Sutherland, then Old Illawarra Road. Check live directions. Street parking is at " + BUSINESS_NAP.address.street + ".",
+      },
+      {
+        question: "Where are the Jannali shops?",
+        answer:
+          "Most of the shops are along Box Road, by Jannali station. The salon is not in that strip. It is Jena's studio in Bangor.",
+      },
+      {
+        question: "Can I book an evening visit from Jannali?",
+        answer:
+          "Wednesday is open 4pm to 9pm and Thursday is open 9am to 9pm. Book a live time on Fresha or call " + BUSINESS_NAP.phone.display + ".",
+      },
+    ],
+  },
+  "oyster-bay-2225": {
+    seoTitle: "Hairdresser Near Oyster Bay 2225 | Hair Pinns",
+    metaDescription:
+      "Hair salon near Oyster Bay for one-on-one colour, smoothing and cuts with Jena in Bangor. Roads link the river suburb to Sutherland. Call " + BUSINESS_NAP.phone.display + ".",
+    localIntro:
+      "Oyster Bay sits on the Georges River and has no railway station of its own. Roads link the suburb to the Princes Highway at Kareela and through to Sutherland. From there, a common drive to Bangor is Old Illawarra Road. Check live directions before you leave. Hair Pinns is Jena's appointment-only studio at " + BUSINESS_NAP.address.street + ", with street parking. " +
+      eveningNote,
+    faqs: [
+      {
+        question: "Does Oyster Bay have its own train station?",
+        answer:
+          "No. Oyster Bay is on the Georges River without a station in the suburb. Plan a car trip and check live directions to " + BUSINESS_NAP.address.street + ".",
+      },
+      {
+        question: "How do people drive from Oyster Bay toward Bangor?",
+        answer:
+          "Roads connect Oyster Bay to the Princes Highway at Kareela and to Sutherland. Old Illawarra Road is then a common way north into Bangor. Check live directions.",
+      },
+      {
+        question: "What can I book if I am travelling from Oyster Bay?",
+        answer:
+          "One-on-one colour, blonding, smoothing and cuts with Jena. The Fresha menu shows current times, or call " + BUSINESS_NAP.phone.display + ".",
+      },
+    ],
+  },
+  "kareela-2232": {
+    seoTitle: "Hairdresser Near Kareela 2232 | Hair Pinns",
+    metaDescription:
+      "Hair salon near Kareela for one-on-one colour and cuts with Jena in Bangor. Kareela Golf Club is on Bates Drive. Check live directions. Call " + BUSINESS_NAP.phone.display + ".",
+    localIntro:
+      "Kareela Golf Club is on Bates Drive, and the Princes Highway runs along the suburb. A common drive to Bangor is through Sutherland onto Old Illawarra Road. Check live directions on the day. Hair Pinns is Jena's appointment-only studio at " + BUSINESS_NAP.address.street + ", with street parking, for one-on-one colour, blonding, smoothing and cuts. " +
+      eveningNote,
+    faqs: [
+      {
+        question: "What is a landmark in Kareela I can use for directions?",
+        answer:
+          "Kareela Golf Club is at 1 Bates Drive. The salon is not at the club. It is at " + BUSINESS_NAP.address.street + " in Bangor. Check live directions.",
+      },
+      {
+        question: "Which way do Kareela clients often drive to the studio?",
+        answer:
+          "Through Sutherland onto Old Illawarra Road. Check live directions before you leave. Street parking is at the studio.",
+      },
+      {
+        question: "Are there evening hours for a Kareela visit?",
+        answer:
+          "Wednesday runs 4pm to 9pm and Thursday runs 9am to 9pm. Book on Fresha or call " + BUSINESS_NAP.phone.display + ".",
+      },
+    ],
+  },
+  "sylvania-2224": {
+    seoTitle: "Hairdresser Near Sylvania 2224 | Hair Pinns",
+    metaDescription:
+      "Hair salon near Sylvania for one-on-one colour and cuts with Jena in Bangor. The Princes Highway crosses at Tom Uglys Bridge. Call " + BUSINESS_NAP.phone.display + ".",
+    localIntro:
+      "Sylvania meets the Princes Highway at Tom Uglys Bridge, the crossing toward Blakehurst. A common drive to Bangor continues west along the highway, then north on Old Illawarra Road. Check live directions before you leave. Hair Pinns is Jena's appointment-only studio at " + BUSINESS_NAP.address.street + ", with street parking. " +
+      eveningNote,
+    faqs: [
+      {
+        question: "Where does Sylvania meet the main highway?",
+        answer:
+          "Tom Uglys Bridge carries the Princes Highway between Sylvania and Blakehurst. The salon is in Bangor, not on the bridge. Check live directions to " + BUSINESS_NAP.address.street + ".",
+      },
+      {
+        question: "How do Sylvania clients usually continue to Bangor?",
+        answer:
+          "West along the Princes Highway, then north on Old Illawarra Road. Check live directions. Street parking is at the studio.",
+      },
+      {
+        question: "Who does colour for clients coming from Sylvania?",
+        answer:
+          "Jena does colour, blonding, smoothing and cuts herself. Book a live time on Fresha or call " + BUSINESS_NAP.phone.display + ".",
+      },
+    ],
+  },
+  "padstow-2211": {
+    seoTitle: "Hairdresser Near Padstow 2211 | Hair Pinns",
+    metaDescription:
+      "Hair salon for Padstow clients at Jena's studio in Bangor. Padstow station is on the T8 line. The drive uses Alfords Point Bridge. Call " + BUSINESS_NAP.phone.display + ".",
+    localIntro:
+      "Padstow is north of the Georges River, and Padstow station is on the T8 Airport and South line. The drive south crosses the river on Alfords Point Bridge, then continues through the Shire toward Bangor. Check live directions before you leave. Hair Pinns is still Jena's appointment-only studio at " + BUSINESS_NAP.address.street + ", with street parking. " +
+      eveningNote,
+    faqs: [
+      {
+        question: "Which station serves Padstow?",
+        answer:
+          "Padstow station is on the T8 Airport and South line. The salon is in Bangor, so the rest of the trip is by road. Check live directions.",
+      },
+      {
+        question: "How do Padstow clients cross into the Shire?",
+        answer:
+          "Alfords Point Bridge carries Alfords Point Road over the Georges River between Padstow Heights and Alfords Point. Then check live directions to " + BUSINESS_NAP.address.street + ".",
+      },
+      {
+        question: "Is the Padstow visit still one-on-one with Jena?",
+        answer:
+          "Yes. Hair Pinns is a single-chair studio in Bangor. Book on Fresha or call " + BUSINESS_NAP.phone.display + " before you make the trip.",
+      },
+    ],
+  },
+  "barden-ridge-2234": {
+    seoTitle: "Hairdresser Near Barden Ridge | Hair Pinns",
+    metaDescription:
+      "Hair salon beside Barden Ridge at Jena's studio in Bangor. New Illawarra Road runs through the suburb. Call " + BUSINESS_NAP.phone.display + ".",
+    localIntro:
+      "Barden Ridge shares a border with Bangor. New Illawarra Road runs through the suburb, with the Ridge Sports Complex on its western side, and the Bangor Bypass links the area toward Sutherland. Check live directions to " + BUSINESS_NAP.address.street + ". Hair Pinns is Jena's appointment-only studio, with street parking, for one-on-one colour, blonding, smoothing and cuts. " +
+      eveningNote,
+    faqs: [
+      {
+        question: "Is Barden Ridge next to the Bangor studio?",
+        answer:
+          "Yes. Barden Ridge shares a border with Bangor. Check live directions to " + BUSINESS_NAP.address.street + ". Street parking is at the studio.",
+      },
+      {
+        question: "Which road runs through Barden Ridge?",
+        answer:
+          "New Illawarra Road runs through Barden Ridge. The Bangor Bypass also links the area toward Sutherland. Check live directions on the day.",
+      },
+      {
+        question: "What should Barden Ridge clients book?",
+        answer:
+          "Colour, blonding, smoothing and cuts with Jena, one client at a time. Use Fresha for a live time or call " + BUSINESS_NAP.phone.display + ".",
+      },
+    ],
+  },
+  "alfords-point-2234": {
+    seoTitle: "Hairdresser Near Alfords Point | Hair Pinns",
+    metaDescription:
+      "Hair salon near Alfords Point at Jena's studio in Bangor. Alfords Point Bridge crosses the Georges River. Call " + BUSINESS_NAP.phone.display + ".",
+    localIntro:
+      "Alfords Point is the Sutherland Shire side of Alfords Point Bridge, which carries Alfords Point Road over the Georges River from Padstow Heights. Local roads then run through Illawong and Menai toward Bangor. Check live directions to " + BUSINESS_NAP.address.street + ". Hair Pinns is Jena's appointment-only studio, with street parking. " +
+      eveningNote,
+    faqs: [
+      {
+        question: "What does Alfords Point Bridge connect?",
+        answer:
+          "It carries Alfords Point Road over the Georges River between Padstow Heights and Alfords Point. The salon is further on, at " + BUSINESS_NAP.address.street + " in Bangor.",
+      },
+      {
+        question: "How do Alfords Point clients continue to the studio?",
+        answer:
+          "Local roads through Illawong and Menai are a common way toward Bangor. Check live directions. Street parking is at the studio.",
+      },
+      {
+        question: "How do I book from Alfords Point?",
+        answer:
+          "Book on Fresha or call " + BUSINESS_NAP.phone.display + ". Wednesday is open until 9pm and Thursday is open 9am to 9pm.",
       },
     ],
   },

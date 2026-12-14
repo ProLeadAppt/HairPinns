@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { BOOK_URL, trackBookingClick } from "@/config/bookingConfig";
+import { BUSINESS_NAP } from "@/config/businessConfig";
 import heroJournalMobileAvif640 from "@/assets/images/hero-journal-mobile-640w.avif";
 import heroJournalAvif640 from "@/assets/images/hero-journal-640w.avif";
 import heroJournalAvif1280 from "@/assets/images/hero-journal-1280w.avif";
@@ -71,6 +72,16 @@ const HeroHome = () => (
 
           <p
             className="mt-6 max-w-[36rem] text-[0.94rem] leading-7 sm:mt-8 sm:text-[1.05rem]"
+            style={{ color: "hsl(var(--hp-ink))" }}
+          >
+            Hair Pinns is Jena Pinn's one-on-one hair salon in Bangor, and a shop that sends hair care across Australia. Call{" "}
+            <a href={BUSINESS_NAP.phone.tel} className="font-semibold underline underline-offset-4">
+              {BUSINESS_NAP.phone.display}
+            </a>
+            , or book a visit on Fresha.
+          </p>
+          <p
+            className="mt-3 max-w-[36rem] text-[0.94rem] leading-7 sm:text-[1.05rem]"
             style={{ color: "hsl(var(--hp-ink))" }}
           >
             Salon-tested hair care, Christmas gift packs and styling brushes. Good hair days start here.
