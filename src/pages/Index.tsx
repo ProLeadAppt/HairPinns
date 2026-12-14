@@ -28,6 +28,7 @@ import {
   generateWebSiteSchema,
   generateBlogItemListSchema,
 } from "@/lib/schema";
+import { BUSINESS_NAP } from "@/config/businessConfig";
 import { homeFeaturedGuides } from "@/data/homeFeaturedGuides";
 import { getOGImage } from "@/lib/sitemap";
 
@@ -119,7 +120,7 @@ const Index = () => {
 
   const webPageSchema = generateWebPageSchema({
     name: "Hair Pinns - Hair Care by Jena",
-    description: "Hair care picked by Jena. The same products I use on my clients, shipped anywhere in Australia. Free shipping over $150.",
+    description: `Jena Pinn's one-on-one hair salon in Bangor, plus hair care shipped across Australia. Free shipping over $150. Book on Fresha or call ${BUSINESS_NAP.phone.display}.`,
     url: "https://hairpinns.com",
   });
 
@@ -159,7 +160,7 @@ const Index = () => {
     <div className="min-h-screen bg-background font-sans">
       <SEOHead
         title="Hair Pinns | Hair Care by Jena | Free Shipping Over $150"
-        description="Hair care picked by Jena. The same products I use on my clients, shipped anywhere in Australia. Free shipping over $150. Based in Bangor, Sutherland Shire."
+        description={`Jena Pinn's one-on-one hair salon in Bangor, plus hair care shipped across Australia. Free shipping over $150. Book on Fresha or call ${BUSINESS_NAP.phone.display}.`}
         canonical="https://hairpinns.com"
         ogImage={getOGImage('default')}
         ogType="website"

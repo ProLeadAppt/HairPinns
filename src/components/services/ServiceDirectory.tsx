@@ -48,9 +48,11 @@ const ServiceDirectory = ({ categories, activeSection, totalServices, serviceSlu
         </div>
         <div className="max-w-[32rem] border-t border-[hsl(var(--hp-ink)/0.22)] pt-6 lg:justify-self-end">
           <p className="text-base leading-7 text-[hsl(var(--hp-ink)/0.78)] sm:text-lg">
-            Browse the complete Hair Pinns booking menu by service. Prices and appointment times are shown as listed in the booking system. The studio is in Bangor. The{" "}
+            Hair Pinns is Jena Pinn's one-on-one salon at {BUSINESS_NAP.address.street}, Bangor. Browse the menu,{" "}
+            <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4" onClick={() => trackBookingClick("services_hero_answer", "/services")}>book on Fresha</a>
+            , or call {BUSINESS_NAP.phone.display}. The{" "}
             <Link to="/areas/bangor-2234" className="font-semibold underline underline-offset-4">hairdresser in Bangor</Link>{" "}
-            page has the address and hours.
+            page has the hours.
           </p>
           <a
             href={BOOK_URL}

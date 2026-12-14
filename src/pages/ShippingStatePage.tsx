@@ -7,14 +7,8 @@ import SectionHeader from "@/components/design-system/SectionHeader";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Truck, Package, MapPin, Clock, ArrowRight } from "lucide-react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { getShippingStateData, shippingStates } from "@/data/shippingStates";
-import { getShippingCityData, shippingCities } from "@/data/shippingCities";
+import { getShippingCitiesForState, getShippingCityData, shippingCities } from "@/data/shippingCities";
 import {
   generateBreadcrumbSchema,
   generateFAQPageSchema,
@@ -164,6 +158,7 @@ const ShippingStatePage = () => {
     );
   }
 
+  const childCities = data.kind === "state" ? getShippingCitiesForState(data.slug) : [];
   const canonicalUrl = `https://hairpinns.com/shipping-to/${data.slug}`;
   const pageTitle = `Hair Care Delivery to ${data.titleSuffix} | Hair Pinns`;
   const pageDescription = `Hair Pinns ships salon-quality hair care products to ${data.name}. Standard ${data.standardDeliveryDays} business days, express ${data.expressDeliveryDays}. Free shipping over $150 AUD. ${data.hook}`;
@@ -300,6 +295,18 @@ const ShippingStatePage = () => {
                   </span>
                 ))}
               </div>
+              {childCities.length > 0 && (
+                <div className="mt-6">
+                  <h3 className="mb-3 font-heading text-lg font-semibold text-heading">City delivery pages</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {childCities.map((city) => (
+                      <Button key={city.slug} asChild variant="outline" size="sm">
+                        <Link to={`/shipping-to/${city.slug}`}>Shipping to {city.name}</Link>
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Product picks */}
@@ -338,22 +345,17 @@ const ShippingStatePage = () => {
               <h2 className="text-2xl font-heading font-bold text-heading mb-4">
                 Shipping to {data.name}, frequently asked
               </h2>
-              <Accordion type="single" collapsible className="space-y-3">
-                {data.faqs.map((faq, idx) => (
-                  <AccordionItem
-                    key={idx}
-                    value={`faq-${idx}`}
-                    className="border border-[hsl(var(--after-hours-plum)/0.18)] bg-[hsl(var(--after-hours-paper))] px-5"
+              <div className="space-y-3">
+                {data.faqs.map((faq) => (
+                  <article
+                    key={faq.question}
+                    className="border border-[hsl(var(--after-hours-plum)/0.18)] bg-[hsl(var(--after-hours-paper))] px-5 py-5"
                   >
-                    <AccordionTrigger className="text-left font-heading font-semibold text-heading hover:no-underline">
-                      {faq.question}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-foreground leading-relaxed">
-                      {faq.answer}
-                    </AccordionContent>
-                  </AccordionItem>
+                    <h3 className="text-left font-heading font-semibold text-heading">{faq.question}</h3>
+                    <p className="mt-3 text-foreground leading-relaxed">{faq.answer}</p>
+                  </article>
                 ))}
-              </Accordion>
+              </div>
             </div>
 
             {/* "Up" link to parent state for city pages */}

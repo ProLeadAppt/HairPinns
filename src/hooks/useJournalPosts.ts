@@ -5,6 +5,7 @@ import { readTimeFromText } from "@/lib/blogFormat";
 import { isHeldClientPhoto } from "@/lib/blogPhotos";
 import { getPublicBlog, publicExcerpt } from "@/lib/shopifyContent";
 import { SHOPIFY_JOURNAL_START } from "@/config/journalPublication";
+import { canonicalAuthorName } from "@/lib/authorName";
 
 const topicFromTags = (tags: string[] | undefined, handle: string) => {
   const tagged = tags?.find((tag) => tag.toLowerCase().startsWith("topic:"));
@@ -36,7 +37,7 @@ export function useJournalPosts() {
             image,
             imageAlt: article.image?.altText || fallback?.alt || article.title,
             date: article.publishedAt,
-            author: article.author?.name || "Jena Pinn",
+            author: canonicalAuthorName(article.author?.name),
             category: topic?.title || "Hair care",
             readTime: readTimeFromText(text),
             topic: topicFromTags(article.tags, article.handle),

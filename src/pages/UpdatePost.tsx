@@ -16,9 +16,11 @@ import {
 import RelatedPosts from "@/components/blog/RelatedPosts";
 import PostLayout from "@/components/blog/PostLayout";
 import { shopifyHeroFallbacks, topicForPost } from "@/data/blogTopics";
+import { canonicalAuthorName } from "@/lib/authorName";
 import { readTimeFromText } from "@/lib/blogFormat";
 import {
   generateBlogPostSchema,
+  generateJenaPersonSchema,
   generateBreadcrumbSchema,
   generateOrganizationSchema,
 } from "@/lib/schema";
@@ -94,7 +96,7 @@ const UpdatePost = ({ blogHandle = "updates", basePath = "/updates" }: { blogHan
 
   const canonical = "https://hairpinns.com" + basePath + "/" + article.handle;
   const description = article.seo?.description || publicExcerpt(article.excerpt, cleanHtml, 155);
-  const author = article.author?.name || "Jena Pinn";
+  const author = canonicalAuthorName(article.author?.name);
   const plain = cleanHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   const wordCount = plain.split(/\s+/).filter(Boolean).length;
   const topic = basePath === "/blog" ? topicForPost(article.handle) : undefined;
@@ -113,6 +115,7 @@ const UpdatePost = ({ blogHandle = "updates", basePath = "/updates" }: { blogHan
       url: canonical,
       wordCount,
     }),
+    ...(basePath === "/blog" && author === "Jena Pinn" ? [generateJenaPersonSchema()] : []),
     generateBreadcrumbSchema([
       { name: "Home", url: "https://hairpinns.com/" },
       { name: basePath === "/blog" ? "Advice" : sectionLabel, url: "https://hairpinns.com" + basePath },

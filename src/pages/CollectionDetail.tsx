@@ -332,7 +332,13 @@ const CollectionDetail = () => {
     ...(faqs.length > 0 ? [generateFAQPageSchema(faqs)] : []),
     webPageSchema,
   ];
-  const metaDescription = islandVibes ? "Shop Island Vibes tanning foam, application mitts, blending tools and tan remover at Hair Pinns. Compare current options for Australia-wide delivery." : buildMetaDescription(collectionDescription || "Browse this hair care collection", {
+  const collectionMetaSource = (() => {
+    if (!collectionDescription) return `Shop the ${collectionTitle} range at Hair Pinns.`;
+    const title = collectionTitle.toLocaleLowerCase("en-AU");
+    if (title && collectionDescription.toLocaleLowerCase("en-AU").includes(title)) return collectionDescription;
+    return `${collectionTitle}. ${collectionDescription}`;
+  })();
+  const metaDescription = islandVibes ? "Shop Island Vibes tanning foam, application mitts, blending tools and tan remover at Hair Pinns. Compare current options for Australia-wide delivery." : buildMetaDescription(collectionMetaSource, {
     suffix: "Salon-selected hair care shipped Australia-wide, with free shipping on orders over $150.",
   });
 

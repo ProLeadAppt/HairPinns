@@ -151,6 +151,31 @@ const LocationPage = () => {
             </div>
           </section>
 
+          {locationData.slug === "bangor-2234" ? (
+            <section className="border-b border-[hsl(var(--after-hours-plum)/0.16)] py-16 md:py-24" aria-labelledby="bangor-map-title">
+              <div className="container-custom px-4 sm:px-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[hsl(var(--after-hours-copper))]">Studio map</p>
+                <h2 id="bangor-map-title" className="mt-4 font-heading text-h2">Hair Pinns on the map</h2>
+                <p className="mt-4 max-w-2xl leading-relaxed text-[hsl(var(--hp-ink)/0.74)]">
+                  The salon is at {BUSINESS_NAP.address.full}. The same map is on the contact page.
+                </p>
+                <div className="mt-8 min-h-[22rem] overflow-hidden border border-[hsl(var(--after-hours-plum)/0.28)] sm:min-h-[30rem]">
+                  <iframe
+                    src={`https://www.google.com/maps?q=${encodeURIComponent(ENTITY_REGISTRY.contact.address.fullForMaps)}&output=embed`}
+                    width="100%"
+                    height="100%"
+                    className="min-h-[22rem] sm:min-h-[30rem]"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title={`Hair Pinns at ${BUSINESS_NAP.address.full}`}
+                  />
+                </div>
+              </div>
+            </section>
+          ) : null}
+
           {locationData.faqs.length > 0 ? (
             <section className="py-16 md:py-24" data-location-faq="">
               <div className="container-custom px-4 sm:px-6 grid gap-10 lg:grid-cols-[0.6fr_1.4fr]">

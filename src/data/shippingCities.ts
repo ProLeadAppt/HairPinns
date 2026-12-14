@@ -650,6 +650,9 @@ export const shippingCities: Record<string, ShippingCityData> = {
 };
 
 /** Lookup a city by slug. */
+export const getShippingCitiesForState = (stateSlug: string): ShippingCityData[] =>
+  Object.values(shippingCities).filter((city) => city.stateSlug === stateSlug);
+
 export const getShippingCityData = (slug: string): ShippingCityData | undefined =>
   shippingCities[slug];
 

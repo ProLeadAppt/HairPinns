@@ -38,6 +38,12 @@ describe("canonical schema graph", () => {
     );
     expect(generateAuthorSchema()["@id"]).toBe(ENTITY_REGISTRY.ids.jena);
     expect(generatePlaceSchema()["@id"]).toBe(ENTITY_REGISTRY.ids.place);
+    expect(generateLocalBusinessSchema().parentOrganization).toMatchObject({
+      "@id": ENTITY_REGISTRY.ids.organization,
+    });
+    expect(generateStoreSchema().parentOrganization).toMatchObject({
+      "@id": ENTITY_REGISTRY.ids.organization,
+    });
   });
 
   it("does not advertise the retired sitelinks search action", () => {

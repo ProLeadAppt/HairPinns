@@ -11,8 +11,22 @@ import {
 import { locationPages } from "../data/locationPages";
 
 describe("location page presentation policy", () => {
-  it("omits FAQ schema when a location has no evidence-backed FAQs", () => {
-    expect(buildLocationFaqSchema(locationPages["como-2226"].faqs)).toBeNull();
+  it("publishes Como route notes in FAQ schema that match the page copy", () => {
+    const faqs = locationPages["como-2226"].faqs;
+    const schema = buildLocationFaqSchema(faqs);
+
+    expect(schema?.mainEntity).toHaveLength(3);
+    expect(schema?.mainEntity.map((item) => item.acceptedAnswer.text)).toEqual(
+      faqs.map((faq) => faq.answer),
+    );
+    expect(locationPages["como-2226"].localIntro).toMatch(/Woronora River/);
+    expect(locationPages["jannali-2226"].localIntro).toMatch(/Box Road/);
+    expect(locationPages["oyster-bay-2225"].localIntro).toMatch(/Georges River/);
+    expect(locationPages["kareela-2232"].localIntro).toMatch(/Bates Drive/);
+    expect(locationPages["sylvania-2224"].localIntro).toMatch(/Tom Uglys Bridge/);
+    expect(locationPages["padstow-2211"].localIntro).toMatch(/Alfords Point Bridge/);
+    expect(locationPages["barden-ridge-2234"].localIntro).toMatch(/New Illawarra Road/);
+    expect(locationPages["alfords-point-2234"].localIntro).toMatch(/Alfords Point Bridge/);
   });
 
   it("builds FAQ schema only for factual Bangor questions", () => {
