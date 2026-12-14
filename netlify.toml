@@ -1042,6 +1042,49 @@
   status = 200
   force = true
 
+# Rose Sunkiss is an Island Vibes product line. These guessed brand URLs
+# must land on the Island Vibes collection instead of a 404.
+[[redirects]]
+  from = "/collections/rose-sunkiss"
+  to = "/collections/island-vibes-tanning/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/collections/rose-sunkiss/"
+  to = "/collections/island-vibes-tanning/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/collections/rose-sun-kiss"
+  to = "/collections/island-vibes-tanning/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/collections/rose-sun-kiss/"
+  to = "/collections/island-vibes-tanning/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/brands/rose-sunkiss"
+  to = "/collections/island-vibes-tanning/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/brands/rose-sunkiss/"
+  to = "/collections/island-vibes-tanning/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/brands/rose-sun-kiss"
+  to = "/collections/island-vibes-tanning/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/brands/rose-sun-kiss/"
+  to = "/collections/island-vibes-tanning/"
+  status = 301
+  force = true
+
 # Unknown routes must return a real HTTP 404. Every public route is
 # prerendered, so valid documents are served before this final fallback.
 [[redirects]]
