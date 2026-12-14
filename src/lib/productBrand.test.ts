@@ -10,6 +10,12 @@ describe("catalogue brand attribution", () => {
     expect(productBrand({ title: "Mini Pamper Pack", vendor: "Hair Pinns Home Hair Care" })).toBeUndefined();
     expect(productBrand({ title: "Purely special", vendor: "" })).toBeUndefined();
   });
+  it("treats Rose Sunkiss as the Island Vibes line", () => {
+    expect(productBrand({ title: "ROSE SUNKISS FIX - HANDS, FEET & FACE TAN MIST", vendor: "Rose Sunkiss" })).toBe("Island Vibes");
+    expect(productBrand({ title: "ROSE SUNKISS FIX - HANDS, FEET & FACE TAN MIST", vendor: "  Rose   Sun Kiss  " })).toBe("Island Vibes");
+    expect(recommendationCollection({ title: "ROSE SUNKISS FIX - HANDS, FEET & FACE TAN MIST", vendor: "Rose Sunkiss" })).toBe("island-vibes-tanning");
+    expect(productBrand({ title: "Island Vibes Self-Tanning Foam", vendor: "Island Vibes" })).toBe("Island Vibes");
+  });
   it("prefers the declared brand range over mixed gift/promotional collections", () => {
     expect(recommendationCollection({ title: "Juuce Heat Shield", vendor: "Hair Pinns", collections: { edges: [
       { node: { handle: "diy-kids-gift-packs", title: "DIY Kids Gifts" } },
