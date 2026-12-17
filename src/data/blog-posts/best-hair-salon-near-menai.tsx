@@ -4,7 +4,7 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "best-hair-salon-near-menai",
     title: "Planning Your Hair Appointment from Menai",
-    seoTitle: "Planning Your Hair Appointment from Menai | Hair Pinns",
+    seoTitle: "Hairdresser Near Menai | Hair Pinns",
     metaDescription: "Planning a salon visit from Menai? Learn how Jena approaches colour consultations, foils and smoothing at Hair Pinns in Bangor, plus booking tips.",
     excerpt: "Looking for a hair salon near Menai? Here is the short trip to Hair Pinns in Bangor, and how Jena plans colour, smoothing and cuts one-on-one.",
     category: "Local",

@@ -3,7 +3,7 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
   "slug": "scalp-buildup-how-to-reset-hair",
   "title": "Scalp Buildup: How to Reset Your Hair Without Overdoing It",
-  "seoTitle": "Scalp Buildup & Deep Cleansing Shampoo | Hair Pinns",
+  "seoTitle": "How to Reset Scalp Buildup | Hair Pinns",
   "excerpt": "A practical wash-day guide to oily roots, product build-up and where a deep cleanse fits, without giving every head of hair the same routine.",
   "metaDescription": "Hair feeling coated? Learn when deep cleansing shampoo fits, how to use it gently and what to check for coloured hair. Read Jena’s practical guide.",
   "category": "Education",

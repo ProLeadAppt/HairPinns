@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 const posts: Record<string, { seoTitle: string; metaDescription: string; areaPath: string }> = {
   "best-hair-salon-bangor.tsx": {
-    seoTitle: "Before You Book in Bangor | Hair Pinns",
+    seoTitle: "Hair Salon in Bangor | Hair Pinns",
     metaDescription: "A practical guide to Hair Pinns at 60 Goorgool Road, Bangor, covering colour, smoothing, cuts, salon hours and how to book online with Jena.",
     areaPath: "/areas/bangor-2234",
   },
@@ -13,7 +13,7 @@ const posts: Record<string, { seoTitle: string; metaDescription: string; areaPat
     areaPath: "/areas/cronulla-2230",
   },
   "best-hair-salon-near-menai.tsx": {
-    seoTitle: "Planning Your Hair Appointment from Menai | Hair Pinns",
+    seoTitle: "Hairdresser Near Menai | Hair Pinns",
     metaDescription: "Planning a salon visit from Menai? Learn how Jena approaches colour consultations, foils and smoothing at Hair Pinns in Bangor, plus booking tips.",
     areaPath: "/areas/menai-2234",
   },
@@ -23,7 +23,7 @@ const posts: Record<string, { seoTitle: string; metaDescription: string; areaPat
     areaPath: "/areas/engadine-2233",
   },
   "best-hair-salon-near-miranda.tsx": {
-    seoTitle: "Planning Your Hair Appointment from Miranda | Hair Pinns",
+    seoTitle: "Hair Salon Near Miranda | Hair Pinns",
     metaDescription: "Tired of busy shopping-centre salons near Miranda? See why locals visit Hair Pinns in Bangor for calm one-on-one colour, smoothing and cuts with Jena.",
     areaPath: "/areas/miranda-2228",
   },
@@ -33,7 +33,7 @@ const posts: Record<string, { seoTitle: string; metaDescription: string; areaPat
     areaPath: "/areas/illawong-2234",
   },
   "best-hair-salon-near-sutherland.tsx": {
-    seoTitle: "Hair Salon Near Sutherland Guide | Hair Pinns",
+    seoTitle: "Best Hair Salon Near Sutherland | Hair Pinns",
     metaDescription: "Looking for a hairdresser near Sutherland? See why locals head 10 minutes up to Bangor for Jena's one-on-one colour, smoothing and cuts at Hair Pinns.",
     areaPath: "/areas/sutherland-2232",
   },

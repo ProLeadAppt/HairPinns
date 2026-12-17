@@ -3,30 +3,34 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "whats-the-best-hairspray-to-use",
     title: "What's the Best Hairspray to Use?",
-    excerpt: "The 3 Types of Hair Spray We Love at Hair Pinns - delivering results without compromising hair health.",
+    seoTitle: "What's the Best Hairspray to Use? | Hair Pinns",
+    metaDescription: "Which hairspray should you use? Hair Pinns uses three: Juuce Stuck Up for strong hold, Pure Halo for flexible hold, and a clay spray for volume.",
+    draftReview: { approver: "Jena", items: ["Draft refresh. Plain rewrite of the three sprays already named: Juuce Stuck Up, Pure Halo Spray and Pure Plumping Clay Spray.", "Removed the Goldwell Dual Senses line from the questions. It was not in the article. Confirm these three sprays are still the ones to name.", "Updated date set to 17 December 2026. No prices and no promised results."] },
+    excerpt: "Three hairsprays used at Hair Pinns: strong hold, flexible hold, and a clay spray for volume.",
+    updatedDate: "2026-12-17",
     category: "Products",
     date: "July 13, 2025",
     readTime: "5 min read",
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-064.jpg?v=1744178553",
     author: "Jena Pinn",
     content: {
-      introduction: "When it comes to styling, hairspray is a must-have, but not all sprays are created equal. At Hair Pinns, we only recommend styling products that deliver results without compromising hair health. Today, we're breaking down the three go-to hairsprays we use behind the chair and sell in our salon, so you can choose the right one for your hair goals!",
+      introduction: "Hairspray is not one product. At Hair Pinns we use three sprays behind the chair, and we sell the same three. Pick the one that matches the hold you want.",
       sections: [
         {
-          heading: "1. Juuce Stuck Up: Maximum Hold Hairspray",
-          content: "If you're after serious staying power, Juuce Stuck Up is your styling soulmate. This is our favourite strong-hold hairspray for securing updos, taming frizz, or locking in curls that last all day (and night). It adds high shine, resists humidity, and is completely brush-out friendly, which means no sticky build-up and no drama when it's time to restyle or refresh.\n\n🖤 Best for: Upstyles, curls, frizz control\n💨 Hold level: Strong\n🪮 Formula: Brush-out formula with zero build-up\n🌿 Bonus: paraben-free"
+          heading: "1. Juuce Stuck Up: strong hold",
+          content: "Juuce Stuck Up is the strong-hold spray. We use it for updos, curls and frizz. It adds shine, it stands up to Sydney humidity, and it brushes out, so it does not leave a sticky coat. It is paraben-free."
         },
         {
-          heading: "2. Pure Halo Spray: Flexible Everyday Hold",
-          content: "Think of Pure Halo Spray as your everyday go-to for soft, touchable hold. It keeps your style in place while allowing movement, so your hair never feels stiff or crunchy. Plus, it's enriched with organic extracts to nourish and protect your hair while you style.\n\n💛 Best for: Daily styling, soft waves, natural movement\n💨 Hold level: Flexible to medium\n🌿 Bonus: Sulphate- and paraben-free, with organic ingredients"
+          heading: "2. Pure Halo Spray: flexible hold",
+          content: "Pure Halo Spray is the everyday one. It holds the style and still lets the hair move, so it does not feel stiff. It has organic extracts. The formula is sulphate-free and paraben-free."
         },
         {
-          heading: "3. Pure Plumping Clay Spray: Texture + Volume",
-          content: "Need volume and texture without the stickiness of a traditional hairspray? Say hello to Pure Plumping Clay Spray. This unique spray blends the benefits of a texturiser, root booster, and dry clay into one. It lifts fine hair at the roots, adds body through the mid-lengths, and gives that lived-in, effortless look we all love.\n\n💗 Best for: Fine or flat hair, texture, volume at the roots\n💨 Hold level: Light to medium, with a matte finish\n🌿 Bonus: Gentle on the scalp, ideal for creating tousled styles or prepping for updos"
+          heading: "3. Pure Plumping Clay Spray: volume",
+          content: "Pure Plumping Clay Spray is for fine or flat hair. It lifts the roots, adds body through the lengths, and dries with a matte finish. The hold is light to medium."
         },
         {
-          heading: "Which One Should You Choose?",
-          content: "It depends on your style goals!\n\n✔️ For volume and texture: Go with Pure Plumping Clay Spray\n✔️ For soft, flexible hold: Try Pure Halo Spray\n✔️ For strong, long-lasting styles: You'll love Juuce Stuck Up\n\nAll three are available now at HairPinns.com or in-salon. Need help choosing the best one? Pop in and chat with one of our stylists. We're always happy to help!"
+          heading: "Which one should you use?",
+          content: "Match the spray to the style. Volume and texture: Pure Plumping Clay Spray. Soft hold: Pure Halo Spray. Strong hold for an updo: Juuce Stuck Up. All three are at Hair Pinns online and in the Bangor salon. If you are unsure, ask Jena."
         }
       ],
       productModule: {
@@ -47,15 +51,15 @@ const post = {
       faqSection: [
         {
           question: "What's the best hairspray to use?",
-          answer: "A flexible-hold, humidity-resistant aerosol with a fine mist. Jena's pick is Goldwell Dual Senses, it brushes out cleanly, doesn't flake, and holds through Sydney humidity.",
+          answer: "It depends on the style. For strong hold, Juuce Stuck Up. For soft everyday hold, Pure Halo Spray. For volume on fine hair, Pure Plumping Clay Spray.",
         },
         {
           question: "What's the difference between flexible and firm hold hairspray?",
-          answer: "Flexible hold lets hair move (great for waves, natural styles), firm hold locks it in place (updos, special events). Using firm hold for a beach wave makes it look crispy and unnatural.",
+          answer: "Flexible hold lets the hair move, which suits waves and everyday styles. Firm hold keeps an updo in place. Use the firm spray for the style that needs to stay put.",
         },
         {
           question: "How do I get rid of hairspray build-up?",
-          answer: "Use a clarifying shampoo once a week. Juuce Deep Cleanse lifts product buildup without leaving hair feeling stripped. After one wash, hair feels light again.",
+          answer: "If spray builds up, use a clarifying shampoo. The one named here is Juuce Deep Cleanse. Follow the bottle, and do not use it every wash.",
         },
         {
           question: "How much hairspray should I use?",

@@ -62,9 +62,8 @@ const COLLECTION_FAQS: Record<string, FAQItem[]> = {
     { question: "Which shades of Island Vibes tanning foam are listed?", answer: "Soft Natural Glow and Deep Banging Bronze are listed. Check the product page for current sizes, availability and application directions." },
   ],
   "haircare-bundles-gift-sets": [
-    { question: "Which Christmas packs are available at Hair Pinns?", answer: "Hair Pinns currently features Juuce Christmas Packs and Pure Christmas Packs. Open each product page to see current variants, price and availability." },
-    { question: "Can Hair Pinns bundles and gift sets be ordered online?", answer: "Yes. Products that are currently available to purchase can be added to your bag and checked out online for Australia-wide shipping." },
-    { question: "Does Hair Pinns offer free shipping on gift packs?", answer: "Free standard shipping applies when the total order is over $150. Check the shipping policy for current details." },
+    { question: "Which hair care gift sets can I shop at Hair Pinns?", answer: "Hair Pinns lists ready-made bundles and gift packs, including Juuce and Pure sets. Open a product to see what is in the set and whether it is in stock." },
+    { question: "Can I order hair care gift sets online?", answer: "Yes. Sets that are in stock can go in your bag and ship Australia-wide." },
   ],
 };
 

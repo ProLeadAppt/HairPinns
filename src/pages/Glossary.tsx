@@ -6,8 +6,10 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import SEOHead from "@/components/SEOHead";
 import { getOGImage } from "@/lib/sitemap";
 import {
+  generateBlogPostSchema,
   generateBreadcrumbSchema,
   generateDefinedTermSetSchema,
+  generateJenaPersonSchema,
   generateWebPageSchema,
 } from "@/lib/schema";
 import { GLOSSARY_DATE_MODIFIED, GLOSSARY_DATE_PUBLISHED, glossary, type GlossaryTerm } from "@/data/glossary";
@@ -48,6 +50,15 @@ const Glossary = () => {
   const definedTermSetSchema = generateDefinedTermSetSchema(
     glossary.map((g) => ({ id: g.id, term: g.term, definition: g.definition }))
   );
+  const articleSchema = generateBlogPostSchema({
+    title: "Hair Care Glossary",
+    description: "Plain-English definitions of the hair-care terms clients ask about most often, written by Jena at Hair Pinns.",
+    author: "Jena Pinn",
+    datePublished: GLOSSARY_DATE_PUBLISHED,
+    dateModified: GLOSSARY_DATE_MODIFIED,
+    image: getOGImage("default"),
+    url: "https://hairpinns.com/glossary",
+  });
   const webPageSchema = generateWebPageSchema({
     name: "Hair Care Glossary | Hair Pinns",
     description:
@@ -67,7 +78,7 @@ const Glossary = () => {
         ogImage={getOGImage("default")}
         ogType="website"
         hrefLang="en-AU"
-        schemaJson={[webPageSchema, breadcrumbSchema, definedTermSetSchema]}
+        schemaJson={[articleSchema, generateJenaPersonSchema(), webPageSchema, breadcrumbSchema, definedTermSetSchema]}
       />
 
       <Header />

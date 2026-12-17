@@ -4,7 +4,7 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "best-hair-salon-near-miranda",
     title: "Planning Your Hair Appointment from Miranda",
-    seoTitle: "Planning Your Hair Appointment from Miranda | Hair Pinns",
+    seoTitle: "Hair Salon Near Miranda | Hair Pinns",
     metaDescription: "Tired of busy shopping-centre salons near Miranda? See why locals visit Hair Pinns in Bangor for calm one-on-one colour, smoothing and cuts with Jena.",
     excerpt: "Tired of busy shopping-centre salons near Miranda? Hair Pinns is Jena's calm one-on-one studio in Bangor.",
     category: "Local",
