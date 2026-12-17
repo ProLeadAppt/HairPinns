@@ -18,7 +18,7 @@ const post = {
       "Christmas packs are sold out, including the Juuce trios, Pure packs and the other Christmas bundles.",
       "Wet Brushes: limited stock, only a few left. No exact count.",
       "One Bond Blonde tote bag is left.",
-      "Promo sentence, one place in the Christmas guide: 15% off your second Pure product. Confirm whether this is any second item or only a second Pure product.",
+      "Promo sentence, one place in the Christmas guide: 15% off a Pure conditioner when you buy a Pure shampoo. Single Pure items stay at normal price.",
       "Contact line: Text Jena on the salon mobile."
     ]
   },

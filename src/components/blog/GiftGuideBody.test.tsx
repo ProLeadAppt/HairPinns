@@ -19,7 +19,9 @@ describe('scoped Christmas gift guide', () => {
     expect(html).not.toContain('href="/products/hair-pinns-gift-card"');
     expect(html).toContain('Fresha gift cards can be used in the salon on services or products.');
     expect(html.match(/>Browse the shelf/g)).toHaveLength(2);
-    expect(html.match(/15% off your second Pure product\./g)).toHaveLength(1);
+    expect(html.match(/15% off a Pure conditioner when you buy a Pure shampoo\./g)).toHaveLength(1);
+    expect(html).toContain('Single Pure items stay at normal price.');
+    expect(html).not.toContain('second Pure');
     expect(html).toContain('Text Jena on');
     expect(html).toContain('0416 037 663');
     expect(html).not.toMatch(/LeadMagnet|newsletter|Shop the recommendation/);

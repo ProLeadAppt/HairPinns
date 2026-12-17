@@ -18,7 +18,8 @@ describe('Christmas campaign refresh', () => {
     expect(source).toContain('sold out');
     expect(source).not.toMatch(/\$150|cut-off|selling fast|only \d+ left/i);
     expect(post.draftReview.items).toEqual(DECEMBER_DRAFT_ITEMS);
-    expect(PURE_SECOND_ITEM_PROMO).toBe('15% off your second Pure product.');
+    expect(PURE_SECOND_ITEM_PROMO).toBe('15% off a Pure conditioner when you buy a Pure shampoo.');
+    expect(source).not.toContain('second Pure');
     expect(source.split(PURE_SECOND_ITEM_PROMO).length - 1).toBe(1);
     expect(post.content.faqSection.some((faq: { answer: string }) => faq.answer.includes('on request'))).toBe(true);
     expect(post.content.sections.some((section: { booking?: boolean }) => section.booking)).toBe(true);
