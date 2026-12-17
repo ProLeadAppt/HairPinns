@@ -4,7 +4,7 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "best-hair-salon-near-sutherland",
     title: "Best Hair Salon Near Sutherland: What the Locals Say",
-    seoTitle: "Hair Salon Near Sutherland Guide | Hair Pinns",
+    seoTitle: "Best Hair Salon Near Sutherland | Hair Pinns",
     metaDescription: "Looking for a hairdresser near Sutherland? See why locals head 10 minutes up to Bangor for Jena's one-on-one colour, smoothing and cuts at Hair Pinns.",
     excerpt: "Looking for a hairdresser near Sutherland? Many locals head up Old Illawarra Road to Jena's one-on-one studio in Bangor.",
     category: "Local",

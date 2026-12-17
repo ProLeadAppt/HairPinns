@@ -3,8 +3,9 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "best-shampoo-colour-treated-hair-australia",
     title: "Best Shampoo for Colour-Treated Hair in Australia (2026 Guide)",
-    seoTitle: "Best Shampoo for Colour-Treated Hair | Hair Pinns",
-    metaDescription: "Looking for the best shampoo and conditioner for coloured hair in Australia? Compare Juuce Radiant Colour and learn how to choose a colour-safe routine.",
+    seoTitle: "Best Shampoo for Coloured Hair in Australia | Hair Pinns",
+    metaDescription: "Which shampoo suits coloured hair in Australia? Hair Pinns lists Juuce Radiant Colour shampoo and a separate conditioner. Here is how to choose.",
+    draftReview: { approver: "Jena", items: ["Title and meta now answer the coloured-hair shampoo question. The word best is already the page heading. Body is unchanged."] },
     excerpt: "A stylist's guide to the best shampoos for colour-treated hair in Australia, what actually keeps colour vibrant, what strips it, and what to buy.",
     category: "Products",
     date: "April 19, 2026",

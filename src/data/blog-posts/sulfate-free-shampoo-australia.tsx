@@ -3,8 +3,9 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "sulfate-free-shampoo-australia",
     title: "Sulfate-Free Shampoo in Australia: How to Choose",
-    seoTitle: "Sulphate-Free Shampoo Australia | Hair Pinns",
-    metaDescription: "Compare sulphate-free shampoo for coloured hair and scalp build-up. Read the labels, learn what SLS and SLES mean, and shop Hair Pinns online.",
+    seoTitle: "Sulfate-Free Shampoo in Australia | Hair Pinns",
+    metaDescription: "What is sulfate-free shampoo in Australia? It means the bottle does not use SLS or SLES. Compare colour-care and scalp options at Hair Pinns.",
+    draftReview: { approver: "Jena", items: ["Title and meta now use sulfate, the same spelling as the heading. The guide body is unchanged."] },
     excerpt: "A practical guide to sulfate-free shampoo in Australia, including what to check on the label and two options for different hair needs.",
     category: "Products",
     date: "September 12, 2026",

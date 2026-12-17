@@ -108,7 +108,7 @@ export const PRIORITY_LOCATION_COPY: Record<PriorityLocationSlug, PriorityLocati
     ],
   },
   "kirrawee-2232": {
-    seoTitle: "Hairdresser Near Kirrawee 2232 | Hair Pinns",
+    seoTitle: "Hairdresser Near Kirrawee | Hair Pinns",
     metaDescription:
       "Need a hairdresser near Kirrawee? Hair Pinns in Bangor offers calm one-on-one colour, foils, smoothing and cuts with Jena and free parking. Book online.",
     localIntro:

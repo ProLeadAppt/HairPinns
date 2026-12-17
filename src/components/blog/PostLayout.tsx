@@ -38,6 +38,7 @@ interface PostLayoutProps {
   shortcuts?: PostShortcut[];
   shareUrl: string;
   showBookBar?: boolean;
+  banner?: ReactNode;
   children: ReactNode;
   after?: ReactNode;
 }
@@ -62,6 +63,7 @@ export default function PostLayout({
   shortcuts,
   shareUrl,
   showBookBar,
+  banner,
   children,
   after,
 }: PostLayoutProps) {
@@ -100,6 +102,7 @@ export default function PostLayout({
       {seo}
       <ProgressBar />
       <Header />
+      {banner}
       <div className="border-b border-[hsl(var(--hp-ink)/0.16)] bg-[hsl(var(--hp-lavender))] px-4 pt-5 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-[78rem]">
           <Breadcrumbs items={crumbs} variant="dark" className="[&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center" />

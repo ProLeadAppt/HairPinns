@@ -4,7 +4,7 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
   slug: "best-hair-salon-bangor",
   title: "What to Check Before You Book in Bangor",
-  seoTitle: "Before You Book in Bangor | Hair Pinns",
+  seoTitle: "Hair Salon in Bangor | Hair Pinns",
   metaDescription: "A practical guide to Hair Pinns at " + BUSINESS_NAP.address.street + ", Bangor, covering colour, smoothing, cuts, salon hours and how to book online with Jena.",
   excerpt: "A practical introduction to Hair Pinns in Bangor, including its location, current service focus, and how to check live availability before booking.",
   category: "Local",

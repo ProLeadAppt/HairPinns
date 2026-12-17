@@ -474,7 +474,7 @@ assert.match(relatedContentSource, /variant\?: "default" \| "editorial"[\s\S]*va
 assert.match(aboutSource, /data-about-page=""[\s\S]*data-about-hero=""[\s\S]*data-about-work=""[\s\S]*data-about-close=""/, 'About route needs stable founder, proof, and close markers');
 assert.match(aboutSource, /jena-founder-540w\.avif[\s\S]*jena-founder-1080w\.webp[\s\S]*jena-working-480w\.avif[\s\S]*jena-working-1170w\.webp/, 'About route must use approved responsive founder and working imagery');
 assert.match(aboutSource, /trackBookingClick\("about_hero"[\s\S]*to="\/collections"[\s\S]*trackBookingClick\("about_close"[\s\S]*BUSINESS_NAP\.phone\.tel/, 'About route must preserve tracked Fresha, commerce, and canonical phone paths');
-assert.match(aboutSource, /generateFAQPageSchema\(aboutFaqs\)[\s\S]*schemaJson=\{\[jenaPersonSchema, breadcrumbSchema, faqSchema\]\}/, 'About FAQ content and schema must share one source');
+assert.match(aboutSource, /generateFAQPageSchema\(aboutFaqs\)[\s\S]*schemaJson=\{\[jenaPersonSchema, breadcrumbSchema, faqSchema, salonSchema\]\}/, 'About FAQ content and schema must share one source, with a complete HairSalon node');
 assert.match(aboutSource, /image: `\$\{SITE_URL\}\$\{jenaFounderWebp1080\}`/, 'About Person schema must use the clean founder portrait');
 assert.match(aboutSource, /ImageGallery columns=\{3\} images=\{galleryImages\} variant="editorial"/, 'About work proof must use the editorial gallery variant');
 assert.doesNotMatch(aboutSource, /Sarah M\.|Emma L\.|Michelle T\.|Foiling Master|Vidal Sassoon Advanced Cutting ABC|Same-day appointments|No filters, no stock photos|jena-headshot\.webp/, 'About route must not restore unsupported testimonials, credentials, availability, media, or campaign-headshot claims');

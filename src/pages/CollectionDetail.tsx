@@ -25,6 +25,7 @@ import { buildMetaDescription } from "@/lib/metadata";
 import { generateCollectionPageSchema, generateBreadcrumbSchema, generateFAQPageSchema, generateWebPageSchema } from "@/lib/schema";
 import { getCollectionFAQs } from "@/data/collectionFAQs";
 import SEOHead from "@/components/SEOHead";
+import DraftReviewNotice from "@/components/blog/DraftReviewNotice";
 import { shopifyImage, shopifyImageWebp } from "@/lib/shopifyImage";
 import RelatedContent from "@/components/RelatedContent";
 import { topicsForCollection } from "@/data/topicMap";
@@ -39,6 +40,9 @@ const CollectionDetail = () => {
   const { slug } = useParams(); // Route uses :slug, not :handle
   const handle = slug; // But we'll use "handle" internally for clarity
   const isGiftCollection = handle === "haircare-bundles-gift-sets";
+  const giftHeading = "Hair care gift sets";
+  const giftIntro = "Hair care gift sets from the products Jena uses at Hair Pinns in Bangor. Ready-made bundles and gift packs you can send anywhere in Australia.";
+  const giftMeta = "Shop hair care gift sets at Hair Pinns. Ready-made bundles and gift packs from the products Jena uses in the Bangor salon, shipped Australia-wide.";
   const { artwork: giftArtwork, loading: giftArtworkLoading } = useCollectionArtwork(isGiftCollection ? [DIY_KIDS_GIFTS.handle] : []);
 
   const [priceRange, setPriceRange] = useState<string>("all");
@@ -54,7 +58,8 @@ const CollectionDetail = () => {
   const collectionDescription = islandVibes
     ? "Shop Island Vibes tanning at Hair Pinns: self-tanning foam in Soft Natural Glow and Deep Banging Bronze, application mitts and blending tools, tan remover and beach bags. Compare sizes, shades, current prices and availability on each product page."
     : collection?.description?.trim() || "";
-  const collectionIntroduction = collectionDescription;
+  const pageHeading = isGiftCollection ? giftHeading : collectionTitle;
+  const collectionIntroduction = isGiftCollection ? giftIntro : collectionDescription;
 
   // Track GA4 view_item_list when collection loads
   useEffect(() => {
@@ -296,12 +301,12 @@ const CollectionDetail = () => {
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: "https://hairpinns.com/" },
     { name: "Collections", url: "https://hairpinns.com/collections" },
-    { name: collectionTitle, url: `https://hairpinns.com/collections/${handle}` },
+    { name: pageHeading, url: `https://hairpinns.com/collections/${handle}` },
   ]);
 
   const collectionPageSchema = generateCollectionPageSchema({
-    name: collectionTitle,
-    description: collectionDescription,
+    name: pageHeading,
+    description: isGiftCollection ? giftIntro : collectionDescription,
     url: `https://hairpinns.com/collections/${handle}`,
     image: shopifyImage(collection?.image?.url || getOGImage('collection'), 1200),
     numberOfItems: filteredProducts.length,
@@ -321,8 +326,8 @@ const CollectionDetail = () => {
   const isKidsGiftCollection = handle === "diy-kids-gift-packs";
 
   const webPageSchema = generateWebPageSchema({
-    name: collectionTitle,
-    description: collectionDescription,
+    name: pageHeading,
+    description: isGiftCollection ? giftIntro : collectionDescription,
     url: `https://hairpinns.com/collections/${handle}`,
   });
 
@@ -338,14 +343,18 @@ const CollectionDetail = () => {
     if (title && collectionDescription.toLocaleLowerCase("en-AU").includes(title)) return collectionDescription;
     return `${collectionTitle}. ${collectionDescription}`;
   })();
-  const metaDescription = islandVibes ? "Shop Island Vibes tanning foam, application mitts, blending tools and tan remover at Hair Pinns. Compare current options for Australia-wide delivery." : buildMetaDescription(collectionMetaSource, {
-    suffix: "Salon-selected hair care shipped Australia-wide, with free shipping on orders over $150.",
-  });
+  const metaDescription = islandVibes
+    ? "Shop Island Vibes tanning foam, application mitts, blending tools and tan remover at Hair Pinns. Compare current options for Australia-wide delivery."
+    : isGiftCollection
+      ? giftMeta
+      : buildMetaDescription(collectionMetaSource, {
+          suffix: "Salon-selected hair care shipped Australia-wide, with free shipping on orders over $150.",
+        });
 
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title={islandVibes ? "Island Vibes Self-Tanning Foam & Tools | Hair Pinns" : `${collectionTitle} | Hair Care Australia | Hair Pinns`}
+        title={islandVibes ? "Island Vibes Self-Tanning Foam & Tools | Hair Pinns" : isGiftCollection ? "Hair Care Gift Sets | Hair Pinns" : `${collectionTitle} | Hair Pinns`}
         description={metaDescription}
         canonical={`https://hairpinns.com/collections/${handle}`}
         ogImage={collection?.image?.url || getOGImage('collection')}
@@ -355,7 +364,16 @@ const CollectionDetail = () => {
         prerenderReady={!giftArtworkLoading}
       />
       <Header />
-      
+      {isGiftCollection ? (
+        <DraftReviewNotice
+          approver="Jena"
+          items={[
+            "Heading, intro and questions are a draft for hair care gift sets.",
+            "Prices were taken off this page, including the shipping threshold.",
+            "The home page meta still names a shipping threshold. Flagged for Tyson. Not changed here.",
+          ]}
+        />
+      ) : null}
 
       {/* Exit Intent Modal */}
       {/* ExitIntentModal removed */}
@@ -367,7 +385,7 @@ const CollectionDetail = () => {
             items={[
               { label: 'Home', href: '/' },
               { label: 'Collections', href: '/collections' },
-              { label: collectionTitle }
+              { label: pageHeading }
             ]}
           />
         </div>
@@ -379,7 +397,7 @@ const CollectionDetail = () => {
               <div className="flex-1">
                 <p className="mb-3 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--hp-ink)/0.76)]">Collection / Hair Pinns</p>
                 <h1 className="mb-4 max-w-[18ch] font-heading text-[clamp(2.6rem,5vw,5rem)] leading-[0.94] tracking-[-0.035em] text-[hsl(var(--hp-ink))]">
-                  {collectionTitle}
+                  {pageHeading}
                 </h1>
                 {collectionIntroduction && <p className="max-w-3xl whitespace-pre-line text-base leading-7 text-[hsl(var(--hp-ink)/0.72)] md:text-lg">
                   {collectionIntroduction}
@@ -436,7 +454,7 @@ const CollectionDetail = () => {
 
         {/* Products Grid */}
         {!isKidsGiftCollection && <section className="bg-[hsl(var(--after-hours-paper))] py-10 md:py-14" aria-labelledby="collection-products-heading">
-          <h2 id="collection-products-heading" className="sr-only">Products in {collectionTitle}</h2>
+          <h2 id="collection-products-heading" className="sr-only">Products in {pageHeading}</h2>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {sortedProducts.length === 0 ? (
               <div className="text-center py-12">
