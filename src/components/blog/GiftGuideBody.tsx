@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { renderInlineLinks } from '@/lib/renderInlineLinks';
 import { BOOK_URL, trackBookingClick } from '@/config/bookingConfig';
+import { BUSINESS_NAP } from '@/config/businessConfig';
+import { PURE_SECOND_ITEM_PROMO, PURE_SINGLE_ITEM_NOTE } from '@/content/decemberStockDraft';
 
 type Choice = { heading: string; content: string; label: string; href: string };
 export type GiftGuideContent = {
@@ -16,9 +18,15 @@ export function ArticleParagraphs({ text }: { text: string }) {
   ))}</>;
 }
 export default function GiftGuideBody({ content, destination }: { content: GiftGuideContent; destination: string }) {
-  const giftLink = <Link to={destination} className={`inline-flex min-h-12 items-center justify-center rounded-sm bg-[hsl(var(--hp-purple))] px-6 py-3 text-base font-semibold !text-white hover:underline ${focus}`}>Browse gifts<span aria-hidden="true" className="ml-4">→</span></Link>;
+  const draftPreview = import.meta.env.VITE_DRAFT_REVIEW === "1";
+  const giftLink = <Link to={destination} className={`inline-flex min-h-12 items-center justify-center rounded-sm bg-[hsl(var(--hp-purple))] px-6 py-3 text-base font-semibold !text-white hover:underline ${focus}`}>Browse the shelf<span aria-hidden="true" className="ml-4">→</span></Link>;
   return <div className="gift-guide-body">
     <div className="space-y-5"><ArticleParagraphs text={content.introduction} /></div>
+    <div className={draftPreview ? "mt-6 max-w-[65ch] border-l-4 border-amber-600 bg-amber-50 px-4 py-3" : "mt-6 max-w-[65ch]"} data-promo-sentence="pure-second-item">
+      {draftPreview ? <p className="text-xs font-semibold uppercase tracking-[0.08em] text-amber-900">Approved offer. Preview note only.</p> : null}
+      <p className="text-base leading-8 text-[hsl(var(--hp-ink))]">{PURE_SECOND_ITEM_PROMO} {PURE_SINGLE_ITEM_NOTE}</p>
+    </div>
+    <p className="mt-4 max-w-[65ch] text-base leading-8 text-[hsl(var(--hp-ink))]">Text Jena on <a href={BUSINESS_NAP.phone.sms} className={`font-semibold underline underline-offset-4 ${focus}`}>{BUSINESS_NAP.phone.display}</a>.</p>
     <div className="mt-6 mb-12">{giftLink}</div>
     <section id="article-products" tabIndex={-1} className="scroll-mt-28" aria-labelledby="gift-starting-point">
       <h2 id="gift-starting-point" className="font-heading text-3xl leading-tight text-[hsl(var(--hp-ink))]">Choose a thoughtful starting point</h2>

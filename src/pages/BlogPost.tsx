@@ -8,6 +8,7 @@ import BlogCTA from "@/components/blog/BlogCTA";
 import RelatedPosts from "@/components/blog/RelatedPosts";
 import AuthorBio from "@/components/blog/AuthorBio";
 import GiftGuideBody from "@/components/blog/GiftGuideBody";
+import DraftReviewNotice from "@/components/blog/DraftReviewNotice";
 import QuickAnswer from "@/components/blog/QuickAnswer";
 import KeyTakeaways from "@/components/blog/KeyTakeaways";
 import ArticleFigure from "@/components/blog/ArticleFigure";
@@ -138,6 +139,7 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
       shortcuts={shortcuts}
       shareUrl={currentUrl}
       showBookBar={Boolean(facts)}
+      banner={post.draftReview ? <DraftReviewNotice approver={post.draftReview.approver} items={post.draftReview.items} /> : undefined}
       after={(
         <>
           <div className="mx-auto max-w-[42rem] px-4 pb-8 sm:px-6">

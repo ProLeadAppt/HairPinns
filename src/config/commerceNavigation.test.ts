@@ -68,7 +68,7 @@ describe("commerce navigation taxonomy", () => {
     expect(SHOP_TAXONOMY.flatMap(({ destinations }) => destinations).some(({ handle }) => handle === DIY_KIDS_GIFTS.handle)).toBe(false);
   });
 
-  it("links the seasonal products that are still in the live catalogue", () => {
+  it("keeps sold-out Christmas pack handles in the prerender check", () => {
     expect(CHRISTMAS_PRODUCTS.map((product) => product.href)).toEqual([
       "/products/christmas-packs",
       "/products/pure-christmas-packs-2025",

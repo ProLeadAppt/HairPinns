@@ -3,24 +3,30 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
   "slug": "christmas-hair-gifts-2026",
   "title": "Christmas hair gifts, without the guesswork",
-  "excerpt": "Start with their favourite routine, compare the gift options and make Christmas a little easier with gift wrapping on request and local pickup.",
-  "metaDescription": "Choose a useful hair-care gift with Jena's simple Christmas guide. Explore gift options, free gift wrapping on request and free local pickup at Hair Pinns.",
+  "excerpt": "Christmas packs are sold out. Wet Brushes are limited stock, and one Bond Blonde tote bag is left.",
+  "metaDescription": "Christmas packs are sold out. Wet Brushes are limited stock, and one Bond Blonde tote bag is left at Hair Pinns.",
   "category": "Seasonal",
   "date": "5 September 2026",
   "publishedDate": "2026-09-05",
-  "updatedDate": "2026-10-29",
+  "updatedDate": "2026-12-17",
   "readTime": "3 min read",
   "image": "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/C032E8E9-A3EC-4E52-B2BA-DDB30BF770B3.png?v=1788442670",
   "author": "Jena Pinn",
+  "draftReview": {
+    "approver": "Jena",
+    "items": [
+      "Christmas packs are sold out, including the Juuce trios, Pure packs and the other Christmas bundles.",
+      "Wet Brushes: limited stock, only a few left. No exact count.",
+      "One Bond Blonde tote bag is left.",
+      "Promo sentence, one place in the Christmas guide: 15% off a Pure conditioner when you buy a Pure shampoo. Single Pure items stay at normal price.",
+      "Contact line: Text Jena on the salon mobile."
+    ]
+  },
   "content": {
-    "introduction": "A useful hair-care gift starts with the person you're buying for. Their favourite range is a good clue. If you're not sure, start with their routine rather than the prettiest box.\n\nI've kept this guide simple: a familiar favourite, a practical brush, or a browse through the gift options. Free gift wrapping is available on request, and there's free local pickup too.",
+    "introduction": "The Christmas packs have sold out. That includes the Juuce trios, the Pure packs and the other Christmas bundles.\n\nWhat's still here is smaller. Wet Brushes are limited stock, only a few left. One Bond Blonde tote bag is left.",
     "sections": [
       {
-        "heading": "A favourite is a good place to start",
-        "content": "If you know their usual shampoo, conditioner or favourite range, use that as your starting point. Read the pack contents rather than assuming a familiar name means the same products are inside.\n\nIf you're less sure, think about what they've mentioned: caring for curls, keeping blonde looking fresh or finding a routine for fine hair. Read the product information, and ask me if you'd like a hand narrowing it down. Or choose for yourself. I am not judging."
-      },
-      {
-        "heading": "One less Christmas job",
+        "heading": "One less wrapping job",
         "content": "Gift wrapping is free if you'd like it. Ask when you order and let me know which items are gifts so we can confirm what you need.\n\nFree local pickup is available too. Confirm the collection arrangements and wait until your order is ready before coming in. If you're ordering for delivery, check the current delivery information before paying so you can plan around your destination."
       },
       {
@@ -30,14 +36,14 @@ const post = {
       }
     ],
     "quickAnswer": {
-      "question": "How do I choose a Christmas hair-care gift?",
-      "answer": "Start with a range they already use, compare the actual pack contents or consider a practical brush. Check current product options before ordering. Hair Pinns offers free gift wrapping on request and free local pickup."
+      "question": "What Christmas hair gifts are left at Hair Pinns?",
+      "answer": "The Christmas packs are sold out. Wet Brushes are limited stock, only a few left, and one Bond Blonde tote bag is left. Gift wrapping is free on request, and local pickup is free."
     },
     "keyTakeaways": [
-      "Choose for their routine, not just the packaging.",
-      "Read pack contents and check current options before ordering.",
-      "Ask for free gift wrapping and confirm local pickup arrangements.",
-      "Check current booking options for your own pre-Christmas appointment."
+      "The Christmas packs, including the Juuce trios and Pure packs, are sold out.",
+      "Wet Brushes are limited stock. Only a few are left.",
+      "One Bond Blonde tote bag is left.",
+      "Ask for free gift wrapping, and confirm local pickup before you come in."
     ],
     "faqSection": [
       {
@@ -55,22 +61,22 @@ const post = {
     ],
     "choices": [
       {
-        "heading": "Know their favourite range?",
-        "content": "Compare the Juuce Christmas pack options and read exactly what's included.",
-        "label": "View Juuce packs",
-        "href": "/products/christmas-packs"
+        "heading": "Want a Wet Brush?",
+        "content": "Wet Brushes are limited stock. Only a few left. Brushes are sold individually.",
+        "label": "View Wet Brushes",
+        "href": "/collections/wet-brush-detanglers"
       },
       {
-        "heading": "Prefer a practical little gift?",
-        "content": "Have a look at the Wet Brush Pro Paddle Detangler. Check the current colours and product details before choosing. Brushes are sold individually.",
-        "label": "View the brush",
-        "href": "/products/wet-brush-pro-paddle-detangler"
+        "heading": "Looking for the tote bag?",
+        "content": "One Bond Blonde tote bag is left.",
+        "label": "View the tote",
+        "href": "/products/juuce-christmas-tote-pack-hydrate"
       },
       {
-        "heading": "Still deciding?",
-        "content": "Browse the gift collection, then choose for the person's routine. There's no need to add more just to make the present bigger.",
-        "label": "Browse gifts",
-        "href": "/collections/haircare-bundles-gift-sets"
+        "heading": "Want something else?",
+        "content": "The Christmas packs are sold out. Have a look at the rest of the shelf for what is still available.",
+        "label": "Open the shop",
+        "href": "/collections"
       },
       {
         "heading": "Prefer a salon gift card?",
@@ -79,12 +85,12 @@ const post = {
         "href": "/booking"
       }
     ],
-    "closing": "One useful job off the list. Start with the gift options and choose something that makes sense for them."
+    "closing": "If you still need a little something, start with a Wet Brush or the Bond Blonde tote."
   },
   "cta": {
     "type": "product",
-    "productPath": "/collections/haircare-bundles-gift-sets",
-    "customText": "Browse gifts"
+    "productPath": "/collections",
+    "customText": "Browse the shelf"
   },
   "layout": "gift-guide",
   "imageAlt": "Pink and purple Wet Brush Pro Paddle Detangler brushes, sold individually",

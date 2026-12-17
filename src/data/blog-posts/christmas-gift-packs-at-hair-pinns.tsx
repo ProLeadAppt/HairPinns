@@ -58,10 +58,6 @@ const post = {
         {
           question: "Can I build a custom gift pack?",
           answer: "Yes, for orders over $75, pick any shampoo + conditioner + one accessory and we'll wrap it. Email jena@hairpinns.com with the items and we'll send you a custom link.",
-        },
-        {
-          question: "Do gift packs include a discount code for the recipient?",
-          answer: "Yes, every gift pack includes a 15% off code for the recipient's first salon booking at Hair Pinns, valid for 90 days.",
         }
       ],
     },

@@ -16,6 +16,8 @@ import {
   SHOP_TAXONOMY,
   type CommerceDestination,
 } from "@/config/commerceNavigation";
+import DraftReviewNotice from "@/components/blog/DraftReviewNotice";
+import { DECEMBER_DRAFT_ITEMS } from "@/content/decemberStockDraft";
 import { generateBreadcrumbSchema, generateStoreSchema } from "@/lib/schema";
 import { getOGImage } from "@/lib/sitemap";
 import { shopifyImage, shopifyImageWebp } from "@/lib/shopifyImage";
@@ -114,6 +116,7 @@ const Collections = () => {
       />
 
       <Header />
+      <DraftReviewNotice approver="Jena" items={DECEMBER_DRAFT_ITEMS} />
       <div className="border-b border-[hsl(var(--after-hours-plum)/0.16)] bg-[hsl(var(--after-hours-paper))]">
         <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Shop" }]} />
@@ -209,9 +212,12 @@ const Collections = () => {
           <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
             <div>
               <p className="after-hours-kicker text-[hsl(var(--after-hours-copper))]">Seasonal edit / Christmas</p>
-              <h2 id="christmas-packs-heading" className="mt-4 max-w-[16ch] font-heading text-3xl leading-tight text-[hsl(var(--hp-ink))] md:text-4xl">Christmas packs are here.</h2>
-              <p className="mt-5 max-w-md text-sm leading-6 text-[hsl(var(--hp-ink))]">Browse the current Juuce and Pure packs. Product pages show the latest options and availability.</p>
-              <Link to="/collections/haircare-bundles-gift-sets" className="mt-7 inline-flex min-h-11 items-center gap-3 border-b border-[hsl(var(--hp-purple))] text-sm font-semibold text-[hsl(var(--hp-ink))] hover:text-[hsl(var(--hp-purple))]">
+              <h2 id="christmas-packs-heading" className="mt-4 max-w-[16ch] font-heading text-3xl leading-tight text-[hsl(var(--hp-ink))] md:text-4xl">Christmas packs are sold out.</h2>
+              <p className="mt-5 max-w-md text-sm leading-6 text-[hsl(var(--hp-ink))]">The Juuce and Pure Christmas packs are gone. Wet Brushes are limited stock, and one Bond Blonde tote bag is left.</p>
+              <Link to="/blog/christmas-hair-gifts-2026" className="mt-7 inline-flex min-h-11 items-center gap-3 border-b border-[hsl(var(--hp-purple))] text-sm font-semibold text-[hsl(var(--hp-ink))] hover:text-[hsl(var(--hp-purple))]">
+                See what's left<ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link to="/collections/haircare-bundles-gift-sets" className="mt-3 flex min-h-11 items-center gap-3 text-sm font-semibold text-[hsl(var(--hp-purple))] underline underline-offset-4">
                 Browse bundles & gifts<ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link to={DIY_KIDS_GIFTS.href} className="mt-3 flex min-h-11 items-center gap-3 text-sm font-semibold text-[hsl(var(--hp-purple))] underline underline-offset-4">
@@ -219,11 +225,23 @@ const Collections = () => {
               </Link>
             </div>
             <ol className="border-t border-[hsl(var(--hp-purple)/0.24)]">
-              {CHRISTMAS_PRODUCTS.map((product, index) => (
+              {CHRISTMAS_PRODUCTS.map((product) => (
                 <li key={product.handle} className="border-b border-[hsl(var(--hp-purple)/0.24)]">
                   <Link to={product.href} className="group flex min-h-16 items-center gap-4 py-3 text-[hsl(var(--hp-ink))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[hsl(var(--hp-purple))]">
-                    <span className="text-xs text-[hsl(var(--after-hours-copper))]">0{index + 1}</span>
+                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[hsl(var(--after-hours-copper))]">Sold out</span>
                     <span className="font-heading text-xl sm:text-2xl">{product.name}</span>
+                    <ArrowRight className="ml-auto h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+              {[
+                ["/collections/wet-brush-detanglers", "Wet Brushes"],
+                ["/products/juuce-christmas-tote-pack-hydrate", "Bond Blonde tote"],
+              ].map(([href, name]) => (
+                <li key={href} className="border-b border-[hsl(var(--hp-purple)/0.24)]">
+                  <Link to={href} className="group flex min-h-16 items-center gap-4 py-3 text-[hsl(var(--hp-ink))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[hsl(var(--hp-purple))]">
+                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[hsl(var(--after-hours-copper))]">Left</span>
+                    <span className="font-heading text-xl sm:text-2xl">{name}</span>
                     <ArrowRight className="ml-auto h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                   </Link>
                 </li>

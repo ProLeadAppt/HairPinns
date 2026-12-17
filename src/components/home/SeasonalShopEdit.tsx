@@ -6,20 +6,20 @@ import useViewportImageGate from "@/hooks/useViewportImageGate";
 // variant and availability; this editorial shelf never promises price or stock.
 const picks = [
   {
-    label: "01 / The tote pack",
-    title: "Juuce Christmas Tote Pack",
-    detail: "Shampoo, conditioner and styling favourites, with a quilted tote.",
+    label: "01 / Last tote",
+    title: "Bond Blonde tote bag",
+    detail: "One Bond Blonde tote bag is left.",
     href: "/products/juuce-christmas-tote-pack-hydrate",
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/20868.jpg?v=1795215641",
-    action: "Explore the tote pack",
+    action: "View the tote",
   },
   {
-    label: "02 / The trios",
-    title: "Juuce Christmas Trio Packs",
-    detail: "A salon-picked gift idea for someone’s everyday hair routine.",
-    href: "/products/christmas-packs",
+    label: "02 / Sold out",
+    title: "Christmas packs",
+    detail: "The Juuce trios, Pure packs and the other Christmas bundles are sold out.",
+    href: "/blog/christmas-hair-gifts-2026",
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/45EBC6C3-3B1C-423A-BD95-B575FC219C9C.png?v=1789202375",
-    action: "Shop the trios",
+    action: "See what's left",
   },
   {
     label: "03 / The blow-dry",
@@ -32,7 +32,7 @@ const picks = [
   {
     label: "04 / The detangler",
     title: "Wet Brush Original Detangler",
-    detail: "Explore an everyday detangling brush for wet or dry hair.",
+    detail: "Limited stock. Only a few left.",
     href: "/products/wet-brush-original-detangler",
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/OIP_2fa3eb8d-af15-49d8-a780-beeb9efee9e1.jpg?v=1752643235",
     action: "View the Wet Brush",
@@ -51,7 +51,7 @@ const SeasonalShopEdit = () => {
             <p className="mb-3 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[hsl(var(--hp-purple))]">The December shop edit</p>
             <h2 id="seasonal-shop-title" className="font-heading text-[clamp(2.25rem,5vw,4.5rem)] leading-[1.03] tracking-[-0.035em] text-[hsl(var(--hp-ink))]">Give good hair days.</h2>
           </div>
-          <p className="max-w-md text-sm leading-6 text-[hsl(var(--hp-ink)/0.85)] sm:text-base">Christmas packs for gifting, brushes for better everyday styling. Start with these four picks from Jena’s shelf.</p>
+          <p className="max-w-md text-sm leading-6 text-[hsl(var(--hp-ink)/0.85)] sm:text-base">Christmas packs are sold out. One Bond Blonde tote bag is left, and Wet Brushes are limited stock.</p>
         </header>
         <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {picks.map((pick) => (
