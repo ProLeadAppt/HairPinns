@@ -29,6 +29,8 @@ import {
   generateBlogItemListSchema,
 } from "@/lib/schema";
 import { BUSINESS_NAP } from "@/config/businessConfig";
+import DraftReviewNotice from "@/components/blog/DraftReviewNotice";
+import { DECEMBER_DRAFT_ITEMS } from "@/content/decemberStockDraft";
 import { homeFeaturedGuides } from "@/data/homeFeaturedGuides";
 import { getOGImage } from "@/lib/sitemap";
 
@@ -167,6 +169,7 @@ const Index = () => {
         schemaJson={schemas}
       />
       <Header />
+      <DraftReviewNotice approver="Jena" items={DECEMBER_DRAFT_ITEMS} />
       <main id="main-content" tabIndex={-1} ref={mainRef as any}>
 
         {/* 1. Hero */}

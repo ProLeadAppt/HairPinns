@@ -18,8 +18,11 @@ describe('scoped Christmas gift guide', () => {
     expect(html).toContain('href="/booking"');
     expect(html).not.toContain('href="/products/hair-pinns-gift-card"');
     expect(html).toContain('Fresha gift cards can be used in the salon on services or products.');
-    expect(html.match(/>Browse gifts/g)).toHaveLength(3); // early CTA, chooser route, closing CTA
-    expect(html).not.toMatch(/15%|LeadMagnet|newsletter|Shop the recommendation/);
+    expect(html.match(/>Browse the shelf/g)).toHaveLength(2);
+    expect(html.match(/15% off your second Pure product\./g)).toHaveLength(1);
+    expect(html).toContain('Text Jena on');
+    expect(html).toContain('0416 037 663');
+    expect(html).not.toMatch(/LeadMagnet|newsletter|Shop the recommendation/);
     expect(html).toContain('Brushes are sold individually.');
     expect(html).toContain(`href="${BOOK_URL}"`);
     expect(html.match(/target="_blank"/g)).toHaveLength(1); // only external booking

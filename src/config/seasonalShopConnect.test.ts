@@ -9,9 +9,13 @@ describe("homepage seasonal collection and salon QR navigation", () => {
     const shelf = read("src/components/home/SeasonalShopEdit.tsx");
     expect(home.indexOf("<SeasonalShopEdit />")).toBeGreaterThan(home.indexOf("<HeroHome />"));
     expect(home.indexOf("<SeasonalShopEdit />")).toBeLessThan(home.indexOf("<ShopByConcern />"));
-    for (const handle of ["juuce-christmas-tote-pack-hydrate", "christmas-packs", "brushworx-mystique-round-brush", "wet-brush-original-detangler"]) {
+    for (const handle of ["juuce-christmas-tote-pack-hydrate", "brushworx-mystique-round-brush", "wet-brush-original-detangler"]) {
       expect(shelf).toContain("/products/" + handle);
     }
+    expect(shelf).toContain("/blog/christmas-hair-gifts-2026");
+    expect(shelf).not.toContain("/products/christmas-packs");
+    expect(shelf).toContain("sold out");
+    expect(shelf).toContain("Limited stock");
     expect(shelf).toContain("/collections/hair-tools-brushes");
     expect(shelf).toContain("/collections/haircare-bundles-gift-sets");
     expect(shelf).toContain("useViewportImageGate");

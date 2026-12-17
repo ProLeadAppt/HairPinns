@@ -638,7 +638,7 @@ export const blogSummaries: BlogSummary[] = [
   {
     slug: 'christmas-hair-gifts-2026',
     title: "Christmas hair gifts, without the guesswork",
-    excerpt: "Start with their favourite routine, compare the gift options and make Christmas a little easier with gift wrapping on request and local pickup.",
+    excerpt: "Christmas packs are sold out. Wet Brushes are limited stock, and one Bond Blonde tote bag is left.",
     category: 'Seasonal',
     date: '5 September 2026',
     readTime: "3 min read",

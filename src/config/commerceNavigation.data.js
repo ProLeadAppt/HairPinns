@@ -95,6 +95,8 @@ export const SHOP_TAXONOMY = [
   { id: "brand", label: "Brand", heading: "Shop by brand", description: "Browse Jena's own essentials and the professional ranges she trusts.", destinations: FEATURED_BRANDS, secondaryDestinations: SECONDARY_BRANDS },
 ];
 
+// Catalogue handles that must stay prerendered. Not a "still for sale" list.
+// Jena, 17 December 2026: these Christmas packs are sold out. Do not promote them as available.
 export const CHRISTMAS_PRODUCTS = [
   { name: "Juuce Christmas Packs", handle: "christmas-packs", href: "/products/christmas-packs" },
   { name: "Pure Christmas Packs", handle: "pure-christmas-packs-2025", href: "/products/pure-christmas-packs-2025" },

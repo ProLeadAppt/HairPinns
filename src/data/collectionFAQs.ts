@@ -50,11 +50,11 @@ const COLLECTION_FAQS: Record<string, FAQItem[]> = {
     { question: "Where can I buy Aromaganic in Australia?", answer: "Hair Pinns stocks Aromaganic hair care and ships Australia-wide. Free shipping over $150. Picked by Jena since 2009." },
   ],
   gift: [
-    { question: "Where can I buy hair care gift packs in Australia?", answer: "Hair Pinns offers hair care gift packs from Juuce and Pure. Shipped Australia-wide with free shipping over $150. Perfect for gifts across Australia." },
+    { question: "Where can I buy hair care gift packs in Australia?", answer: "The Christmas packs are sold out. Check each product page for what is still available. Hair Pinns ships Australia-wide with free shipping over $150." },
     { question: "Do Hair Pinns gift packs ship to Melbourne and Brisbane?", answer: "Yes. Hair Pinns ships gift packs to Melbourne, Brisbane, Perth, Sydney, and all of Australia. Free shipping on orders over $150." },
   ],
   "gift-packs": [
-    { question: "Where can I buy hair care gift packs in Australia?", answer: "Hair Pinns offers hair care gift packs from Juuce and Pure. Shipped Australia-wide with free shipping over $150. Perfect for gifts across Australia." },
+    { question: "Where can I buy hair care gift packs in Australia?", answer: "The Christmas packs are sold out. Check each product page for what is still available. Hair Pinns ships Australia-wide with free shipping over $150." },
     { question: "Do Hair Pinns gift packs ship Australia-wide?", answer: "Yes. Hair Pinns ships gift packs to every state and territory. Free shipping on orders over $150." },
   ],
   "island-vibes-tanning": [
@@ -62,7 +62,7 @@ const COLLECTION_FAQS: Record<string, FAQItem[]> = {
     { question: "Which shades of Island Vibes tanning foam are listed?", answer: "Soft Natural Glow and Deep Banging Bronze are listed. Check the product page for current sizes, availability and application directions." },
   ],
   "haircare-bundles-gift-sets": [
-    { question: "Which Christmas packs are available at Hair Pinns?", answer: "Hair Pinns currently features Juuce Christmas Packs and Pure Christmas Packs. Open each product page to see current variants, price and availability." },
+    { question: "Are the Christmas packs still available?", answer: "The Christmas packs are sold out. That includes the Juuce trios and the Pure Christmas packs. Wet Brushes are limited stock, and one Bond Blonde tote bag is left." },
     { question: "Can Hair Pinns bundles and gift sets be ordered online?", answer: "Yes. Products that are currently available to purchase can be added to your bag and checked out online for Australia-wide shipping." },
     { question: "Does Hair Pinns offer free shipping on gift packs?", answer: "Free standard shipping applies when the total order is over $150. Check the shipping policy for current details." },
   ],
