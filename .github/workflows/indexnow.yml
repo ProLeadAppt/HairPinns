@@ -1,0 +1,67 @@
+name: IndexNow Post-Deploy Ping
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      since_hours:
+        description: "Submit sitemap URLs modified in the last N hours (0 = all)"
+        required: false
+        default: "24"
+      submit:
+        description: "Set to true to actually POST (false = dry run)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-hairpinns
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Public IndexNow values. The key file is already served on hairpinns.com.
+      # No repository secrets or variables are required.
+      INDEXNOW_HOST: hairpinns.com
+      INDEXNOW_KEY: index-now-47c88da6-45b8-45df-af0e-5104971be587
+      INDEXNOW_KEY_LOCATION: https://hairpinns.com/index-now-47c88da6-45b8-45df-af0e-5104971be587.txt
+      INDEXNOW_SITEMAP: https://hairpinns.com/sitemap.xml
+      SINCE_HOURS: ${{ github.event_name == 'push' && '48' || inputs.since_hours }}
+      INDEXNOW_SUBMIT: ${{ github.event_name == 'push' && 'true' || inputs.submit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Wait for the Netlify production deploy
+        if: github.event_name == 'push'
+        run: sleep 90
+      - name: Verify key and submit canonical sitemap URLs
+        run: |
+          set -euo pipefail
+          case "$SINCE_HOURS" in
+            ''|*[!0-9]*)
+              echo "since_hours must be a non-negative integer (0 submits every canonical URL)."
+              exit 1
+              ;;
+          esac
+          args=(
+            --host="$INDEXNOW_HOST"
+            --key="$INDEXNOW_KEY"
+            --key-location="$INDEXNOW_KEY_LOCATION"
+            --sitemap="$INDEXNOW_SITEMAP"
+            --since-hours="$SINCE_HOURS"
+          )
+          if [ "$INDEXNOW_SUBMIT" = "true" ]; then
+            args+=(--submit)
+          fi
+          node scripts/indexnow-submit.mjs "${args[@]}"

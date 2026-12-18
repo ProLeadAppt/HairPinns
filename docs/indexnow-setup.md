@@ -1,6 +1,10 @@
 # IndexNow setup
 
-IndexNow lets you tell Bing and Yandex when a Hair Pinns URL has changed. Run it by hand after an approved deploy. `npm run build` does not call IndexNow, and pull request builds must not send a live ping.
+IndexNow tells Bing and Yandex when a Hair Pinns URL has changed.
+
+Pushes to `main` run [`.github/workflows/indexnow.yml`](../.github/workflows/indexnow.yml). The job waits 90 seconds for the Netlify deploy, checks that the live key file returns HTTP 200 with the exact key text, then submits canonical `hairpinns.com` sitemap URLs. Pull requests do not run it, and `npm run build` does not call IndexNow.
+
+`scripts/submit-indexnow.js` remains the manual local tool. It reads `public/sitemap.xml` and refuses a live ping when `CI` or `NETLIFY` is set.
 
 ## Key file
 
@@ -45,9 +49,25 @@ npm run submit-indexnow
 
 This reads `public/sitemap.xml` and submits every URL to `https://api.indexnow.org/indexnow`. Use it only when a full resubmit is approved. Prefer `--changed-only` for ordinary content updates.
 
+## Automatic ping after a production deploy
+
+`.github/workflows/indexnow.yml` is the production path.
+
+- A push to `main` waits 90 seconds, then submits sitemap URLs whose `<lastmod>` is within the last 48 hours. A URL with no `<lastmod>` is included.
+- Manual dispatch takes `since_hours` (`0` submits every canonical sitemap URL) and `submit` (`false` prints the list and does not POST).
+- Host, key, key location, and sitemap URL are hardcoded in the workflow. No repository secret or variable is required.
+- The submitter is `scripts/indexnow-submit.mjs`. It reads the live sitemap at `https://hairpinns.com/sitemap.xml`, follows a `<sitemapindex>` when one is present, and POSTs only to `https://api.indexnow.org/indexnow` when `--submit` is passed.
+
+Preview the same selection locally. This does not contact IndexNow:
+
+```bash
+node scripts/indexnow-submit.mjs --since-hours=48
+node scripts/indexnow-submit.mjs --since-hours=0
+```
+
 ## When to run
 
-- After an approved production deploy, when pages were added or updated
+- After an approved production deploy, the GitHub Action submits the changed canonical URLs
 - After new suburb pages, blog posts, or products go live
 - Not during a pull request build, and not as part of `npm run build`
 

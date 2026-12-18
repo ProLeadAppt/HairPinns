@@ -20,6 +20,7 @@ describe('IndexNow changed URL selection', () => {
     expect(INDEXNOW_KEY_LOCATION).toBe(`https://hairpinns.com/${INDEXNOW_KEY}.txt`);
     const consumers = [
       readFileSync('scripts/submit-indexnow.js', 'utf8'),
+      readFileSync('scripts/indexnow-submit.mjs', 'utf8'),
       readFileSync('netlify/functions/indexnow.js', 'utf8'),
     ];
     for (const source of consumers) {
