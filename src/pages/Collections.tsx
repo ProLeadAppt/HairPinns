@@ -227,7 +227,7 @@ const Collections = () => {
             <ol className="border-t border-[hsl(var(--hp-purple)/0.24)]">
               {CHRISTMAS_PRODUCTS.map((product) => (
                 <li key={product.handle} className="border-b border-[hsl(var(--hp-purple)/0.24)]">
-                  <Link to={product.href} className="group flex min-h-16 items-center gap-4 py-3 text-[hsl(var(--hp-ink))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[hsl(var(--hp-purple))]">
+                  <Link to="/collections/haircare-bundles-gift-sets/" className="group flex min-h-16 items-center gap-4 py-3 text-[hsl(var(--hp-ink))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[hsl(var(--hp-purple))]">
                     <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[hsl(var(--after-hours-copper))]">Sold out</span>
                     <span className="font-heading text-xl sm:text-2xl">{product.name}</span>
                     <ArrowRight className="ml-auto h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />

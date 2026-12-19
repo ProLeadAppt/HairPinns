@@ -8,15 +8,18 @@ import {
 describe('retired product routing', () => {
   it('treats the live Pure Walnut Scrub product as active', () => {
     expect(isRetiredProductHandle('walnut-scrub-hair-scalp-pre-wash-treatment')).toBe(false);
-    expect(RETIRED_PRODUCT_HANDLES.size).toBe(0);
+    expect(isRetiredProductHandle('christmas-packs')).toBe(true);
+    expect(RETIRED_PRODUCT_HANDLES.size).toBe(9);
   });
 
-  it('leaves active product handles unchanged when none are retired', () => {
+  it('drops retired product handles from catalogue lists', () => {
     expect(isRetiredProductHandle('juuce-super-soft-hydration-moisture-mask')).toBe(false);
     expect(
       excludeRetiredProductHandles([
         'juuce-deep-cleanse-shampoo',
         'walnut-scrub-hair-scalp-pre-wash-treatment',
+        'christmas-packs',
+        'juuce-smooth-protect-duo',
       ]),
     ).toEqual([
       'juuce-deep-cleanse-shampoo',

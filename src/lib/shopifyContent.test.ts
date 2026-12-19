@@ -29,6 +29,18 @@ describe("Shopify public content", () => {
     expect(clean).toContain('rel="nofollow noopener noreferrer"');
   });
 
+  it("rewrites retired product links to their live collection destinations", () => {
+    const clean = sanitisePublicArticleHtml(
+      '<p><a href="/products/mother-s-day-pamper-pack/">Mini Pamper Pack</a> <a href="https://hairpinns.com/products/colour-pop-lucky-dip-hair-accessory-bags">Lucky dip</a> <a href="/products/christmas-packs/?variant=1">Christmas packs</a></p>',
+    );
+
+    expect(clean).toContain('href="/collections/"');
+    expect(clean).toContain('href="https://hairpinns.com/collections/"');
+    expect(clean).toContain('href="/collections/haircare-bundles-gift-sets/"');
+    expect(clean).toContain("Mini Pamper Pack");
+    expect(clean).not.toMatch(/mother-s-day-pamper-pack|colour-pop-lucky-dip|christmas-packs/);
+  });
+
   it("uses the final AAD leave-in URL instead of the redirecting slash form", () => {
     const clean = sanitisePublicArticleHtml(
       '<a href="https://www.aad.org/public/everyday-care/hair-scalp-care/hair/leave-in-conditioner-tips/">Tips</a>',

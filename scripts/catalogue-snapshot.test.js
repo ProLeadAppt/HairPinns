@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
-  CHRISTMAS_PRODUCTS,
   PUBLIC_COLLECTION_HANDLES,
+  REQUIRED_CATALOGUE_PRODUCTS,
 } from '../src/config/commerceNavigation.data.js';
 import {
   assertCommittedCatalogue,
@@ -78,7 +78,7 @@ describe('committed catalogue snapshot', () => {
     const productHandles = new Set(catalogue.products.map((product) => product.handle));
     const collectionHandles = new Set(catalogue.collections.map((collection) => collection.handle));
 
-    expect(CHRISTMAS_PRODUCTS.map((product) => product.handle).filter((handle) => !productHandles.has(handle))).toEqual([]);
+    expect(REQUIRED_CATALOGUE_PRODUCTS.map((product) => product.handle).filter((handle) => !productHandles.has(handle))).toEqual([]);
     expect(PUBLIC_COLLECTION_HANDLES.filter((handle) => !collectionHandles.has(handle))).toEqual([]);
   });
 });

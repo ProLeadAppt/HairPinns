@@ -8,6 +8,8 @@ describe('canonical commerce links', () => {
     expect(canonicalCommerceHref('/collections')).toBe('/collections/');
     expect(canonicalCommerceHref('/products/juuce-heat-shield?variant=123#buy')).toBe('/products/juuce-heat-shield/?variant=123#buy');
     expect(canonicalCommerceHref('/collections/juuce-botanicals/')).toBe('/collections/juuce-botanicals/');
+    expect(canonicalCommerceHref('/products/mother-s-day-pamper-pack')).toBe('/collections/');
+    expect(canonicalCommerceHref('/products/christmas-packs/?variant=123')).toBe('/collections/haircare-bundles-gift-sets/');
   });
   it('leaves external links, file assets and service or checkout destinations unchanged', () => {
     for (const href of [

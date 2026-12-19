@@ -1,3 +1,4 @@
+import { retiredProductRedirect } from "@/config/retiredProducts";
 import { fetchShopify } from "@/lib/shopify";
 
 export interface ShopifyArticleImage {
@@ -65,6 +66,15 @@ function sanitiseUrl(value: string, attribute: "href" | "src"): string | null {
       parsed.pathname === "/public/everyday-care/hair-scalp-care/hair/leave-in-conditioner-tips/"
     ) {
       parsed.pathname = "/public/everyday-care/hair-scalp-care/hair/leave-in-conditioner-tips";
+    }
+    if (attribute === "href" && (isRelative || parsed.hostname === "hairpinns.com")) {
+      const retiredHandle = parsed.pathname.match(/^\/products\/([a-z0-9-]+)\/?$/)?.[1];
+      const retiredDestination = retiredHandle ? retiredProductRedirect(retiredHandle) : null;
+      if (retiredDestination) {
+        parsed.pathname = retiredDestination;
+        parsed.search = "";
+        parsed.hash = "";
+      }
     }
     return isRelative
       ? `${parsed.pathname}${parsed.search}${parsed.hash}`

@@ -102,6 +102,9 @@ export const CHRISTMAS_PRODUCTS = [
   { name: "Pure Christmas Packs", handle: "pure-christmas-packs-2025", href: "/products/pure-christmas-packs-2025" },
 ];
 
+// Hard-fail list for sitemap and prerender. Empty while seasonal packs can leave Shopify.
+export const REQUIRED_CATALOGUE_PRODUCTS = [];
+
 export const DIY_KIDS_GIFTS = {
   name: "Build a kids gift selection",
   handle: "diy-kids-gift-packs",

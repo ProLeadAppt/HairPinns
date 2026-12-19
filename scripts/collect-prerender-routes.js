@@ -13,6 +13,7 @@ import { excludeRetiredProductHandles } from './retired-products.js';
 import {
   CHRISTMAS_PRODUCTS,
   PUBLIC_COLLECTION_HANDLES,
+  REQUIRED_CATALOGUE_PRODUCTS,
 } from '../src/config/commerceNavigation.data.js';
 import { collectShopifyConnection } from './shopify-pagination.js';
 import {
@@ -213,13 +214,13 @@ export async function collectRoutes() {
   if (!topicBlock) throw new Error('[prerender] blogTopicNav is missing');
   [...topicBlock[1].matchAll(/slug: "([^"]+)"/g)].forEach((match) => routes.push(`/blog/topic/${match[1]}`));
 
-  // State-level shipping landing pages — one per AU state/territory. Auto-
+  // State-level shipping landing pages, one per AU state/territory. Auto-
   // discovered from src/data/shippingStates.ts so adding a new entry there
   // automatically gets the page prerendered.
   const stateSlugs = [...new Set(extractObjectKeys(resolve(root, 'src/data/shippingStates.ts')))];
   stateSlugs.forEach((slug) => routes.push(`/shipping-to/${slug}`));
 
-  // City-level shipping landing pages — capital cities + major regional
+  // City-level shipping landing pages: capital cities + major regional
   // hubs. Same /shipping-to/ route, lookup in ShippingStatePage resolves
   // cities first then states. Auto-discovered from shippingCities.ts.
   const citySlugs = [...new Set(extractObjectKeys(resolve(root, 'src/data/shippingCities.ts')))];
@@ -235,11 +236,17 @@ export async function collectRoutes() {
   collectionHandles.forEach((h) => routes.push(`/collections/${h}`));
 
   const productHandles = excludeRetiredProductHandles(await fetchShopifyHandles('products'));
+  const missingRequiredProducts = REQUIRED_CATALOGUE_PRODUCTS
+    .map((product) => product.handle)
+    .filter((handle) => !productHandles.includes(handle));
+  if (missingRequiredProducts.length > 0) {
+    throw new Error(`[prerender] Required catalogue products are missing: ${missingRequiredProducts.join(', ')}`);
+  }
   const missingChristmasProducts = CHRISTMAS_PRODUCTS
     .map((product) => product.handle)
     .filter((handle) => !productHandles.includes(handle));
   if (missingChristmasProducts.length > 0) {
-    throw new Error(`[prerender] Required Christmas products are missing: ${missingChristmasProducts.join(', ')}`);
+    console.warn(`[prerender] Seasonal Christmas packs are missing: ${missingChristmasProducts.join(', ')}`);
   }
   productHandles.forEach((h) => routes.push(`/products/${h}`));
 

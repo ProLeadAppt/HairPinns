@@ -23,3 +23,23 @@
 /assets/images/trio/wash.svg        /assets/images/trio/wash.svg        200
 /assets/images/trio/condition.svg   /assets/images/trio/condition.svg   200
 /assets/images/trio/treatment.svg   /assets/images/trio/treatment.svg   200
+
+# Removed catalogue products. Christmas packs go to gift sets; the rest go to Shop.
+/products/christmas-packs  /collections/haircare-bundles-gift-sets/  301!
+/products/christmas-packs/  /collections/haircare-bundles-gift-sets/  301!
+/products/pure-christmas-packs-2025  /collections/haircare-bundles-gift-sets/  301!
+/products/pure-christmas-packs-2025/  /collections/haircare-bundles-gift-sets/  301!
+/products/pure-finest-volumizing-powder  /collections/  301!
+/products/pure-finest-volumizing-powder/  /collections/  301!
+/products/glow-go-tote  /collections/  301!
+/products/glow-go-tote/  /collections/  301!
+/products/goodbye-frizz-quad  /collections/  301!
+/products/goodbye-frizz-quad/  /collections/  301!
+/products/mother-s-day-pamper-pack  /collections/  301!
+/products/mother-s-day-pamper-pack/  /collections/  301!
+/products/juuce-duo-gift-packs  /collections/  301!
+/products/juuce-duo-gift-packs/  /collections/  301!
+/products/colour-pop-lucky-dip-hair-accessory-bags  /collections/  301!
+/products/colour-pop-lucky-dip-hair-accessory-bags/  /collections/  301!
+/products/juuce-smooth-protect-duo  /collections/  301!
+/products/juuce-smooth-protect-duo/  /collections/  301!
