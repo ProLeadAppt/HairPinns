@@ -13,6 +13,18 @@ export const RETIRED_PRODUCT_HANDLES = new Set<string>([
 export const isRetiredProductHandle = (handle: string): boolean =>
   RETIRED_PRODUCT_HANDLES.has(handle);
 
+const CHRISTMAS_PACK_HANDLES = new Set([
+  "christmas-packs",
+  "pure-christmas-packs-2025",
+  "juuce-christmas-packs",
+]);
+
+export const retiredProductRedirect = (handle: string): string | null => {
+  if (CHRISTMAS_PACK_HANDLES.has(handle)) return "/collections/haircare-bundles-gift-sets/";
+  if (isRetiredProductHandle(handle)) return "/collections/";
+  return null;
+};
+
 export const excludeRetiredProductEdges = <T extends { node?: { handle?: string } }>(
   edges: T[],
 ): T[] => edges.filter((edge) => !edge.node?.handle || !isRetiredProductHandle(edge.node.handle));

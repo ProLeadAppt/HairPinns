@@ -3,6 +3,7 @@ import {
   RETIRED_PRODUCT_HANDLES,
   excludeRetiredProductEdges,
   isRetiredProductHandle,
+  retiredProductRedirect,
 } from "./retiredProducts";
 
 describe("retired products", () => {
@@ -10,6 +11,12 @@ describe("retired products", () => {
     expect(isRetiredProductHandle("walnut-scrub-hair-scalp-pre-wash-treatment")).toBe(false);
     expect(isRetiredProductHandle("christmas-packs")).toBe(true);
     expect(RETIRED_PRODUCT_HANDLES.size).toBe(9);
+  });
+
+  it("sends retired product handles to the live collection destinations", () => {
+    expect(retiredProductRedirect("christmas-packs")).toBe("/collections/haircare-bundles-gift-sets/");
+    expect(retiredProductRedirect("mother-s-day-pamper-pack")).toBe("/collections/");
+    expect(retiredProductRedirect("walnut-scrub-hair-scalp-pre-wash-treatment")).toBeNull();
   });
 
   it("drops retired Shopify edges from catalogue lists", () => {
