@@ -8,14 +8,17 @@ import {
 describe("retired products", () => {
   it("treats the live Pure Walnut Scrub product as active", () => {
     expect(isRetiredProductHandle("walnut-scrub-hair-scalp-pre-wash-treatment")).toBe(false);
-    expect(RETIRED_PRODUCT_HANDLES.size).toBe(0);
+    expect(isRetiredProductHandle("christmas-packs")).toBe(true);
+    expect(RETIRED_PRODUCT_HANDLES.size).toBe(9);
   });
 
-  it("keeps live Shopify edges when no handles are retired", () => {
+  it("drops retired Shopify edges from catalogue lists", () => {
     expect(
       excludeRetiredProductEdges([
         { node: { handle: "juuce-deep-cleanse-shampoo" } },
         { node: { handle: "walnut-scrub-hair-scalp-pre-wash-treatment" } },
+        { node: { handle: "christmas-packs" } },
+        { node: { handle: "juuce-smooth-protect-duo" } },
       ]),
     ).toEqual([
       { node: { handle: "juuce-deep-cleanse-shampoo" } },

@@ -6,7 +6,7 @@
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
     <loc>https://hairpinns.com/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -18,25 +18,25 @@
   </url>
   <url>
     <loc>https://hairpinns.com/about/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hairpinns.com/booking/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://hairpinns.com/contact/</loc>
-    <lastmod>2026-09-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hairpinns.com/collections/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -102,7 +102,7 @@
   </url>
   <url>
     <loc>https://hairpinns.com/areas/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -2156,20 +2156,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://hairpinns.com/products/pure-finest-volumizing-powder/</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Pure-112.jpg?v=1746878085</image:loc>
-      <image:title>Pure Finest Volumizing Powder</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/PureFinestVolumisingPowder.webp?v=1746878085</image:loc>
-      <image:title>Pure Finest Volumizing Powder</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://hairpinns.com/products/poppet-locks-little-plaited-piggy-tails/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -2376,80 +2362,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://hairpinns.com/products/glow-go-tote/</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/CF286AE2-DF5C-4F6F-9A90-AFC3A1F2CB23.webp?v=1754533319</image:loc>
-      <image:title>Glow &amp; Go - IV Beach Bag</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/9737E20F-4985-4591-83BF-26C23CE50816.webp?v=1754533319</image:loc>
-      <image:title>Glow &amp; Go - IV Beach Bag</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/54E1D7E9-2E4A-4A54-AF8A-4C573F09530C.webp?v=1754533205</image:loc>
-      <image:title>Glow &amp; Go - IV Beach Bag</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/DD9488AB-BA86-410D-AE45-EDC81C055CBB.webp?v=1754533205</image:loc>
-      <image:title>Glow &amp; Go - IV Beach Bag</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://hairpinns.com/products/christmas-packs/</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/45EBC6C3-3B1C-423A-BD95-B575FC219C9C.png?v=1789202375</image:loc>
-      <image:title>Juuce Christmas Trio Packs 2026</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/49BC4075-E498-42AE-9CC5-969D95151E49.png?v=1789202375</image:loc>
-      <image:title>Juuce Christmas Trio Packs 2026</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/BF54BBF0-0CB2-4FB1-A61F-F9D57D8B8BA0.png?v=1789202375</image:loc>
-      <image:title>Juuce Christmas Trio Packs 2026</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/5734CD45-B4D2-44C7-BA27-F2B32ABF517E.png?v=1789202375</image:loc>
-      <image:title>Juuce Christmas Trio Packs 2026</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/C9FB7C7F-B5FC-4C46-9DA8-E8F1647B485A.png?v=1789202375</image:loc>
-      <image:title>Juuce Christmas Trio Packs 2026</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://hairpinns.com/products/pure-christmas-packs-2025/</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/10EE8B0A-AD29-4BE5-821B-4DA3EE5E83F3.png?v=1789161863</image:loc>
-      <image:title>Pure Christmas Packs</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/B299EFEA-8DA0-4FCE-87E8-6A4B4AD9ECEE.png?v=1789202218</image:loc>
-      <image:title>Pure Christmas Packs</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/F1B5789F-4342-4E38-A7EA-F243E36186DC.png?v=1789202218</image:loc>
-      <image:title>Pure Christmas Packs</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/374C15E2-AC83-4D40-A7F3-4A78B19336B3.png?v=1789202218</image:loc>
-      <image:title>Pure Christmas Packs</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/27048333-15E3-4193-9A22-62AF244F89EB.png?v=1789202218</image:loc>
-      <image:title>Pure Christmas Packs</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://hairpinns.com/products/christmas-reusable-ponytails/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -2486,16 +2398,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://hairpinns.com/products/goodbye-frizz-quad/</loc>
-    <lastmod>2026-11-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/IMG-9966.png?v=1795492329</image:loc>
-      <image:title>Goodbye Frizz Quad</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://hairpinns.com/products/pure-volumizing-spray/</loc>
     <lastmod>2026-11-23</lastmod>
     <changefreq>weekly</changefreq>
@@ -2503,38 +2405,6 @@
     <image:image>
       <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/DA3D1C4E-7FC2-4FB1-A4D7-F41DCCC3AD8F.jpg?v=1773527271</image:loc>
       <image:title>Pure Volumizing Spray</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://hairpinns.com/products/mother-s-day-pamper-pack/</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/1FB984E5-CDC3-4326-A645-C1F8B79F57FE.jpg?v=1746873506</image:loc>
-      <image:title>Mini Pamper Pack</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/C80F9DAC-B383-4AD6-AD5D-127E0CB8632E.jpg?v=1746739385</image:loc>
-      <image:title>Mini Pamper Pack</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/WhatsApp_Image_2025-05-17_at_20.07.11.jpg?v=1747537693</image:loc>
-      <image:title>Mini Pamper Pack</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://hairpinns.com/products/juuce-duo-gift-packs/</loc>
-    <lastmod>2026-11-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/12252D49-604F-4C1A-98DA-C1AD2B88A01F.png?v=1788992789</image:loc>
-      <image:title>Juuce Duo Gift Packs</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/C6E099F5-5324-442D-B8FB-26E95E31673E.png?v=1788992850</image:loc>
-      <image:title>Juuce Duo Gift Packs</image:title>
     </image:image>
   </url>
   <url>
@@ -2656,32 +2526,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://hairpinns.com/products/colour-pop-lucky-dip-hair-accessory-bags/</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/AF861223-0835-4716-81A6-EAE9A6B350BA.png?v=1795492329</image:loc>
-      <image:title>Examples of Colour Pop lucky-dip hair accessory bags in pink, neutral, yellow, green and black colour themes.</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/B5677D05-E2DB-428F-B82B-1E7C2C47C391.png?v=1790763552</image:loc>
-      <image:title>Green-themed Colour Pop lucky-dip bag with an example mix of hair ties, clips and bows.</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/7079862E-ECE8-49F8-AE7B-1DBF228CD63C.png?v=1790763553</image:loc>
-      <image:title>Pink-themed Colour Pop lucky-dip bag with an example mix of combs, clips, scrunchies and hair ties.</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/D0B939CF-8D76-4978-B897-434E05F2C8B3.png?v=1790763553</image:loc>
-      <image:title>Orange-themed Colour Pop lucky-dip bag with an example mix of combs, a brush and hair accessories.</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/5973E4C9-75D8-44C5-BA9D-8F2D0EE54F40.png?v=1790763553</image:loc>
-      <image:title>Yellow-themed Colour Pop lucky-dip bag with an example mix of bows, clips, scrunchies and hair ties.</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://hairpinns.com/products/hair-tie-surprise-stacks/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -2745,16 +2589,6 @@
     <image:image>
       <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/20883.jpg?v=1794968199</image:loc>
       <image:title>Brushworx Mystique Round Brush</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://hairpinns.com/products/juuce-smooth-protect-duo/</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://cdn.shopify.com/s/files/1/0691/6079/6341/files/0FB935E6-5C6D-4BD5-BE0C-02C53842EC82.png?v=1795118361</image:loc>
-      <image:title>Juuce Smooth &amp; Protect Duo</image:title>
     </image:image>
   </url>
   <url>
@@ -3231,7 +3065,7 @@
   </url>
   <url>
     <loc>https://hairpinns.com/blog/christmas-hair-gifts-2026/</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -3345,73 +3179,73 @@
   </url>
   <url>
     <loc>https://hairpinns.com/shipping-to/sydney/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hairpinns.com/shipping-to/melbourne/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hairpinns.com/shipping-to/brisbane/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hairpinns.com/shipping-to/perth/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hairpinns.com/shipping-to/adelaide/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hairpinns.com/shipping-to/hobart/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hairpinns.com/shipping-to/darwin/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hairpinns.com/shipping-to/canberra/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hairpinns.com/shipping-to/gold-coast/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hairpinns.com/shipping-to/newcastle/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hairpinns.com/shipping-to/wollongong/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hairpinns.com/shipping-to/geelong/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

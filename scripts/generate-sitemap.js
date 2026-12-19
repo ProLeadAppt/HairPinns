@@ -28,6 +28,7 @@ import {
   CHRISTMAS_PRODUCTS,
   isPublicCollectionHandle,
   PUBLIC_COLLECTION_HANDLES,
+  REQUIRED_CATALOGUE_PRODUCTS,
 } from '../src/config/commerceNavigation.data.js';
 import {
   assertCommittedCatalogue,
@@ -73,10 +74,32 @@ const BASE = 'https://hairpinns.com';
 
 function canonicalSiteUrl(value) {
   const parsed = new URL(value, `${BASE}/`);
+  parsed.search = '';
+  parsed.hash = '';
   const lastSegment = parsed.pathname.split('/').filter(Boolean).at(-1) || '';
   const isStaticFile = /\.[a-z0-9]{2,8}$/i.test(lastSegment);
   if (!isStaticFile && !parsed.pathname.endsWith('/')) parsed.pathname += '/';
   return parsed.toString();
+}
+
+function catalogueProductHandles(products) {
+  return new Set(products.map((product) => product.handle));
+}
+
+function assertRequiredCatalogueProducts(products, scope) {
+  const handles = catalogueProductHandles(products);
+  const missingRequired = REQUIRED_CATALOGUE_PRODUCTS
+    .map((product) => product.handle)
+    .filter((handle) => !handles.has(handle));
+  if (missingRequired.length > 0) {
+    throw new Error(`[${scope}] Required catalogue products are missing: ${missingRequired.join(', ')}`);
+  }
+  const missingChristmasProducts = CHRISTMAS_PRODUCTS
+    .map((product) => product.handle)
+    .filter((handle) => !handles.has(handle));
+  if (missingChristmasProducts.length > 0) {
+    console.warn(`[${scope}] Seasonal Christmas packs are missing: ${missingChristmasProducts.join(', ')}`);
+  }
 }
 
 function url(loc, changefreq = 'weekly', priority = 0.8, lastmod, images = []) {
@@ -123,12 +146,7 @@ async function getShopifyProducts() {
   if (!readStorefrontToken()) {
     const products = committedCatalogue().products.filter((product) => !isRetiredProductHandle(product.handle));
     if (products.length === 0) throw new Error('[sitemap] Shopify returned no products; refusing an incomplete sitemap');
-    const missingChristmasProducts = CHRISTMAS_PRODUCTS
-      .map((product) => product.handle)
-      .filter((handle) => !products.some((product) => product.handle === handle));
-    if (missingChristmasProducts.length > 0) {
-      throw new Error(`[sitemap] Required Christmas products are missing: ${missingChristmasProducts.join(', ')}`);
-    }
+    assertRequiredCatalogueProducts(products, 'sitemap');
     return products;
   }
 
@@ -175,12 +193,7 @@ async function getShopifyProducts() {
   });
   const indexableProducts = products.filter((p) => !isRetiredProductHandle(p.handle));
   if (indexableProducts.length === 0) throw new Error('[sitemap] Shopify returned no products; refusing an incomplete sitemap');
-  const missingChristmasProducts = CHRISTMAS_PRODUCTS
-    .map((product) => product.handle)
-    .filter((handle) => !indexableProducts.some((product) => product.handle === handle));
-  if (missingChristmasProducts.length > 0) {
-    throw new Error(`[sitemap] Required Christmas products are missing: ${missingChristmasProducts.join(', ')}`);
-  }
+  assertRequiredCatalogueProducts(indexableProducts, 'sitemap');
   const uncategorised = productsMissingPublicCollection(indexableProducts, isPublicCollectionHandle);
   const uncategorisedPath = resolve(root, 'src/data/uncategorisedProducts.generated.js');
   writeFileSync(uncategorisedPath, renderUncategorisedProductsModule(uncategorised), 'utf8');
@@ -317,7 +330,7 @@ async function main() {
     urls.push(url(`${BASE}/collections/${handle}`, 'weekly', 0.8, updatedAt));
   });
 
-  // Products from Shopify — fetch handles + images so each <url> in the
+  // Products from Shopify: fetch handles + images so each <url> in the
   // sitemap can carry up to 5 <image:image> entries. Google Image search
   // reads these for product photo indexing.
   const productEntries = await getShopifyProducts();
@@ -341,7 +354,7 @@ async function main() {
     urls.push(url(`${BASE}/areas/${slug}`, 'monthly', 0.7, locMod));
   });
 
-  // /near/<slug> routes are deprecated — they 301 to /areas/<slug>-<postcode>
+  // /near/<slug> routes are deprecated: they 301 to /areas/<slug>-<postcode>
   // via netlify.toml. The route still renders locally so the suburbPages.ts
   // data is preserved for future migration, but we no longer surface these
   // URLs to crawlers.
@@ -368,7 +381,7 @@ async function main() {
   shopifyBlogArticles.filter(({ handle }) => !existingBlogSlugs.has(handle) && isIndexableRoute(`/blog/${handle}`))
     .forEach(({ handle, publishedAt }) => urls.push(url(`${BASE}/blog/${handle}`, 'monthly', 0.6, publishedAt)));
 
-  // State-by-state shipping landing pages — one per AU state/territory.
+  // State-by-state shipping landing pages, one per AU state/territory.
   // Source of truth: src/data/shippingStates.ts. High priority because
   // these are the entry points for "hair products delivered to <state>"
   // intent across the whole AU market.
@@ -380,7 +393,7 @@ async function main() {
     urls.push(url(`${BASE}/shipping-to/${slug}`, 'monthly', 0.8, stateMod));
   });
 
-  // City-level shipping landing pages — capital cities + major regional
+  // City-level shipping landing pages: capital cities + major regional
   // hubs. Higher priority than state pages (0.85) because city slugs
   // capture higher-intent queries like "QIQI delivery Melbourne". Same
   // /shipping-to/ route, lookup in the page component resolves cities first.

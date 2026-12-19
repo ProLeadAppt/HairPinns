@@ -203,7 +203,7 @@ assert.doesNotMatch(sitemapGenerator, /urls\.push\(url\(`\$\{BASE\}\/(?:llms|llm
 assert.match(sitemapGenerator, /canonicalSiteUrl/, 'Sitemap URLs must use the canonical trailing-slash helper');
 
 const seoHead = await readFile(path.join(ROOT, 'src/components/SEOHead.tsx'), 'utf8');
-assert.match(seoHead, /canonicalSiteUrl/, 'SEOHead must normalize canonical and Open Graph URLs');
+assert.match(seoHead, /canonicalPageUrl/, 'SEOHead must normalize canonical and Open Graph URLs');
 assert.match(seoHead, /canonicalizeSchemaUrls/, 'SEOHead must normalize same-site schema URLs');
 
 const prerender = await readFile(path.join(ROOT, 'scripts/prerender.mjs'), 'utf8');
@@ -219,7 +219,8 @@ assert.match(prerender, /throw new Error\(`Prerender failed/, 'Any missing prere
 const routeCollector = await readFile(path.join(ROOT, 'scripts/collect-prerender-routes.js'), 'utf8');
 assert.doesNotMatch(routeCollector, /collectionHandles = \['juuce', 'qiqi', 'pure'/, 'Stale collection fallbacks must not be prerendered');
 assert.match(routeCollector, /PUBLIC_COLLECTION_HANDLES[\s\S]*missingRequiredCollections/, 'Current customer-facing Shopify collection handles must be guarded from the shared taxonomy');
-assert.match(routeCollector, /CHRISTMAS_PRODUCTS[\s\S]*missingChristmasProducts/, 'Current Christmas product handles must be required before publishing routes');
+assert.match(routeCollector, /REQUIRED_CATALOGUE_PRODUCTS[\s\S]*missingRequiredProducts/, 'Required catalogue product handles must be guarded before publishing routes');
+assert.match(routeCollector, /CHRISTMAS_PRODUCTS[\s\S]*missingChristmasProducts[\s\S]*Seasonal Christmas packs are missing/, 'Missing seasonal Christmas packs must warn without failing the build');
 assert.doesNotMatch(routeCollector, /available_for_sale:true/, 'Sold-out Shopify products must remain routable');
 
 const sitemapXml = await readFile(path.join(ROOT, 'public/sitemap.xml'), 'utf8');

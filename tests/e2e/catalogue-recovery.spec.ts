@@ -34,8 +34,8 @@ test('shop hub provides three simple paths and direct Christmas links', async ({
   await expect(brandTab).toHaveAttribute('aria-selected', 'true');
 
   const seasonal = page.getByRole('region', { name: 'Christmas packs are sold out.' });
-  await expect(seasonal.getByRole('link', { name: /Juuce Christmas Packs/ })).toHaveAttribute('href', '/products/christmas-packs');
-  await expect(seasonal.getByRole('link', { name: /Pure Christmas Packs/ })).toHaveAttribute('href', '/products/pure-christmas-packs-2025');
+  await expect(seasonal.getByRole('link', { name: /Juuce Christmas Packs/ })).toHaveAttribute('href', '/collections/haircare-bundles-gift-sets/');
+  await expect(seasonal.getByRole('link', { name: /Pure Christmas Packs/ })).toHaveAttribute('href', '/collections/haircare-bundles-gift-sets/');
   await expect(seasonal.getByRole('link', { name: /Juuce Christmas Packs/ })).toContainText('Sold out');
   await expect(seasonal.getByRole('link', { name: /Pure Christmas Packs/ })).toContainText('Sold out');
   await expect(seasonal.getByRole('link', { name: /Wet Brushes/ })).toHaveAttribute('href', '/collections/wet-brush-detanglers');

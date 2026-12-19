@@ -1,4 +1,14 @@
-export const RETIRED_PRODUCT_HANDLES = new Set([]);
+export const RETIRED_PRODUCT_HANDLES = new Set([
+  'christmas-packs',
+  'pure-christmas-packs-2025',
+  'pure-finest-volumizing-powder',
+  'glow-go-tote',
+  'goodbye-frizz-quad',
+  'mother-s-day-pamper-pack',
+  'juuce-duo-gift-packs',
+  'colour-pop-lucky-dip-hair-accessory-bags',
+  'juuce-smooth-protect-duo',
+]);
 
 export const isRetiredProductHandle = (handle) => RETIRED_PRODUCT_HANDLES.has(handle);
 

@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useMemo } from "react";
-import { SITE_URL, canonicalSiteUrl } from "@/config/businessConfig";
+import { SITE_URL, canonicalPageUrl, canonicalSiteUrl } from "@/config/businessConfig";
 import { ENTITY_REGISTRY } from "@/config/entityRegistry";
 import { buildSchemaGraph } from "@/lib/schema";
 import { buildMetaDescription, buildMetaTitle } from "@/lib/metadata";
@@ -83,7 +83,7 @@ export const SEOHead = ({
   articleModifiedTime,
 }: SEOHeadProps) => {
   // Normalise inputs to absolute URLs
-  const cleanCanonical = canonicalSiteUrl(canonical);
+  const cleanCanonical = canonicalPageUrl(canonical);
   const cleanOgImage = ogImage.startsWith("http")
     ? ogImage
     : `https://hairpinns.com${ogImage}`;

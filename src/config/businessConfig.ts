@@ -21,6 +21,16 @@ export const canonicalSiteUrl = (value: string = SITE_URL): string => {
   return parsed.toString();
 };
 
+/** Canonical page URL with variant, UTM and click-id query strings removed. */
+export const canonicalPageUrl = (value: string = SITE_URL): string => {
+  const parsed = new URL(canonicalSiteUrl(value));
+  if (parsed.origin === SITE_URL) {
+    parsed.search = "";
+    parsed.hash = "";
+  }
+  return parsed.toString();
+};
+
 /**
  * Backward-compatible NAP projection. New fact ownership belongs in
  * entityRegistry.ts; this object exists so callers can migrate without a

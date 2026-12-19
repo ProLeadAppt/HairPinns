@@ -12,7 +12,8 @@ export default function productVariant(request, context) {
   }
   url.pathname = target;
   url.search = '';
-  // Same-site rewrite retains the visitor's variant and marketing URL.
+  // Same-site rewrite keeps the visitor URL, including variant and marketing params.
+  // Canonical tags on the rewritten document stay on the clean product URL.
   return url;
 }
 
