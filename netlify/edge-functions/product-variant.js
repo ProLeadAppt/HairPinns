@@ -47,4 +47,4 @@ async function newlyPublishedProduct(request, context, handle) {
 
 // Netlify's manifest validator does not accept HEAD in its method enum.
 // The handler gates GET/HEAD itself and leaves every other method untouched.
-export const config = { path: '/products/*' };
+export const config = { path: '/products/*', onError: 'bypass' };
