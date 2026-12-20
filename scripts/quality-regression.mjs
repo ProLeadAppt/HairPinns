@@ -90,7 +90,8 @@ assert.match(sulfateFreeGuideSource, /aromaganic-pmint-hair-scalp-renewal-shampo
 assert.doesNotMatch(truthSchemaSource, /reviewCount:\s*["']762["']/);
 assert.doesNotMatch(truthSchemaSource, /reviews\.slice\(/);
 assert.doesNotMatch(truthSchemaSource, /\baggregateRating\s*:/);
-assert.doesNotMatch(homepageSource, /generateFAQPageSchema|generateHowToSchema|googleReviews|PT2M|762\s+five-star/i);
+assert.match(homepageSource, /generateFAQPageSchema\(homeFaqs\)/, 'Homepage FAQ schema must use the visible homepage FAQ source');
+assert.doesNotMatch(homepageSource, /generateHowToSchema|googleReviews|PT2M|762\s+five-star/i);
 assert.doesNotMatch(reviewsPageSource, /4\.9\s+stars|53\+\s+verified|googleReviews/i);
 const reviewFlowSource = [reviewsPageSource, reviewFeedbackSource, reviewGoogleSource, reviewChoicesSource].join('\n');
 assert.doesNotMatch(reviewFlowSource, /rating\s*(?:<=|>=|<|>)\s*[1-5]/, 'Review visibility must never branch on a rating threshold');
@@ -595,15 +596,16 @@ assert.match(homeSource, /isVisible \? "" : "min-h-px"/, 'Deferred sections need
 assert.doesNotMatch(homeSource, /"@type":\s*"VideoObject"/, 'Homepage schema must not advertise a video that is no longer embedded');
 assert.doesNotMatch(homeSource, /<DeferredSection className="reveal" fallback=\{null\}>\s*<Suspense fallback=\{null\}>\s*<JenaPromise/, 'Deferred founder proof must not depend on a reveal observer that ran before it mounted');
 assert.doesNotMatch(homeSource, /<SectionNumber index="04"|<DeferredSection className="reveal py-12 bg-muted\/30"/, 'Advice desk must not retain a duplicate divider or reveal-dependent wrapper');
-for (const component of ['ShopByConcern', 'BestSellers', 'JenaPromise', 'BlogTrio', 'BookingBanner']) {
+for (const component of ['ShopByConcern', 'BestSellers', 'JenaPromise', 'BlogTrio', 'BookingBanner', 'HomeFaq']) {
   assert.match(homeSource, new RegExp(`<${component}\\s*\\/>`), `Product-first homepage is missing ${component}`);
 }
 assert.ok(
   homeSource.indexOf('<ShopByConcern />') < homeSource.indexOf('<BestSellers />') &&
   homeSource.indexOf('<BestSellers />') < homeSource.indexOf('<JenaPromise />') &&
   homeSource.indexOf('<JenaPromise />') < homeSource.indexOf('<BlogTrio />') &&
-  homeSource.indexOf('<BlogTrio />') < homeSource.indexOf('<BookingBanner />'),
-  'Homepage must route product discovery before founder credibility and salon booking',
+  homeSource.indexOf('<BlogTrio />') < homeSource.indexOf('<BookingBanner />') &&
+  homeSource.indexOf('<BookingBanner />') < homeSource.indexOf('<HomeFaq />'),
+  'Homepage must route product discovery before founder credibility, salon booking, and the closing FAQ',
 );
 assert.doesNotMatch(homeSource, /<BeforeAfterShowcase\s*\/>|<ReviewsShowcase\s*\/>/, 'Salon-heavy showcases must not displace product discovery on the homepage');
 

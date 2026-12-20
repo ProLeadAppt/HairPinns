@@ -286,6 +286,11 @@ async function main() {
   const areasIdxMod = gitLastMod('src/pages/AreasIndex.tsx');
   const faqMod = gitLastMod('src/pages/FAQ.tsx');
   const glossaryMod = gitLastMod('src/pages/Glossary.tsx');
+  const sitemapMod = gitLastMod('src/pages/Sitemap.tsx');
+  const shippingPolicyMod = gitLastMod('src/pages/Shipping.tsx');
+  const returnsPolicyMod = gitLastMod('src/pages/Returns.tsx');
+  const privacyMod = gitLastMod('src/pages/Privacy.tsx');
+  const termsMod = gitLastMod('src/pages/Terms.tsx');
 
   // Core pages
   urls.push(url(BASE, 'weekly', 1.0, idxMod));
@@ -310,7 +315,7 @@ async function main() {
   });
 
   urls.push(url(`${BASE}/areas`, 'monthly', 0.9, areasIdxMod));
-  urls.push(url(`${BASE}/sitemap`, 'monthly', 0.5));
+  urls.push(url(`${BASE}/sitemap`, 'monthly', 0.5, sitemapMod));
   urls.push(url(`${BASE}/faq`, 'monthly', 0.8, faqMod));
   urls.push(url(`${BASE}/glossary`, 'monthly', 0.8, glossaryMod));
 
@@ -406,10 +411,10 @@ async function main() {
   });
 
   // Policy pages
-  urls.push(url(`${BASE}/policies/shipping`, 'monthly', 0.4));
-  urls.push(url(`${BASE}/policies/returns`, 'monthly', 0.4));
-  urls.push(url(`${BASE}/privacy`, 'yearly', 0.3));
-  urls.push(url(`${BASE}/terms`, 'yearly', 0.3));
+  urls.push(url(`${BASE}/policies/shipping`, 'monthly', 0.4, shippingPolicyMod));
+  urls.push(url(`${BASE}/policies/returns`, 'monthly', 0.4, returnsPolicyMod));
+  urls.push(url(`${BASE}/privacy`, 'yearly', 0.3, privacyMod));
+  urls.push(url(`${BASE}/terms`, 'yearly', 0.3, termsMod));
 
 
   // Generate XML. Includes the Google image extension namespace so each

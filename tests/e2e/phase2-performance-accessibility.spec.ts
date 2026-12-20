@@ -319,8 +319,10 @@ test('shared business claims and schemas stay truthful', async ({ page }) => {
     expect(serialized).not.toContain('"totalTime":"PT2M"');
 
     if (route === '/') {
-      expect(serialized).not.toContain('"@type":"FAQPage"');
+      expect(serialized).toContain('"@type":"FAQPage"');
       expect(serialized).not.toContain('"@type":"HowTo"');
+      await expect(page.locator('[data-home-faq]')).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Straight answers before you visit or order.' })).toBeVisible();
       await expect(page.getByText(/762\+? reviews/i)).toHaveCount(0);
       await expect(page.getByText('unopened products', { exact: true })).toBeVisible();
     }
@@ -1162,8 +1164,8 @@ test('after-hours product detail keeps the Fold purchase path truthful and unobs
   await expect(page.getByText('762+ five-star reviews')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Calculate Shipping' })).toHaveCount(0);
   await expect(page.getByText(/Estimated delivery:/)).toHaveCount(0);
-  await expect(core.getByText('$9.95 · 3–5 business days')).toBeVisible();
-  await expect(core.getByText('$14.95 · 1–2 business days')).toBeVisible();
+  await expect(core.getByText('$9.95 · See destination estimates')).toBeVisible();
+  await expect(core.getByText('$14.95 · Timing varies by destination')).toBeVisible();
   await expect(core.getByText('Orders $150+')).toBeVisible();
   await expect(core.getByRole('link', { name: 'Read shipping policy' })).toHaveAttribute('href', '/policies/shipping');
 

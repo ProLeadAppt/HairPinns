@@ -4,6 +4,7 @@ import HeroHome from "@/components/home/HeroHome";
 import HeroSocialProofBar from "@/components/home/HeroSocialProofBar";
 import PromotionFeature from "@/components/home/PromotionFeature";
 import SeasonalShopEdit from "@/components/home/SeasonalShopEdit";
+import HomeFaq from "@/components/home/HomeFaq";
 
 import useScrollReveal from "@/hooks/useScrollReveal";
 import SEOHead from "@/components/SEOHead";
@@ -27,11 +28,13 @@ import {
   generateAuthorSchema,
   generateWebSiteSchema,
   generateBlogItemListSchema,
+  generateFAQPageSchema,
 } from "@/lib/schema";
 import { BUSINESS_NAP } from "@/config/businessConfig";
 import DraftReviewNotice from "@/components/blog/DraftReviewNotice";
 import { DECEMBER_DRAFT_ITEMS } from "@/content/decemberStockDraft";
 import { homeFeaturedGuides } from "@/data/homeFeaturedGuides";
+import { homeFaqs } from "@/data/homeFaqs";
 import { getOGImage } from "@/lib/sitemap";
 
 const isPrerenderOrHeadless = () => {
@@ -133,6 +136,7 @@ const Index = () => {
       url: `/blog/${post.slug}`,
     }))
   );
+  const faqSchema = generateFAQPageSchema(homeFaqs);
 
 
   const schemas = useMemo(
@@ -145,6 +149,7 @@ const Index = () => {
       webPageSchema,
       authorSchema,
       popularGuidesSchema,
+      faqSchema,
     ],
     [
       webSiteSchema,
@@ -155,6 +160,7 @@ const Index = () => {
       webPageSchema,
       authorSchema,
       popularGuidesSchema,
+      faqSchema,
     ]
   );
 
@@ -238,6 +244,9 @@ const Index = () => {
             <BookingBanner />
           </Suspense>
         </DeferredSection>
+
+        {/* 8. Visible homepage FAQ, same source as FAQPage schema */}
+        <HomeFaq />
 
       </main>
       <DeferredSection fallback={null}>
