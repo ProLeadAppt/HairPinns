@@ -25,7 +25,7 @@ const standards = [
 const JenaPromise = () => {
   return (
     <section
-      className="content-visibility-auto overflow-hidden bg-[hsl(var(--hp-lavender))] py-16 text-[hsl(var(--hp-ink))] sm:py-20 lg:py-28"
+      className="content-visibility-auto overflow-hidden bg-[hsl(var(--hp-lavender))] py-16 text-[hsl(var(--hp-ink))] sm:py-20 lg:py-28 [contain-intrinsic-size:auto_72rem]"
       aria-labelledby="jena-proof-title"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
