@@ -34,7 +34,7 @@ const ShopByConcern = () => {
             className="group block h-full overflow-hidden border-t border-[hsl(var(--after-hours-plum)/0.24)] bg-[hsl(var(--after-hours-paper))] pt-3 text-[hsl(var(--hp-ink))] transition-colors duration-200 hover:text-[hsl(var(--after-hours-copper))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--after-hours-copper))] focus-visible:ring-offset-4"
           >
             <div className="aspect-[4/3] overflow-hidden bg-muted">
-              <picture>
+              <picture className="block h-full w-full">
                 <source
                   type="image/webp"
                   srcSet={imagesEnabled ? `${shopifyImageWebp(concern.image, 480)} 480w, ${shopifyImageWebp(concern.image, 720)} 720w` : undefined}

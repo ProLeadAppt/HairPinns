@@ -84,8 +84,9 @@ const BestSellers = () => {
             {Array.from({ length: 6 }, (_, index) => (
               <div key={index}>
                 <div className="aspect-square animate-pulse bg-[hsl(var(--after-hours-cream))]" />
-                <div className="mt-4 h-4 w-3/4 animate-pulse bg-[hsl(var(--after-hours-plum)/0.12)]" />
-                <div className="mt-3 h-3 w-1/3 animate-pulse bg-[hsl(var(--after-hours-plum)/0.08)]" />
+                <div className="mt-4 h-5 w-3/4 animate-pulse bg-[hsl(var(--after-hours-plum)/0.12)]" />
+                <div className="mt-3 h-4 w-1/3 animate-pulse bg-[hsl(var(--after-hours-plum)/0.08)]" />
+                <div className="mt-4 min-h-11 w-full animate-pulse bg-[hsl(var(--after-hours-plum)/0.1)]" />
               </div>
             ))}
           </div>
