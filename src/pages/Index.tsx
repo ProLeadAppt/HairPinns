@@ -117,7 +117,7 @@ const DeferredSection = ({
   return (
     <div
       ref={ref}
-      className={`${isVisible ? "" : "min-h-px"} ${reserveClassName} ${className}`.trim()}
+      className={`${isVisible ? "" : reserveClassName || "min-h-px"} ${className}`.trim()}
     >
       {isVisible ? children : fallback}
     </div>

@@ -592,7 +592,8 @@ assert.match(searchResultsSource, /productError && articles\.length === 0[\s\S]*
 assert.doesNotMatch(searchResultsSource, /generateFAQPageSchema|FAQPage|Where can I buy|Does Hair Pinns ship|rounded-lg|hover:-translate|hover:shadow-lg|object-cover group-hover/, 'Search must not restore fabricated dynamic FAQ schema or generic hover-card styling');
 
 const homeSource = await readFile(path.join(ROOT, 'src/pages/Index.tsx'), 'utf8');
-assert.match(homeSource, /isVisible \? "" : "min-h-px"/, 'Deferred sections need a physical sentinel so WebKit cannot skip lazy mounting');
+assert.match(homeSource, /reserveClassName \|\| "min-h-px"/, 'Deferred sections need a physical sentinel so WebKit cannot skip lazy mounting');
+assert.match(homeSource, /reserveClassName="min-h-\[/, 'Deferred homepage sections must reserve layout height before they mount');
 assert.doesNotMatch(homeSource, /"@type":\s*"VideoObject"/, 'Homepage schema must not advertise a video that is no longer embedded');
 assert.doesNotMatch(homeSource, /<DeferredSection className="reveal" fallback=\{null\}>\s*<Suspense fallback=\{null\}>\s*<JenaPromise/, 'Deferred founder proof must not depend on a reveal observer that ran before it mounted');
 assert.doesNotMatch(homeSource, /<SectionNumber index="04"|<DeferredSection className="reveal py-12 bg-muted\/30"/, 'Advice desk must not retain a duplicate divider or reveal-dependent wrapper');
