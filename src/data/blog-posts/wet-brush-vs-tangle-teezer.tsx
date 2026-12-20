@@ -3,6 +3,7 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
   "slug": "wet-brush-vs-tangle-teezer",
   "title": "Wet Brush vs Tangle Teezer: Which Detangler Suits Your Hair?",
+  "seoTitle": "Wet Brush vs Tangle Teezer | Hair Pinns",
   "excerpt": "Compare Wet Brush Original Detangler and Tangle Teezer Ultimate Detangler by hair routine, brush design and current product options.",
   "category": "Products",
   "date": "April 19, 2026",

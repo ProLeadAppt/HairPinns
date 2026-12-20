@@ -3,6 +3,7 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "keratin-vs-brazilian-blowout-vs-straight-up",
     title: "Keratin vs Brazilian Blowout vs Straight Up: Which One?",
+    seoTitle: "Keratin, Blowout or Straight Up? | Hair Pinns",
     excerpt: "The three main smoothing treatments explained, true keratin, Brazilian blowout, and amino-acid Straight Up Smoothing. Which fits your hair and budget?",
     category: "Treatments",
     date: "April 19, 2026",

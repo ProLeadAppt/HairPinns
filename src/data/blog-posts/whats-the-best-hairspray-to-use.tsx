@@ -3,6 +3,8 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "whats-the-best-hairspray-to-use",
     title: "What's the Best Hairspray to Use?",
+    seoTitle: "What's the Best Hairspray to Use? | Hair Pinns",
+    metaDescription: "Which hairspray should you use? Hair Pinns uses three: Juuce Stuck Up for strong hold, Pure Halo for flexible hold, and a clay spray for volume.",
     excerpt: "The 3 Types of Hair Spray We Love at Hair Pinns - delivering results without compromising hair health.",
     category: "Products",
     date: "July 13, 2025",
@@ -47,7 +49,7 @@ const post = {
       faqSection: [
         {
           question: "What's the best hairspray to use?",
-          answer: "A flexible-hold, humidity-resistant aerosol with a fine mist. Jena's pick is Goldwell Dual Senses, it brushes out cleanly, doesn't flake, and holds through Sydney humidity.",
+          answer: "It depends on the style. For strong hold, Juuce Stuck Up. For soft everyday hold, Pure Halo Spray. For volume on fine hair, Pure Plumping Clay Spray.",
         },
         {
           question: "What's the difference between flexible and firm hold hairspray?",

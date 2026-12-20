@@ -12,5 +12,7 @@ describe("LocationPage review proof wiring", () => {
     expect(source).toContain("getLocationSeoTitle(locationData)");
     expect(source).toContain("getLocationHeading(locationData)");
     expect(source).toContain("excludeSlug={competingLocalBlogSlug(locationData.slug)}");
+    expect(source).toContain("data-location-aeo");
+    expect(source).toContain("supportingLocalGuide(locationData.slug)");
   });
 });
