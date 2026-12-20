@@ -18,8 +18,7 @@ export default function KidsGiftCollectionCard({ artwork }: { artwork?: Collecti
             <img
               src={shopifyImageWebp(artwork.url, 640)}
               srcSet={[320, 480, 640, 960].map((width) => `${shopifyImageWebp(artwork.url, width)} ${width}w`).join(", ")}
-              alt=""
-              aria-hidden="true"
+              alt="Hair care products for a kids gift selection at Hair Pinns"
               width="600"
               height="600"
               loading="lazy"

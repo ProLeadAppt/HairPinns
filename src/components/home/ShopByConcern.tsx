@@ -42,8 +42,7 @@ const ShopByConcern = () => {
                 />
                 <img
                   src={imagesEnabled ? shopifyImage(concern.image, 720) : undefined}
-                  alt=""
-                  aria-hidden="true"
+                  alt={`${concern.name} hair care at Hair Pinns`}
                   width="720"
                   height="540"
                   loading="lazy"
