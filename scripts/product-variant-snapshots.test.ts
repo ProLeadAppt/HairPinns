@@ -9,7 +9,8 @@ const manifest = { 'hair-pinns-gift-card': { '45178788085941': { amount: '250.0'
 const url = (query = '', handle = 'hair-pinns-gift-card') => new URL(`https://hairpinns.com/products/${handle}/${query}`);
 describe('variant snapshot routing', () => {
   it('handles HEAD in the function without an unsupported manifest enum', () => {
-    expect(config).toEqual({ path: '/products/*' });
+    expect(config).toEqual({ path: '/products/*', onError: 'bypass' });
+    expect(config.onError).toBe('bypass');
     const previous = generatedManifest['hair-pinns-gift-card'];
     generatedManifest['hair-pinns-gift-card'] = manifest['hair-pinns-gift-card'];
     try {
