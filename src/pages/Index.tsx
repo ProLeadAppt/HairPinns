@@ -135,7 +135,7 @@ const Index = () => {
 
   const webPageSchema = generateWebPageSchema({
     name: "Hair Pinns - Hair Care by Jena",
-    description: `Jena Pinn's one-on-one hair salon in Bangor, plus hair care shipped across Australia. Free shipping over $150. Book on Fresha or call ${BUSINESS_NAP.phone.display}.`,
+    description: `Bangor hairdresser and Sutherland Shire hair salon with Jena. One-on-one colour, blonding, smoothing and cuts. Book online or call ${BUSINESS_NAP.phone.display}.`,
     url: "https://hairpinns.com",
   });
 
@@ -177,8 +177,8 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background font-sans">
       <SEOHead
-        title="Hair Pinns | Hair Care by Jena | Free Shipping Over $150"
-        description={`Jena Pinn's one-on-one hair salon in Bangor, plus hair care shipped across Australia. Free shipping over $150. Book on Fresha or call ${BUSINESS_NAP.phone.display}.`}
+        title="Bangor Hairdresser | Sutherland Shire Salon | Hair Pinns"
+        description={`Bangor hairdresser and Sutherland Shire hair salon with Jena. One-on-one colour, blonding, smoothing and cuts. Book online or call ${BUSINESS_NAP.phone.display}.`}
         canonical="https://hairpinns.com"
         ogImage={getOGImage('default')}
         ogType="website"

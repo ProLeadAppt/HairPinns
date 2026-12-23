@@ -3,6 +3,8 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "when-do-i-use-a-leave-in-conditioner",
     title: "When Do I Use a Leave-In Conditioner? A Stylist's Honest Guide",
+    seoTitle: "When Do I Use a Leave-In Conditioner? | Hair Pinns",
+    metaDescription: "When should you use a leave-in conditioner? Apply it on damp hair after washing for slip, moisture and frizz control. A Bangor stylist's honest guide.",
     excerpt: "A stylist's honest guide to when you should use a leave-in conditioner, how often, and which one suits your hair type, plus the leave-in mistakes most people make.",
     category: "Education",
     date: "May 14, 2026",
