@@ -72,13 +72,16 @@ describe("local page claim policy", () => {
     }
 
     expect(locationPages["bangor-2234"].seoTitle).toBe(
-      "Hairdresser Bangor | One-on-One Salon | Hair Pinns",
+      "Bangor Hairdresser | One-on-One Salon | Hair Pinns",
     );
     expect(locationPages["bangor-2234"].metaDescription).toBe(
-      "Appointment-only hair salon in Bangor at 60 Goorgool Road. One-on-one colour, blonding, smoothing and cuts with Jena. Book online or call 0416 037 663.",
+      "Bangor hairdresser at 60 Goorgool Road. One-on-one colour, blonding, smoothing and cuts with Jena. Book online or call 0416 037 663.",
+    );
+    expect(locationPages["menai-2234"].seoTitle).toBe(
+      "Hairdresser Menai | Book in Bangor | Hair Pinns",
     );
     expect(locationPages["menai-2234"].metaDescription).toBe(
-      "Looking for a hairdresser near Menai? Visit Hair Pinns in Bangor, 5 mins away with free parking, for colour, blonding, smoothing and cuts with Jena.",
+      "Looking for a hairdresser in Menai? Visit Hair Pinns in nearby Bangor for colour, blonding, smoothing and cuts with Jena. Book online or call 0416 037 663.",
     );
     expect(locationPages["engadine-2233"].seoTitle).toBe(
       "Hairdresser Near Engadine 2233 | Hair Pinns",

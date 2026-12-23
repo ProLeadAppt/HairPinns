@@ -312,6 +312,7 @@ main#main-content:focus-visible {
   /* Content visibility for performance */
   .content-visibility-auto {
     content-visibility: auto;
+    contain-intrinsic-size: auto 72rem;
   }
   
   /* Responsive typography — h1-lg/h2-lg are the desktop sizes; mobile

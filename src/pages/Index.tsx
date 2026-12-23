@@ -5,6 +5,14 @@ import HeroSocialProofBar from "@/components/home/HeroSocialProofBar";
 import PromotionFeature from "@/components/home/PromotionFeature";
 import SeasonalShopEdit from "@/components/home/SeasonalShopEdit";
 import HomeFaq from "@/components/home/HomeFaq";
+import {
+  BestSellersSkeleton,
+  BlogTrioSkeleton,
+  BookingBannerSkeleton,
+  FooterSkeleton,
+  JenaPromiseSkeleton,
+  ShopByConcernSkeleton,
+} from "@/components/home/HomeSectionSkeletons";
 
 import useScrollReveal from "@/hooks/useScrollReveal";
 import SEOHead from "@/components/SEOHead";
@@ -46,11 +54,13 @@ const DeferredSection = ({
   children,
   fallback = null,
   className = "",
+  reserveClassName = "",
   rootMargin = "250px 0px",
 }: {
   children: React.ReactNode;
   fallback?: React.ReactNode;
   className?: string;
+  reserveClassName?: string;
   rootMargin?: string;
 }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -107,7 +117,7 @@ const DeferredSection = ({
   return (
     <div
       ref={ref}
-      className={`${isVisible ? "" : "min-h-px"} ${className}`.trim()}
+      className={`${isVisible ? "" : reserveClassName || "min-h-px"} ${className}`.trim()}
     >
       {isVisible ? children : fallback}
     </div>
@@ -125,7 +135,7 @@ const Index = () => {
 
   const webPageSchema = generateWebPageSchema({
     name: "Hair Pinns - Hair Care by Jena",
-    description: `Jena Pinn's one-on-one hair salon in Bangor, plus hair care shipped across Australia. Free shipping over $150. Book on Fresha or call ${BUSINESS_NAP.phone.display}.`,
+    description: `Bangor hairdresser and Sutherland Shire hair salon with Jena. One-on-one colour, blonding, smoothing and cuts. Book online or call ${BUSINESS_NAP.phone.display}.`,
     url: "https://hairpinns.com",
   });
 
@@ -167,8 +177,8 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background font-sans">
       <SEOHead
-        title="Hair Pinns | Hair Care by Jena | Free Shipping Over $150"
-        description={`Jena Pinn's one-on-one hair salon in Bangor, plus hair care shipped across Australia. Free shipping over $150. Book on Fresha or call ${BUSINESS_NAP.phone.display}.`}
+        title="Bangor Hairdresser | Sutherland Shire Salon | Hair Pinns"
+        description={`Bangor hairdresser and Sutherland Shire hair salon with Jena. One-on-one colour, blonding, smoothing and cuts. Book online or call ${BUSINESS_NAP.phone.display}.`}
         canonical="https://hairpinns.com"
         ogImage={getOGImage('default')}
         ogType="website"
@@ -193,9 +203,10 @@ const Index = () => {
         {/* 4. Shop by concern, fast intent routing before the product grid */}
         <DeferredSection
           rootMargin="0px"
-          fallback={<div className="h-24" aria-hidden="true" />}
+          reserveClassName="min-h-[62.0625rem] min-[390px]:min-h-[56.625rem] lg:min-h-[80.1875rem]"
+          fallback={<ShopByConcernSkeleton />}
         >
-          <Suspense fallback={null}>
+          <Suspense fallback={<ShopByConcernSkeleton />}>
             <ShopByConcern />
           </Suspense>
         </DeferredSection>
@@ -203,44 +214,40 @@ const Index = () => {
         {/* 4. Best Sellers, live Shopify inventory and quick add */}
         <DeferredSection
           className="reveal"
-          fallback={
-            <section
-              className="bg-[hsl(var(--after-hours-paper))] py-16 sm:py-20 lg:py-28"
-              aria-label="Loading Jena’s product shelf"
-            >
-              <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="border-t border-[hsl(var(--after-hours-plum)/0.18)] pt-6">
-                  <p className="mb-5 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--hp-ink)/0.76)]">
-                    02 / Jena’s shelf
-                  </p>
-                  <div className="h-12 w-3/4 max-w-xl animate-pulse bg-[hsl(var(--after-hours-plum)/0.1)]" />
-                </div>
-              </div>
-            </section>
-          }
+          reserveClassName="min-h-[90.8125rem] min-[390px]:min-h-[97.375rem] lg:min-h-[105.875rem]"
+          fallback={<BestSellersSkeleton />}
         >
-          <Suspense fallback={null}>
+          <Suspense fallback={<BestSellersSkeleton />}>
             <BestSellers />
           </Suspense>
         </DeferredSection>
 
         {/* 5. Product selection credibility */}
-        <DeferredSection fallback={null}>
-          <Suspense fallback={null}>
+        <DeferredSection
+          reserveClassName="min-h-[94.625rem] min-[390px]:min-h-[92.6875rem] lg:min-h-[71rem]"
+          fallback={<JenaPromiseSkeleton />}
+        >
+          <Suspense fallback={<JenaPromiseSkeleton />}>
             <JenaPromise />
           </Suspense>
         </DeferredSection>
 
         {/* 6. Product advice and education */}
-        <DeferredSection fallback={null}>
-          <Suspense fallback={null}>
+        <DeferredSection
+          reserveClassName="min-h-[96rem] min-[390px]:min-h-[91.5625rem] lg:min-h-[76.875rem]"
+          fallback={<BlogTrioSkeleton />}
+        >
+          <Suspense fallback={<BlogTrioSkeleton />}>
             <BlogTrio />
           </Suspense>
         </DeferredSection>
 
         {/* 7. Contained salon path, kept deliberately near the close */}
-        <DeferredSection fallback={null}>
-          <Suspense fallback={null}>
+        <DeferredSection
+          reserveClassName="min-h-[65.875rem] min-[390px]:min-h-[66.6875rem] lg:min-h-[62.5625rem]"
+          fallback={<BookingBannerSkeleton />}
+        >
+          <Suspense fallback={<BookingBannerSkeleton />}>
             <BookingBanner />
           </Suspense>
         </DeferredSection>
@@ -249,8 +256,11 @@ const Index = () => {
         <HomeFaq />
 
       </main>
-      <DeferredSection fallback={null}>
-        <Suspense fallback={null}>
+      <DeferredSection
+        reserveClassName="min-h-[141.875rem] min-[390px]:min-h-[136.0625rem] lg:min-h-[74.75rem]"
+        fallback={<FooterSkeleton />}
+      >
+        <Suspense fallback={<FooterSkeleton />}>
           <Footer />
         </Suspense>
       </DeferredSection>
