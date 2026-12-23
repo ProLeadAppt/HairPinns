@@ -19,7 +19,7 @@ const stringField = (source: string, field: string) => {
 
 const routeMetadata = () => {
   const routes: Array<{ route: string; title: string; description: string; suffix?: string }> = [
-    ["/", "Hair Pinns | Hair Care by Jena | Free Shipping Over $150", "Hair care picked by Jena. The same products I use on my clients, shipped anywhere in Australia. Free shipping over $150. Based in Bangor, Sutherland Shire."],
+    ["/", "Bangor Hairdresser | Sutherland Shire Salon | Hair Pinns", "Bangor hairdresser and Sutherland Shire hair salon with Jena. One-on-one colour, blonding, smoothing and cuts. Book online or call 0416 037 663."],
     ["/about", "About Jena & Hair Pinns Bangor | Boutique Hair Salon", "Meet Jena, founder and hairdresser at Hair Pinns in Bangor. Behind the chair since 2009, with honest advice on colour, smoothing, cuts, and professional hair care."],
     ["/services", "Hair Services Bangor | Colour, Smoothing & Cuts | Hair Pinns", "Explore Jena's salon services, from smoothing and colour to cuts and styling. Check the current options and total price in Fresha before confirming your booking."],
     ["/contact", "Contact Hair Pinns | Bangor Hair Salon", "Contact Hair Pinns in Bangor for colour, smoothing, cuts and professional hair care shipped Australia-wide."],

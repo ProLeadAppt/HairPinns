@@ -12,6 +12,14 @@ describe("Hair Pinns search-intent recovery", () => {
     expect(source).toContain("/products/juuce-radiant-colour-shampoo/");
     expect(source).toContain("/blog/best-shampoo-colour-treated-hair-australia/");
   });
+  it("keeps the leave-in conditioner SERP title complete and under 58 characters", () => {
+    const source = post("when-do-i-use-a-leave-in-conditioner");
+    expect(source).toContain('seoTitle: "When Do I Use a Leave-In Conditioner? | Hair Pinns"');
+    expect("When Do I Use a Leave-In Conditioner? | Hair Pinns".length).toBeLessThanOrEqual(58);
+    expect(source).toContain(
+      'metaDescription: "When should you use a leave-in conditioner? Apply it on damp hair after washing for slip, moisture and frizz control. A Bangor stylist\'s honest guide."',
+    );
+  });
   it("answers shampoo and conditioner intent without fixed bundle prices", () => {
     const source = post("best-shampoo-colour-treated-hair-australia");
     expect(source).toContain('seoTitle: "Best Shampoo for Colour-Treated Hair | Hair Pinns"');

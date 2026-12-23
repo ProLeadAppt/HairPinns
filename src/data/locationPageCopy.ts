@@ -34,9 +34,9 @@ const eveningNote =
 
 export const PRIORITY_LOCATION_COPY: Record<PriorityLocationSlug, PriorityLocationCopy> = {
   "bangor-2234": {
-    seoTitle: "Hairdresser Bangor | One-on-One Salon | Hair Pinns",
+    seoTitle: "Bangor Hairdresser | One-on-One Salon | Hair Pinns",
     metaDescription:
-      "Appointment-only hair salon in Bangor at " + BUSINESS_NAP.address.street + ". One-on-one colour, blonding, smoothing and cuts with Jena. Book online or call " + BUSINESS_NAP.phone.display + ".",
+      "Bangor hairdresser at " + BUSINESS_NAP.address.street + ". One-on-one colour, blonding, smoothing and cuts with Jena. Book online or call " + BUSINESS_NAP.phone.display + ".",
     localIntro:
       "Hair Pinns is Jena Pinn's appointment-only studio at " + BUSINESS_NAP.address.street + ", Bangor NSW 2234. You book one-on-one time for colour, blonding, smoothing and cuts, with street parking at the salon. Wednesday runs from 4pm to 9pm and Thursday from 9am to 9pm. Check the live booking menu before you visit, or call " + BUSINESS_NAP.phone.display + ".",
     faqs: [
@@ -58,9 +58,9 @@ export const PRIORITY_LOCATION_COPY: Record<PriorityLocationSlug, PriorityLocati
     ],
   },
   "menai-2234": {
-    seoTitle: "Hairdresser Near Menai NSW 2234 | Hair Pinns",
+    seoTitle: "Hairdresser Menai | Book in Bangor | Hair Pinns",
     metaDescription:
-      "Looking for a hairdresser near Menai? Visit Hair Pinns in Bangor, 5 mins away with free parking, for colour, blonding, smoothing and cuts with Jena.",
+      "Looking for a hairdresser in Menai? Visit Hair Pinns in nearby Bangor for colour, blonding, smoothing and cuts with Jena. Book online or call " + BUSINESS_NAP.phone.display + ".",
     localIntro:
       "Menai Road links Menai with Bangor, a short trip many clients allow about 5 minutes for. Check live directions before you leave. Hair Pinns is Jena's appointment-only studio at " + BUSINESS_NAP.address.street + ", with street parking and a calmer visit than a shopping-centre salon. " +
       eveningNote,
