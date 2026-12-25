@@ -4,10 +4,13 @@ import {
   buildSchemaGraph,
   generateAuthorSchema,
   generateBlogPostSchema,
+  generateEnhancedServiceSchema,
   generateJenaPersonSchema,
   generateLocalBusinessSchema,
   generateOrganizationSchema,
   generatePlaceSchema,
+  generateServiceItemListSchema,
+  generateServiceSchema,
   generateStoreSchema,
   generateWebSiteSchema,
 } from "./schema";
@@ -38,6 +41,48 @@ describe("canonical schema graph", () => {
     );
     expect(generateAuthorSchema()["@id"]).toBe(ENTITY_REGISTRY.ids.jena);
     expect(generatePlaceSchema()["@id"]).toBe(ENTITY_REGISTRY.ids.place);
+    expect(generateAuthorSchema().worksFor).toMatchObject({
+      "@type": "HairSalon",
+      "@id": ENTITY_REGISTRY.ids.hairSalon,
+      name: ENTITY_REGISTRY.business.name,
+      url: ENTITY_REGISTRY.site.url,
+      telephone: ENTITY_REGISTRY.contact.phone.raw,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: ENTITY_REGISTRY.contact.address.street,
+        addressLocality: ENTITY_REGISTRY.contact.address.locality,
+        addressRegion: ENTITY_REGISTRY.contact.address.region,
+        postalCode: ENTITY_REGISTRY.contact.address.postcode,
+        addressCountry: ENTITY_REGISTRY.contact.address.country,
+      },
+    });
+    expect(generateServiceSchema({
+      name: "Precision Cut",
+      description: "Cuts and styling with Jena.",
+      url: "https://hairpinns.com/services/",
+    }).provider).toMatchObject({
+      "@id": ENTITY_REGISTRY.ids.hairSalon,
+      telephone: ENTITY_REGISTRY.contact.phone.raw,
+      address: { streetAddress: ENTITY_REGISTRY.contact.address.street },
+    });
+    expect(generateEnhancedServiceSchema({
+      name: "Precision Cut",
+      description: "Cuts and styling with Jena.",
+      url: "https://hairpinns.com/services/cuts/precision-cut/",
+    }).provider).toMatchObject({
+      "@id": ENTITY_REGISTRY.ids.hairSalon,
+      url: ENTITY_REGISTRY.site.url,
+      telephone: ENTITY_REGISTRY.contact.phone.raw,
+      address: { streetAddress: ENTITY_REGISTRY.contact.address.street },
+    });
+    expect(generateServiceItemListSchema([{
+      name: "Precision Cut",
+      url: "/services/cuts/precision-cut/",
+    }]).itemListElement[0].item.provider).toMatchObject({
+      "@id": ENTITY_REGISTRY.ids.hairSalon,
+      telephone: ENTITY_REGISTRY.contact.phone.raw,
+      address: { streetAddress: ENTITY_REGISTRY.contact.address.street },
+    });
     expect(generateLocalBusinessSchema().parentOrganization).toMatchObject({
       "@id": ENTITY_REGISTRY.ids.organization,
     });
