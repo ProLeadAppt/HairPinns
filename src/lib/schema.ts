@@ -139,6 +139,23 @@ const SALON_GEO = {
 };
 const SALON_PHONE = ENTITY_REGISTRY.contact.phone.raw;
 
+/** Nested HairSalon nodes must keep the canonical @id and the published NAP.
+ * A typed HairSalon with only a name is treated as a LocalBusiness, and
+ * Google rich results then require address. /about does not emit the full
+ * HairSalon node, so worksFor cannot rely on an @id reference alone.
+ */
+const schemaHairSalonNode = () => ({
+  '@type': 'HairSalon' as const,
+  '@id': ENTITY_REGISTRY.ids.hairSalon,
+  name: ENTITY_REGISTRY.business.name,
+  url: BASE_URL,
+  telephone: SALON_PHONE,
+  address: {
+    '@type': 'PostalAddress' as const,
+    ...SALON_ADDRESS,
+  },
+});
+
 const AREA_SERVED = ENTITY_REGISTRY.serviceAreas;
 
 const australiaCountry = () => ({
@@ -364,11 +381,7 @@ export const generateServiceSchema = (service: ServiceData) => ({
   serviceType: service.name,
   name: service.name,
   description: service.description,
-  provider: {
-    '@type': 'HairSalon',
-    name: 'Hair Pinns',
-    '@id': ENTITY_REGISTRY.ids.hairSalon,
-  },
+  provider: schemaHairSalonNode(),
   areaServed: AREA_SERVED.map((area) => schemaLocality(area)),
   url: service.url,
 });
@@ -838,20 +851,13 @@ export const generateEnhancedServiceSchema = (service: EnhancedServiceData) => {
     name: service.name,
     description: service.description,
     provider: {
-      '@type': 'HairSalon',
-      '@id': ENTITY_REGISTRY.ids.hairSalon,
-      name: 'Hair Pinns',
+      ...schemaHairSalonNode(),
       image: LOGO_URL,
-      address: {
-        '@type': 'PostalAddress',
-        ...SALON_ADDRESS,
-      },
       geo: {
         '@type': 'GeoCoordinates',
         latitude: SALON_GEO.latitude,
         longitude: SALON_GEO.longitude,
       },
-      telephone: SALON_PHONE,
       priceRange: '$$',
     },
     areaServed: AREA_SERVED.map((area) => schemaLocality(area)),
@@ -1044,12 +1050,7 @@ export const generateServiceItemListSchema = (items: Array<{
       name: item.name,
       url: item.url.startsWith('http') ? item.url : `${BASE_URL}${item.url.startsWith('/') ? '' : '/'}${item.url}`,
       ...(item.description && { description: item.description }),
-      provider: {
-        '@type': 'HairSalon',
-        '@id': ENTITY_REGISTRY.ids.hairSalon,
-        name: 'Hair Pinns',
-        url: BASE_URL,
-      },
+      provider: schemaHairSalonNode(),
       ...(item.price && {
         offers: {
           '@type': 'Offer',
@@ -1123,11 +1124,7 @@ export const generateAuthorSchema = () => ({
   '@id': ENTITY_REGISTRY.ids.jena,
   name: ENTITY_REGISTRY.person.name,
   jobTitle: 'Salon Owner and Hair Care Specialist',
-  worksFor: {
-    '@type': 'HairSalon',
-    '@id': ENTITY_REGISTRY.ids.hairSalon,
-    name: 'Hair Pinns',
-  },
+  worksFor: schemaHairSalonNode(),
   knowsAbout: [
     'Hair Colouring',
     'Full Head Foils',

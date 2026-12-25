@@ -11,6 +11,8 @@ export interface BlogTopic {
   title: string;
   description: string;
   blurb: string;
+  /** Optional SERP meta. Used when the visible blurb would make a short description. */
+  metaDescription?: string;
   serviceHub?: { label: string; href: string };
   image: string;
   imageAlt: string;
@@ -77,6 +79,7 @@ export const blogTopics: BlogTopic[] = [
     title: "Everyday hair care",
     description: "Washing, shampoo, conditioner and how to use your products.",
     blurb: "Wash days, conditioners and which bottle to use first.",
+    metaDescription: "Everyday hair care guides on wash days, shampoo, conditioner, leave-in products and which bottle to use first. Written by Jena at Hair Pinns in Bangor.",
     
     image: everydayImage,
     imageAlt: "Juuce bottles on the Hair Pinns shelf",

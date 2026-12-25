@@ -14,7 +14,7 @@ const post = {
     "sections": [
       {
         "heading": "What QIQI says about its current system",
-        "content": "At Hair Pinns, Straight Up with QIQI simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. On curly hair it can tame the frizz and keep the curl. Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours. The manufacturer page is here if you want it: [QIQI](https://qiqiglobal.com/faq)."
+        "content": "At Hair Pinns, Straight Up with QIQI simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. On curly hair it can tame the frizz and keep the curl. Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours. The manufacturer page is here if you want it: [QIQI](https://qiqiglobal.com/help)."
       },
       {
         "heading": "Compare the actual nanoplasty product",
