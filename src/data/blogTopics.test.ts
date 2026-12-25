@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { blogSummaries } from "./blogSummaries";
-import { blogTopics, topicForPost } from "./blogTopics";
+import { blogTopics, topicByKey, topicForPost } from "./blogTopics";
 
 const SHOPIFY_ONLY = new Set([
   "coloured-hair-care-routine",
@@ -31,5 +31,14 @@ describe("blog topics", () => {
 
   it("resolves the Straight Up guide to smoothing", () => {
     expect(topicForPost("whats-a-straight-up-smoothing-treatment")?.slug).toBe("smoothing");
+  });
+
+  it("keeps the everyday topic meta description in the 110 to 155 character range", () => {
+    const topic = topicByKey("everyday");
+    expect(topic).toBeDefined();
+    const description = (topic?.metaDescription ?? `${topic?.blurb} Written by Jena at Hair Pinns in Bangor.`).slice(0, 155);
+    expect(description.length).toBeGreaterThanOrEqual(110);
+    expect(description.length).toBeLessThanOrEqual(155);
+    expect(description).toBe(topic?.metaDescription);
   });
 });
