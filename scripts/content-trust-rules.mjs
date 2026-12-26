@@ -1,7 +1,11 @@
 export const FORBIDDEN_CLAIMS = [
   { pattern: /20\+ years|over 20 years|more than 20 years|after 20 years|twenty years of salon experience/i, label: 'unsupported rolling tenure claim' },
   { pattern: /team of 4 stylists/i, label: 'unsupported team-size claim' },
-  { pattern: /4\.9-star Google rating|(?:Google[^\n]{0,50}4\.9|4\.9[^\n]{0,50}Google)|\b762\+?\b|53\+?[^\n]{0,20}4\.9/i, label: 'unsupported aggregate review claim' },
+  {
+    pattern: /4\.9-star Google rating|(?:Google[^\n]{0,50}4\.9|4\.9[^\n]{0,50}Google)|\b762\+?\b|53\+?[^\n]{0,20}4\.9/i,
+    label: 'unsupported aggregate review claim',
+    allowedFiles: new Set(['src/config/proofRegistry.ts']),
+  },
   {
     pattern: /\b5\.0\s*\/\s*5\b[^\n]{0,80}(?:rating|rated|review)|(?:rating|rated|review)[^\n]{0,80}\b5\.0\s*\/\s*5\b/i,
     label: 'unsupported 5.0/5 aggregate review claim',

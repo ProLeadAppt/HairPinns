@@ -125,6 +125,7 @@ const Header = () => {
               </div>
               <Link to="/about" className={navLinkClass}>About Jena</Link>
               <Link to="/services" className={navLinkClass}>Salon</Link>
+              <Link to="/services/smoothing/mid-length-straight-up-smoothing" className={navLinkClass}>Straight Up Smoothing</Link>
               <Link to="/contact" className={navLinkClass}>Contact</Link>
             </nav>
 
@@ -254,6 +255,7 @@ const Header = () => {
                         </div>
                         <Link to="/about" onClick={() => setMobileMenuOpen(false)} className={mobileNavLinkClass}>About Jena</Link>
                         <Link to="/services" onClick={() => setMobileMenuOpen(false)} className={mobileNavLinkClass}>Salon services</Link>
+                        <Link to="/services/smoothing/mid-length-straight-up-smoothing" onClick={() => setMobileMenuOpen(false)} className={mobileNavLinkClass}>Straight Up Smoothing</Link>
                         <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className={mobileNavLinkClass}>Contact</Link>
                       </div>
 

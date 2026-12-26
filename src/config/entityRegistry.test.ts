@@ -125,8 +125,8 @@ describe("compatibility projections", () => {
 });
 
 describe("proof registry", () => {
-  it("publishes only sourced, current proof and excludes unverified Google claims", () => {
-    const publishable = getPublishableProof("2026-11-11");
+  it("publishes sourced Fresha and Google venue ratings", () => {
+    const publishable = getPublishableProof("2026-12-26");
 
     expect(publishable.map((proof) => proof.id)).toContain(
       "fresha-venue-rating",
@@ -135,22 +135,25 @@ describe("proof registry", () => {
       expect.objectContaining({
         id: "fresha-venue-rating",
         sourceType: "fresha",
-        checkedDate: "2026-12-12",
-        expiryDate: "2027-01-11",
-        value: { rating: 5, reviewCount: 1031 },
+        checkedDate: "2026-12-26",
+        expiryDate: "2027-01-25",
+        value: { rating: 5, reviewCount: 1042 },
       }),
     );
-    expect(
-      PROOF_REGISTRY.some(
-        (proof) =>
-          proof.sourceType === "google" && proof.publicationStatus === "published",
-      ),
-    ).toBe(false);
+    expect(publishable).toContainEqual(
+      expect.objectContaining({
+        id: "google-venue-rating",
+        sourceType: "google",
+        checkedDate: "2026-12-26",
+        expiryDate: "2027-01-25",
+        value: { rating: 4.9, reviewCount: 57 },
+      }),
+    );
   });
 
   it("fails closed after dynamic proof expires", () => {
     expect(
-      getPublishableProof("2027-01-12").map((proof) => proof.id),
+      getPublishableProof("2027-01-26").map((proof) => proof.id),
     ).not.toContain("fresha-venue-rating");
   });
 

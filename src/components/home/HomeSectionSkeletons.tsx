@@ -10,9 +10,9 @@ export const ShopByConcernSkeleton = () => (
       <div className={`mb-4 h-3 w-40 ${pulse}`} />
       <div className={`mx-auto h-16 w-4/5 max-w-xl sm:h-20 ${pulse}`} />
       <div className={`mx-auto mt-4 h-12 w-full max-w-lg ${pulse}`} />
-      <ul className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4">
+      <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {Array.from({ length: 7 }, (_, index) => (
-          <li key={index} className="min-w-[78%] snap-start sm:min-w-0">
+          <li key={index} className="min-w-0">
             <div className="aspect-[4/3] overflow-hidden bg-muted" />
             <div className="p-5">
               <div className={`h-6 w-2/3 ${pulse}`} />

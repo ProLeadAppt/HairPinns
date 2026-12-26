@@ -25,15 +25,15 @@ export interface ProofRecord {
 export const PROOF_REGISTRY: readonly ProofRecord[] = [
   {
     id: "fresha-venue-rating",
-    claim: "Hair Pinns- Bangor Studio has a 5.0 Fresha venue rating from 1,031 reviews.",
+    claim: "Hair Pinns- Bangor Studio has a 5.0 Fresha venue rating from 1,042 reviews.",
     scope: "venue",
     sourceType: "fresha",
     sourceUrl: ENTITY_REGISTRY.profiles.fresha.venueUrl,
-    checkedDate: "2026-12-12",
-    expiryDate: "2027-01-11",
+    checkedDate: "2026-12-26",
+    expiryDate: "2027-01-25",
     dynamic: true,
     publicationStatus: "published",
-    value: { rating: 5, reviewCount: 1031 },
+    value: { rating: 5, reviewCount: 1042 },
   },
   {
     id: "service-menu-live-source",
@@ -73,15 +73,16 @@ export const PROOF_REGISTRY: readonly ProofRecord[] = [
     value: { sinceYear: 2009 },
   },
   {
-    id: "google-rating-unresolved",
-    claim: "Google rating and review count are not approved for publication until refreshed from the canonical Places record.",
+    id: "google-venue-rating",
+    claim: "Hair Pinns has a 4.9 Google venue rating from 57 reviews.",
     scope: "venue",
     sourceType: "google",
     sourceUrl: ENTITY_REGISTRY.profiles.google.profileUrl,
-    checkedDate: "2026-07-25",
+    checkedDate: "2026-12-26",
+    expiryDate: "2027-01-25",
     dynamic: true,
-    publicationStatus: "withheld",
-    note: "The prior aggregate values had no current source metadata.",
+    publicationStatus: "published",
+    value: { rating: 4.9, reviewCount: 57 },
   },
 ] as const;
 

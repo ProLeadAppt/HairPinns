@@ -29,8 +29,9 @@ describe("homepage Boxing Day sale and salon QR navigation", () => {
     expect(shelf).not.toContain("/products/christmas-packs");
     expect(shelf).not.toContain("/blog/christmas-hair-gifts-2026");
     expect(hero).not.toMatch(/Bond Blonde tote|What's left|limited stock|christmas-tote|christmas-hair-gifts/i);
-    expect(hero).toContain("/collections/juuce-botanicals");
-    expect(hero).toContain("/collections/pure-certified-organic-hair-care");
+    expect(hero).toContain("Shop hair care");
+    expect(hero).toContain("Book the salon");
+    expect(hero).toContain("HeroTrustBar");
   });
 
   it("routes the four QR choices straight to the official destinations without filters", () => {

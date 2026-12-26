@@ -18,9 +18,9 @@ test('homepage leads with shopping and keeps booking secondary', async ({ page }
 
   const hero = page.locator('main section').first();
   const heroLinks = hero.getByRole('link');
-  await expect(heroLinks.first()).toHaveAccessibleName("Shop Jena's shelf");
+  await expect(heroLinks.first()).toHaveAccessibleName("Shop hair care");
   await expect(heroLinks.first()).toHaveAttribute('href', '/collections');
-  await expect(hero.getByRole('link', { name: /book the bangor salon/i })).toBeVisible();
+  await expect(hero.getByRole('link', { name: /book the salon/i })).toBeVisible();
 });
 
 test('product discovery appears before founder and salon content', async ({ page }) => {

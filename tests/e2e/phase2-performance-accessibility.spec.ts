@@ -58,7 +58,7 @@ for (const viewport of viewports) {
       level: 1,
       name: 'Hair care from someone who actually does hair.',
     })).toBeVisible();
-    await expect(page.getByRole('link', { name: "Shop Jena's shelf", exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: "Shop hair care", exact: true })).toBeVisible();
 
     if (viewport.width < 500) {
       const skipLink = page.getByRole('link', { name: 'Skip to main content' });
@@ -1297,7 +1297,7 @@ test('after-hours About journey keeps founder proof truthful and bookable at Fol
   await expect(heroBooking).toHaveAttribute('href', 'https://www.fresha.com/a/hair-pinns-bangor-studio-bangor-60-goorgool-road-eb7ff3lb');
   await expect(heroBooking).toHaveAttribute('target', '_blank');
   await expect(heroBooking).toHaveAttribute('rel', /noopener/);
-  await expect(hero.getByRole('link', { name: /Shop Jena’s shelf/ })).toHaveAttribute('href', '/collections');
+  await expect(hero.getByRole('link', { name: /Shop hair care/ })).toHaveAttribute('href', '/collections');
   const heroBookingBox = await heroBooking.boundingBox();
   expect(heroBookingBox).not.toBeNull();
   expect(heroBookingBox!.height).toBeGreaterThanOrEqual(44);

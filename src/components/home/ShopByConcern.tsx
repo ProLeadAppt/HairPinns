@@ -25,20 +25,20 @@ const ShopByConcern = () => {
       display
     />
 
-    <ul ref={listRef} className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4">
-      {SHOP_BY_HAIR_NEED.map(item => ({ ...item, image: artwork[item.handle]?.url || '/placeholder.svg' })).map((concern) => (
-        <li key={concern.handle} className="min-w-[78%] snap-start sm:min-w-0">
+    <ul ref={listRef} className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {SHOP_BY_HAIR_NEED.map(item => ({ ...item, image: artwork[item.handle]?.url || item.image })).map((concern) => (
+        <li key={concern.handle} className="min-w-0">
           <Link
             to={concern.href}
             aria-label={`Shop ${concern.name.toLowerCase()}`}
-            className="group block h-full overflow-hidden border-t border-[hsl(var(--after-hours-plum)/0.24)] bg-[hsl(var(--after-hours-paper))] pt-3 text-[hsl(var(--hp-ink))] transition-colors duration-200 hover:text-[hsl(var(--after-hours-copper))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--after-hours-copper))] focus-visible:ring-offset-4"
+            className="group block h-full overflow-hidden border-t border-[hsl(var(--hp-purple)/0.24)] bg-[hsl(var(--hp-white))] pt-3 text-[hsl(var(--hp-ink))] transition-colors duration-200 hover:text-[hsl(var(--hp-purple))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--hp-purple))] focus-visible:ring-offset-4"
           >
             <div className="aspect-[4/3] overflow-hidden bg-muted">
               <picture className="block h-full w-full">
                 <source
                   type="image/webp"
                   srcSet={imagesEnabled ? `${shopifyImageWebp(concern.image, 480)} 480w, ${shopifyImageWebp(concern.image, 720)} 720w` : undefined}
-                  sizes="(max-width: 639px) 78vw, (max-width: 1023px) 50vw, 20vw"
+                  sizes="(max-width: 1023px) 50vw, 20vw"
                 />
                 <img
                   src={imagesEnabled ? shopifyImage(concern.image, 720) : undefined}
@@ -53,12 +53,12 @@ const ShopByConcern = () => {
                 />
               </picture>
             </div>
-            <div className="p-5">
+            <div className="p-3 sm:p-5">
               <div className="flex items-center justify-between gap-3">
-                <h3 className="font-heading text-xl text-[hsl(var(--hp-ink))]">{concern.name}</h3>
-                <ArrowRight className="h-4 w-4 shrink-0 text-[hsl(var(--after-hours-copper))] transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                <h3 className="font-heading text-base text-[hsl(var(--hp-ink))] sm:text-xl">{concern.name}</h3>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[hsl(var(--hp-purple))] transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{concern.description}</p>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">{concern.description}</p>
             </div>
           </Link>
         </li>
@@ -68,7 +68,7 @@ const ShopByConcern = () => {
     <div className="mt-8 text-center">
       <Link
         to="/collections"
-        className="inline-flex min-h-11 items-center gap-2 border-b border-[hsl(var(--after-hours-copper))] font-semibold text-[hsl(var(--hp-ink))] hover:text-[hsl(var(--after-hours-copper))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--after-hours-copper))] focus-visible:ring-offset-4"
+        className="inline-flex min-h-11 items-center gap-2 border-b border-[hsl(var(--hp-purple))] font-semibold text-[hsl(var(--hp-ink))] hover:text-[hsl(var(--hp-purple))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--hp-purple))] focus-visible:ring-offset-4"
       >
         Choose another way to shop
         <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -16,8 +16,8 @@ describe("crawler discovery surfaces", () => {
     const source = read("src/pages/Collections.tsx");
     expect(source).toContain("SHOP_TAXONOMY.map((group)");
     expect(source).toContain("group.destinations.map((destination");
-    expect(source).toContain("Christmas packs are sold out.");
-    expect(source).toContain("CHRISTMAS_PRODUCTS.map((product");
+    expect(source).not.toContain("Christmas packs are sold out.");
+    expect(source).not.toContain("CHRISTMAS_PRODUCTS.map((product");
     expect(source).toContain("prerenderReady");
   });
 

@@ -24,6 +24,7 @@ const StickyBookBar = lazy(() => import("@/components/home/StickyBookBar"));
 const ShopByConcern = lazy(() => import("@/components/home/ShopByConcern"));
 const BestSellers = lazy(() => import("@/components/home/BestSellers"));
 const BlogTrio = lazy(() => import("@/components/home/BlogTrio"));
+const StraightUpSpotlight = lazy(() => import("@/components/home/StraightUpSpotlight"));
 const BookingBanner = lazy(() => import("@/components/home/BookingBanner"));
 const JenaPromise = lazy(() => import("@/components/home/JenaPromise"));
 
@@ -175,7 +176,7 @@ const Index = () => {
   );
 
   return (
-    <div className="min-h-screen bg-background font-sans">
+    <div className="min-h-screen bg-background font-sans" data-home-page="">
       <SEOHead
         title="Bangor Hairdresser | Sutherland Shire Salon | Hair Pinns"
         description={`Bangor hairdresser and Sutherland Shire hair salon with Jena. One-on-one colour, blonding, smoothing and cuts. Book online or call ${BUSINESS_NAP.phone.display}.`}
@@ -203,7 +204,7 @@ const Index = () => {
         {/* 4. Shop by concern, fast intent routing before the product grid */}
         <DeferredSection
           rootMargin="0px"
-          reserveClassName="min-h-[62.0625rem] min-[390px]:min-h-[56.625rem] lg:min-h-[80.1875rem]"
+          reserveClassName="min-h-[78rem] min-[390px]:min-h-[74rem] lg:min-h-[80.1875rem]"
           fallback={<ShopByConcernSkeleton />}
         >
           <Suspense fallback={<ShopByConcernSkeleton />}>
@@ -222,23 +223,33 @@ const Index = () => {
           </Suspense>
         </DeferredSection>
 
-        {/* 5. Product selection credibility */}
-        <DeferredSection
-          reserveClassName="min-h-[94.625rem] min-[390px]:min-h-[92.6875rem] lg:min-h-[71rem]"
-          fallback={<JenaPromiseSkeleton />}
-        >
-          <Suspense fallback={<JenaPromiseSkeleton />}>
-            <JenaPromise />
-          </Suspense>
-        </DeferredSection>
-
-        {/* 6. Product advice and education */}
+        {/* 5. Product advice and education, moved up so Jena's guides are seen */}
         <DeferredSection
           reserveClassName="min-h-[96rem] min-[390px]:min-h-[91.5625rem] lg:min-h-[76.875rem]"
           fallback={<BlogTrioSkeleton />}
         >
           <Suspense fallback={<BlogTrioSkeleton />}>
             <BlogTrio />
+          </Suspense>
+        </DeferredSection>
+
+        {/* 6. Straight Up Smoothing spotlight */}
+        <DeferredSection
+          reserveClassName="min-h-[52rem] min-[390px]:min-h-[50rem] lg:min-h-[38rem]"
+          fallback={<div className="min-h-[38rem] bg-[hsl(var(--hp-lavender))]" aria-hidden="true" />}
+        >
+          <Suspense fallback={<div className="min-h-[38rem] bg-[hsl(var(--hp-lavender))]" aria-hidden="true" />}>
+            <StraightUpSpotlight />
+          </Suspense>
+        </DeferredSection>
+
+        {/* 7. Product selection credibility */}
+        <DeferredSection
+          reserveClassName="min-h-[94.625rem] min-[390px]:min-h-[92.6875rem] lg:min-h-[71rem]"
+          fallback={<JenaPromiseSkeleton />}
+        >
+          <Suspense fallback={<JenaPromiseSkeleton />}>
+            <JenaPromise />
           </Suspense>
         </DeferredSection>
 
