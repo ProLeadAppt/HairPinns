@@ -56,8 +56,22 @@ export type SitewidePromotion = {
 
 export const DEFAULT_HEADER_PROMOTION: HeaderPromotion = {
   id: "free_shipping_150",
-  message: "Free shipping on orders over $150",
+  message: "Free Australian shipping on orders over $150",
   href: "/collections",
+};
+
+export const BOXING_DAY_HEADER_PROMOTION: HeaderPromotion = {
+  id: "boxing_day_buy_three_get_one_2026",
+  message: "Boxing Day: Buy 3, Get 1 Free · Automatic at checkout · Free shipping over $150",
+  href: "/collections",
+};
+
+export const BOXING_DAY_PROMOTION = {
+  id: BOXING_DAY_HEADER_PROMOTION.id,
+  enabled: true,
+  startsAt: "2026-12-26T00:00:00+11:00",
+  endsAt: "2027-01-03T00:00:00+11:00",
+  timeZone: "Australia/Sydney" as const,
 };
 
 export const SITEWIDE_B2G1_PROMOTION: SitewidePromotion = {
@@ -150,7 +164,17 @@ export function getActiveSitewidePromotion(now = new Date()): SitewidePromotion 
   return timestamp >= startsAt && timestamp < endsAt ? SITEWIDE_B2G1_PROMOTION : null;
 }
 
+export function getActiveBoxingDayPromotion(now = new Date()) {
+  if (!BOXING_DAY_PROMOTION.enabled) return null;
+  const timestamp = now.getTime();
+  const startsAt = new Date(BOXING_DAY_PROMOTION.startsAt).getTime();
+  const endsAt = new Date(BOXING_DAY_PROMOTION.endsAt).getTime();
+  return timestamp >= startsAt && timestamp < endsAt ? BOXING_DAY_PROMOTION : null;
+}
+
 export function getHeaderPromotion(now = new Date()): HeaderPromotion {
+  const boxingDay = getActiveBoxingDayPromotion(now);
+  if (boxingDay) return BOXING_DAY_HEADER_PROMOTION;
   const activeSitewidePromotion = getActiveSitewidePromotion(now);
   if (activeSitewidePromotion) {
     return {

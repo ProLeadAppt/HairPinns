@@ -45,7 +45,7 @@ describe("free-extra promotion configuration", () => {
     expect(getHeaderPromotion(new Date("2026-08-12T09:00:00+10:00"))).toEqual(DEFAULT_HEADER_PROMOTION);
     expect(DEFAULT_HEADER_PROMOTION).toMatchObject({
       id: "free_shipping_150",
-      message: "Free shipping on orders over $150",
+      message: "Free Australian shipping on orders over $150",
       href: "/collections",
     });
   });

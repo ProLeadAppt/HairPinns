@@ -21,7 +21,7 @@ import {
 } from "./schema";
 
 const ADDRESS_TYPES = new Set(["City", "AdministrativeArea", "State", "Country", "Place"]);
-const PAYMENT_TYPES = new Set(["HairSalon", "Store"]);
+const PAYMENT_TYPES = new Set(["HairSalon", "Store", "OnlineStore"]);
 
 const issuesIn = (schema: unknown, path = "$"): string[] => {
   if (Array.isArray(schema)) return schema.flatMap((item, index) => issuesIn(item, `${path}[${index}]`));
