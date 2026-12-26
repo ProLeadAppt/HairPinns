@@ -393,16 +393,20 @@ assert.match(headerSource, /data-cta-offer=\{headerPromotion\.id\}[\s\S]*trackPr
 assert.match(headerSource, /hidden items-center gap-5 xl:flex[\s\S]*xl:hidden/, 'Full desktop navigation must wait until xl while tablet keeps the stable drawer');
 assert.match(headerSource, /Straight Up Smoothing[\s\S]*Salon Services[\s\S]*Advice[\s\S]*About Jena/, 'Desktop navigation must keep the five approved routes, with Straight Up second');
 assert.match(headerSource, /to: "\/straight-up-smoothing"/, 'Straight Up navigation must point at the dedicated hub');
-assert.match(headerSource, /aria-label="Mobile navigation"[\s\S]*NAV_ITEMS\.map/, 'Mobile navigation must reuse the same five approved routes');
+assert.match(mobileMenuSheetSource, /aria-label="Mobile navigation"/, 'Mobile navigation must keep a named landmark');
+for (const label of ['Shop', 'Straight Up Smoothing', 'Salon Services', 'Advice', 'About Jena']) {
+  assert.match(mobileMenuSheetSource, new RegExp(label), `Mobile navigation must retain ${label}`);
+}
 assert.doesNotMatch(headerSource, /to="\/contact"/, 'Contact must leave the header and stay on About Jena and the footer');
 assert.match(headerSource, /aria-label=\{itemCount > 0 \? `View cart[\s\S]*xl:hidden[\s\S]*aria-haspopup="dialog"/, 'Mobile header must expose direct cart access before the menu');
 assert.doesNotMatch(headerSource, /from ["']@\/components\/ui\/sheet["']/, 'Header must not statically import the mobile dialog runtime');
 assert.match(headerSource, /const MobileMenuSheet = lazy\(\(\) => import\("@\/components\/navigation\/MobileMenuSheet"\)\)[\s\S]*mobileMenuRequested \? \([\s\S]*<MobileMenuSheet/, 'Mobile dialog runtime must load only after menu intent');
 assert.match(headerSource, /onCloseAutoFocus=\{\(\) => \{[\s\S]*mobileCartHandoffRef\.current[\s\S]*openCart\(returnTarget\)[\s\S]*mobileCartHandoffRef\.current = true;[\s\S]*setMobileMenuOpen\(false\)/, 'Mobile drawer must complete its close before handing focus to the cart');
 assert.match(headerSource, /\[pathname\][\s\S]*event\.key === "Escape"[\s\S]*setMobileMenuOpen\(false\)/, 'Pending mobile menu intent must be cancellable by navigation and Escape');
-assert.match(headerSource, /trackBookingClick\("header_mobile"/, 'Mobile drawer must retain booking attribution');
+assert.match(mobileMenuSheetSource, /trackBookingClick\("header_mobile"/, 'Mobile drawer must retain booking attribution');
 assert.match(mobileMenuSheetSource, /onOpenAutoFocus[\s\S]*firstLinkRef\.current\?\.focus\(\)[\s\S]*onCloseAutoFocus[\s\S]*onCloseAutoFocus\(\)/, 'Mobile drawer must retain deterministic opening and delegated close focus');
-assert.match(headerSource, /mobileNavLinkClass[\s\S]*min-h-12/, 'Mobile drawer must retain 44px navigation targets');
+assert.match(mobileMenuSheetSource, /flex w-full min-h-\[52px\][\s\S]*flex flex-col/, 'Mobile drawer must stack full width rows with 52px targets');
+assert.doesNotMatch(mobileMenuSheetSource, /inline-flex min-h-12 items-center border-t/, 'Mobile drawer links must never render as inline wrapping chips');
 assert.match(headerSource, /hp-lavender[\s\S]*#1f1629/, 'Header must use Jena’s light palette and deep plum ink');
 assert.doesNotMatch(headerSource, /rounded-lg border border-border bg-muted\/30/, 'Mobile concerns must not regress to generic rounded tiles');
 

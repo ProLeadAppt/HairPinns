@@ -23,8 +23,6 @@ const NAV_ITEMS = [
 
 const navLinkClass =
   "inline-flex min-h-11 items-center text-sm font-medium text-[#1f1629] transition-colors duration-fast hover:text-[hsl(var(--hp-purple))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--hp-purple))] focus-visible:ring-offset-2";
-const mobileNavLinkClass =
-  "inline-flex min-h-12 items-center border-t border-[hsl(var(--hp-lilac))] text-lg font-medium text-[#1f1629] transition-colors duration-fast hover:text-[hsl(var(--hp-purple))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--hp-purple))]";
 
 const Header = () => {
   const { openCart, itemCount } = useCart();
@@ -36,7 +34,7 @@ const Header = () => {
     () => typeof window !== "undefined" && window.matchMedia("(min-width: 1280px)").matches
   );
   const mobileMenuTriggerRef = useRef<HTMLButtonElement>(null);
-  const mobileMenuFirstLinkRef = useRef<HTMLAnchorElement>(null);
+  const mobileMenuFirstLinkRef = useRef<HTMLElement>(null);
   const mobileCartHandoffRef = useRef(false);
   const promotionNow = usePromotionNow();
   const headerPromotion = getHeaderPromotion(promotionNow);
@@ -192,6 +190,7 @@ const Header = () => {
                 <Suspense fallback={null}>
                   <MobileMenuSheet
                     firstLinkRef={mobileMenuFirstLinkRef}
+                    itemCount={itemCount}
                     open={mobileMenuOpen}
                     onOpenChange={setMobileMenuOpen}
                     onCloseAutoFocus={() => {
@@ -203,40 +202,11 @@ const Header = () => {
                       }
                       returnTarget?.focus();
                     }}
-                  >
-                    <nav className="mt-2" aria-label="Mobile navigation">
-                      {NAV_ITEMS.map((item, index) => (
-                        <Link
-                          key={item.to}
-                          ref={index === 0 ? mobileMenuFirstLinkRef : undefined}
-                          to={item.to}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className={mobileNavLinkClass}
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
-                      <div className="mt-7 grid gap-3">
-                        <Button
-                          variant="default"
-                          size="lg"
-                          className="min-h-11 w-full justify-center rounded-full bg-[hsl(var(--hp-purple))] text-white"
-                          onClick={() => {
-                            mobileCartHandoffRef.current = true;
-                            setMobileMenuOpen(false);
-                          }}
-                        >
-                          <ShoppingCart className="h-5 w-5" />
-                          Cart
-                        </Button>
-                        <Button asChild variant="outline" size="lg" className="min-h-11 w-full rounded-full border-[hsl(var(--hp-purple))] bg-transparent text-[#1f1629]">
-                          <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackBookingClick("header_mobile", window.location.pathname)}>
-                            {BOOK_CTA_LABEL}
-                          </a>
-                        </Button>
-                      </div>
-                    </nav>
-                  </MobileMenuSheet>
+                    onCartClick={() => {
+                      mobileCartHandoffRef.current = true;
+                      setMobileMenuOpen(false);
+                    }}
+                  />
                 </Suspense>
               ) : null}
             </div>

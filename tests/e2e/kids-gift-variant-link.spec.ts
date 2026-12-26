@@ -151,7 +151,7 @@ for (const width of [344, 390, 768]) {
     await trigger.click();
     const menu = page.getByRole("dialog", { name: "Mobile menu" });
     await expect(menu).toBeVisible();
-    await expect(menu.getByRole("link", { name: "Shop all products" })).toBeFocused();
+    await expect(menu.getByRole("searchbox", { name: "Search hair care, brands, advice" })).toBeFocused();
     await expect(menu.locator("a button, button a")).toHaveCount(0);
     // Firefox DOMRects can report 44px as 43.999992px; allow subpixel precision.
     for (const target of await menu.locator("a, button, input").all()) {
@@ -161,7 +161,7 @@ for (const width of [344, 390, 768]) {
       await page.keyboard.press("Tab");
       expect(await menu.evaluate(element => element.contains(document.activeElement))).toBe(true);
     }
-    const booking = menu.getByRole("link", { name: "Book now", exact: true });
+    const booking = menu.getByRole("link", { name: "Book Bangor salon", exact: true });
     await expect(booking).toHaveAttribute("href", /fresha\.com/);
     await page.keyboard.press("Escape");
     await expect(menu).toBeHidden();
