@@ -13,7 +13,8 @@ describe("homepage Boxing Day sale and salon QR navigation", () => {
     expect(home).not.toContain("SeasonalShopEdit");
     expect(shelf).toContain("Boxing Day Sale");
     expect(shelf).toContain("Buy 3, Get 1 Free.");
-    expect(shelf).toContain("Mix and match across Hair Pinns. Add 4 eligible items to your cart and the cheapest one is free automatically at checkout, no code needed. Plus a free mystery gift from Jena that complements your order.");
+    expect(shelf).toContain("Mix any 4 eligible hair care favourites and the lowest-priced item is automatically free at checkout.");
+    expect(shelf).toContain("See exclusions");
     expect(shelf).toContain("Includes single products, Poppet Locks and hair accessories. Excludes gift cards, Perfect Pony Duo and haircare packs, bundles and sets.");
     expect(shelf).toContain("Shop the Boxing Day sale");
     expect(shelf).toContain('to="/collections"');

@@ -42,7 +42,7 @@ const JenaPromise = () => {
             Behind the chair since 2009
           </h2>
           <p className="mt-5 max-w-xl text-base leading-[1.55] text-[#1f1629]/85">
-            Jena Pinn runs Hair Pinns as a one-on-one salon in Bangor, Sutherland Shire. She chooses Juuce, Pure Organic, QIQI and Wet Brush hair care because she uses it on client hair first.
+            Jena chooses Juuce, Pure Organic, QIQI and Wet Brush because she uses them on client hair first.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link

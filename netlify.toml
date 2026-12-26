@@ -32,6 +32,19 @@
   status = 301
   force = true
 
+# Guessed Silver Bullet collection URLs. The live brand destination is Tools and Brushes.
+[[redirects]]
+  from = "/collections/silver-bullet"
+  to = "/collections/hair-tools-brushes/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/collections/silver-bullet/"
+  to = "/collections/hair-tools-brushes/"
+  status = 301
+  force = true
+
 # Broken Silver Bullet placeholder slug. Keep the tools collection as the live destination.
 [[redirects]]
   from = "/products/untitled-sep30_09-20-43"

@@ -25,7 +25,7 @@ const ShopByConcern = () => {
           </p>
         </header>
 
-        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-5">
           {homeHairGoals.map((goal) => (
             <li key={goal.href} className="min-w-0">
               <Link
@@ -61,6 +61,12 @@ const ShopByConcern = () => {
             </li>
           ))}
         </ul>
+        <Link
+          to="/collections"
+          className="mt-8 inline-flex min-h-11 items-center text-sm font-semibold text-[hsl(var(--hp-purple))] underline-offset-4 hover:underline"
+        >
+          See all hair goals
+        </Link>
       </div>
     </section>
   );

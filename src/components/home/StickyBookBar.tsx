@@ -46,7 +46,7 @@ const StickyBookBar = () => {
   return (
     <div
       ref={dockRef}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[hsl(var(--hp-lilac))] bg-[#fbf8fc]/97 text-[#1f1629] backdrop-blur lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#1f1629]/12 bg-white text-[#1f1629] lg:hidden"
       role="region"
       aria-label="Quick shop bar"
       data-mobile-action-dock=""
