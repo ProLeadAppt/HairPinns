@@ -190,7 +190,7 @@ const Index = () => {
 
         <DeferredSection
           rootMargin="0px"
-          reserveClassName="min-h-[62.0625rem] min-[390px]:min-h-[56.625rem] lg:min-h-[48rem]"
+          reserveClassName="min-h-[54rem] min-[390px]:min-h-[50rem] lg:min-h-[42rem]"
           fallback={<ShopByConcernSkeleton />}
         >
           <Suspense fallback={<ShopByConcernSkeleton />}>

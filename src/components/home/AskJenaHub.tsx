@@ -12,7 +12,7 @@ const AskJenaHub = () => {
           Ask Jena
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-[1.55] text-[#1f1629]/80">
-          Direct answers to the hair questions clients ask Google, then the full guides.
+          Short answers, then the full guides.
         </p>
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
           {homeAskJenaGuides.map((guide) => (

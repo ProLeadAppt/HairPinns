@@ -7,6 +7,8 @@ import { shopifyImage, shopifyImageWebp } from "@/lib/shopifyImage";
 import useViewportImageGate from "@/hooks/useViewportImageGate";
 import { mapCollectionProduct } from "@/lib/collectionProduct";
 
+const SAMPLE_SIZE = /\b(?:sample|travel|trial|mini|25\s*ml)\b/i;
+
 const FALLBACK_PICKS = [
   {
     id: "fallback-mask",
@@ -17,16 +19,29 @@ const FALLBACK_PICKS = [
     currency: "AUD",
     tag: "Salon favourite",
     availableForSale: true,
+    variantId: "gid://shopify/ProductVariant/45390573699253",
   },
   {
-    id: "fallback-bond",
-    title: "Juuce Bond Repair Shampoo",
-    slug: "juuce-bond-repair-shampoo",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-015.jpg?v=1744256570",
-    price: 34.95,
+    id: "fallback-radiant",
+    title: "Juuce Radiant Colour Shampoo",
+    slug: "juuce-radiant-colour-shampoo",
+    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-013.jpg?v=1744178584",
+    price: 31.95,
     currency: "AUD",
     tag: "Best for coloured hair",
     availableForSale: true,
+    variantId: "gid://shopify/ProductVariant/45170332041397",
+  },
+  {
+    id: "fallback-serum",
+    title: "Juuce Botanic Oil Serum",
+    slug: "juuce-botanic-oil-serum",
+    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-050.jpg?v=1744178399",
+    price: 37.95,
+    currency: "AUD",
+    tag: "Salon favourite",
+    availableForSale: true,
+    variantId: "gid://shopify/ProductVariant/45170331222197",
   },
   {
     id: "fallback-heat",
@@ -37,18 +52,33 @@ const FALLBACK_PICKS = [
     currency: "AUD",
     tag: "Best for heat",
     availableForSale: true,
-  },
-  {
-    id: "fallback-brush",
-    title: "Wet Brush Original Detangler",
-    slug: "wet-brush-original-detangler",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/OIP_2fa3eb8d-af15-49d8-a780-beeb9efee9e1.jpg?v=1752643235",
-    price: 29.95,
-    currency: "AUD",
-    tag: "Best for detangling",
-    availableForSale: true,
+    variantId: "gid://shopify/ProductVariant/45170331549877",
   },
 ] as const;
+
+const homepageShelfCard = (product: any) => {
+  const card = mapCollectionProduct(product);
+  const variants = (product?.variants?.edges || [])
+    .map((edge: any) => edge?.node)
+    .filter((variant: any) => variant?.id && variant?.availableForSale);
+  const fullSize = variants.filter((variant: any) => !SAMPLE_SIZE.test(String(variant.title || "")));
+
+  if (card.hasMultipleVariants && fullSize.length === 1) {
+    const chosen = fullSize[0];
+    const price = Number.parseFloat(String(chosen.price?.amount ?? card.price));
+    return {
+      ...card,
+      slug: card.handle,
+      price: Number.isFinite(price) ? price : card.price,
+      variantId: chosen.id,
+      hasMultipleVariants: false,
+      availableForSale: true,
+      tag: benefitTag(card.title),
+    };
+  }
+
+  return { ...card, slug: card.handle, variantId: card.quickAddVariantId, tag: benefitTag(card.title) };
+};
 
 const benefitTag = (title: string) => {
   const value = title.toLowerCase();
@@ -83,12 +113,7 @@ const BestSellers = () => {
         }
 
         if (!isMounted) return;
-        setProducts(
-          productList.map((product: any) => {
-            const card = mapCollectionProduct(product);
-            return { ...card, slug: card.handle, variantId: card.quickAddVariantId, tag: benefitTag(card.title) };
-          }),
-        );
+        setProducts(productList.map((product: any) => homepageShelfCard(product)));
       } catch (error) {
         console.error("Failed to fetch best sellers:", error);
       } finally {
@@ -183,40 +208,42 @@ const ProductCard = ({ product, imagesEnabled }: { product: any; imagesEnabled: 
         {priceText ? (
           <p className="mt-2 text-sm font-semibold tabular-nums text-[#1f1629]">{priceText}</p>
         ) : null}
-        {product.hasMultipleVariants ? (
-          <Link
-            to={`/products/${product.slug}`}
-            className="mt-auto inline-flex min-h-11 items-center justify-center rounded-full bg-[hsl(var(--hp-purple))] px-3 text-xs font-semibold text-white sm:text-sm"
-          >
-            View product
-          </Link>
-        ) : canQuickAdd ? (
-          <button
-            type="button"
-            onClick={() =>
-              addToCart({
-                variantId: product.variantId,
-                productId: product.id,
-                title: product.title,
-                price: product.price,
-                currency: product.currency,
-              })
-            }
-            disabled={busy}
-            className="mt-auto inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[hsl(var(--hp-purple))] px-3 text-xs font-semibold text-white disabled:opacity-50 sm:text-sm"
-          >
-            {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <ShoppingBag className="h-4 w-4" aria-hidden="true" />}
-            {busy ? "Adding" : "Add to cart"}
-            <span className="sr-only"> {product.title}</span>
-          </button>
-        ) : (
-          <Link
-            to={`/products/${product.slug}`}
-            className="mt-auto inline-flex min-h-11 items-center justify-center rounded-full border border-[hsl(var(--hp-purple))] px-3 text-xs font-semibold text-[#1f1629] sm:text-sm"
-          >
-            View product
-          </Link>
-        )}
+        <div className="mt-auto pt-4">
+          {product.hasMultipleVariants ? (
+            <Link
+              to={`/products/${product.slug}`}
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[hsl(var(--hp-purple))] px-3 text-xs font-semibold text-white sm:text-sm"
+            >
+              View product
+            </Link>
+          ) : canQuickAdd ? (
+            <button
+              type="button"
+              onClick={() =>
+                addToCart({
+                  variantId: product.variantId,
+                  productId: product.id,
+                  title: product.title,
+                  price: product.price,
+                  currency: product.currency,
+                })
+              }
+              disabled={busy}
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[hsl(var(--hp-purple))] px-3 text-xs font-semibold text-white disabled:opacity-50 sm:text-sm"
+            >
+              {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <ShoppingBag className="h-4 w-4" aria-hidden="true" />}
+              {busy ? "Adding" : "Add to cart"}
+              <span className="sr-only"> {product.title}</span>
+            </button>
+          ) : (
+            <Link
+              to={`/products/${product.slug}`}
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[hsl(var(--hp-purple))] px-3 text-xs font-semibold text-[#1f1629] sm:text-sm"
+            >
+              View product
+            </Link>
+          )}
+        </div>
       </div>
     </article>
   );

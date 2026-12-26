@@ -31,7 +31,7 @@ const picks = [
 
 const BoxingDaySale = () => {
   const { targetRef, imagesEnabled } = useViewportImageGate<HTMLElement>();
-  const sizes = "(max-width: 639px) 92vw, (max-width: 1023px) 30vw, 24vw";
+  const sizes = "(max-width: 639px) 28vw, (max-width: 1023px) 30vw, 24vw";
   const now = usePromotionNow();
   if (!getActiveBoxingDayPromotion(now)) return null;
 
@@ -55,19 +55,24 @@ const BoxingDaySale = () => {
           </div>
           <div>
             <p className="max-w-md text-base leading-[1.55] text-[#1f1629]/85">
-              Mix and match across Hair Pinns. Add 4 eligible items to your cart and the cheapest one is free automatically at checkout, no code needed. Plus a free mystery gift from Jena that complements your order.
+              Mix any 4 eligible hair care favourites and the lowest-priced item is automatically free at checkout.
             </p>
-            <p className="mt-3 max-w-md text-sm leading-6 text-[#1f1629]/70">
-              Includes single products, Poppet Locks and hair accessories. Excludes gift cards, Perfect Pony Duo and haircare packs, bundles and sets.
-            </p>
+            <details className="mt-3 max-w-md">
+              <summary className="inline-flex min-h-11 cursor-pointer list-none items-center text-sm font-semibold text-[hsl(var(--hp-purple))] underline-offset-4 hover:underline">
+                See exclusions
+              </summary>
+              <p className="mt-2 text-sm leading-6 text-[#1f1629]/70">
+                Includes single products, Poppet Locks and hair accessories. Excludes gift cards, Perfect Pony Duo and haircare packs, bundles and sets.
+              </p>
+            </details>
           </div>
         </header>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
           {picks.map((pick) => (
-            <article key={pick.href} className="group flex min-w-0 flex-col overflow-hidden rounded-[1.25rem] bg-white">
+            <article key={pick.href} className="group flex min-w-0 flex-row overflow-hidden rounded-[1.25rem] bg-white sm:flex-col">
               <Link
                 to={pick.href}
-                className="block aspect-square overflow-hidden bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[hsl(var(--hp-purple))]"
+                className="block w-[6.75rem] shrink-0 overflow-hidden bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[hsl(var(--hp-purple))] sm:aspect-square sm:w-full"
                 aria-label={pick.action}
               >
                 <picture className="block h-full w-full">
@@ -84,16 +89,16 @@ const BoxingDaySale = () => {
                     width="600"
                     height="600"
                     data-image-pending={imagesEnabled ? undefined : "true"}
-                    className="h-full w-full object-contain p-4 transition-transform motion-safe:group-hover:scale-[1.02]"
+                    className="h-full w-full object-contain p-2 transition-transform motion-safe:group-hover:scale-[1.02] sm:p-4"
                   />
                 </picture>
               </Link>
-              <div className="flex flex-1 flex-col p-4 sm:p-5">
-                <h3 className="font-heading text-lg font-semibold leading-tight text-[#1f1629]">{pick.title}</h3>
-                <p className="my-3 text-sm leading-6 text-[#1f1629]/80">{pick.detail}</p>
+              <div className="flex min-w-0 flex-1 flex-col justify-center p-3 sm:p-5">
+                <h3 className="font-heading text-base font-semibold leading-tight text-[#1f1629] sm:text-lg">{pick.title}</h3>
+                <p className="mt-1 hidden text-sm leading-6 text-[#1f1629]/80 sm:mt-3 sm:block">{pick.detail}</p>
                 <Link
                   to={pick.href}
-                  className="mt-auto inline-flex min-h-11 items-center text-sm font-semibold text-[hsl(var(--hp-purple))] hover:underline"
+                  className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-[hsl(var(--hp-purple))] hover:underline sm:mt-auto"
                 >
                   {pick.action}
                 </Link>

@@ -16,22 +16,22 @@ const HeroHome = () => (
     className="relative overflow-hidden bg-[hsl(var(--hp-lavender))]"
     data-home-hero=""
   >
-    <div className="grid lg:min-h-[min(78svh,50rem)] lg:grid-cols-[minmax(0,48%)_minmax(0,52%)]">
-      <div className="order-1 flex items-center px-4 pb-8 pt-6 sm:px-6 sm:py-12 lg:px-[clamp(3rem,6vw,6.5rem)] lg:py-14">
-        <div className="max-w-[40rem]">
+    <div className="grid lg:min-h-[min(78svh,50rem)] lg:grid-cols-[minmax(0,54%)_minmax(0,46%)]">
+      <div className="order-1 flex items-center px-4 pb-8 pt-6 sm:px-6 sm:py-12 lg:px-[clamp(2.5rem,4.5vw,4.5rem)] lg:py-14">
+        <div className="max-w-[46rem]">
           <HeroTrustBar />
 
           <h1
-            className="m-0 max-w-[16ch] text-balance font-heading text-[clamp(2.05rem,8.6vw,2.7rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-[#1f1629] sm:text-[clamp(2.7rem,4.6vw,4.15rem)] sm:leading-[0.98]"
+            className="m-0 max-w-[18ch] text-balance font-heading text-[clamp(2.05rem,8.6vw,2.7rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-[#1f1629] sm:max-w-[22ch] sm:text-[clamp(2.7rem,4.6vw,4.15rem)] sm:leading-[0.98] lg:max-w-none lg:text-[clamp(3.15rem,3.7vw,3.65rem)] lg:text-wrap"
           >
             Salon Hair Care & QIQI Smoothing in Bangor, Shipped Australia-Wide.
           </h1>
 
           <p className="mt-5 max-w-[36rem] text-base leading-[1.55] text-[#1f1629] sm:mt-7 sm:text-[1.05rem]">
-            Hair Pinns is Jena Pinn&apos;s one-on-one hair salon in Bangor (Sutherland Shire, NSW) and online store for salon-tested Juuce, Pure Organic, QIQI, and Wet Brush hair care, chosen behind the chair since 2009 and packed from the salon with free Australian shipping over $150.
+            Hair Pinns is Jena Pinn&apos;s one-on-one salon in Bangor and online store for Juuce, Pure Organic, QIQI and Wet Brush, shipped Australia-wide.
           </p>
 
-          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Button
               asChild
               size="lg"

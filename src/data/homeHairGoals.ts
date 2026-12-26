@@ -49,11 +49,4 @@ export const homeHairGoals: HomeHairGoal[] = [
     image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Pure-034.jpg?v=1744176510",
     imageAlt: "Pure Organic scalp and hair care product photograph",
   },
-  {
-    name: "Coloured Hair",
-    outcome: "Care that supports colour between salon visits.",
-    href: "/collections/colour-treated-hair",
-    image: "https://cdn.shopify.com/s/files/1/0691/6079/6341/files/Juuce-091.jpg?v=1747026587",
-    imageAlt: "Juuce colour care shampoo product photograph",
-  },
 ];

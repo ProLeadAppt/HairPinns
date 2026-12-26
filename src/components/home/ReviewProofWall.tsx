@@ -21,14 +21,14 @@ const ReviewProofWall = () => {
           What clients say after the chair and the parcel
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-[1.55] text-[#1f1629]/80">
-          Hair Pinns publishes venue ratings from Fresha and Google. Read the live reviews on those profiles.
+          Live Fresha and Google venue ratings.
         </p>
 
         <div className="mt-8 grid gap-4 lg:grid-cols-2">
           <article className="rounded-[1.25rem] bg-white p-6">
             <h3 className="font-heading text-2xl font-semibold text-[#1f1629]">Salon and QIQI clients</h3>
             <p className="mt-3 text-base leading-[1.55] text-[#1f1629]/80">
-              Clients book Jena for colour, cuts and Straight Up smoothing in the Bangor salon.
+              Salon visits with Jena in Bangor.
             </p>
             {freshaRating && freshaCount ? (
               <p className="mt-5 text-lg font-semibold tabular-nums text-[#1f1629]">
@@ -48,7 +48,7 @@ const ReviewProofWall = () => {
           <article className="rounded-[1.25rem] bg-white p-6">
             <h3 className="font-heading text-2xl font-semibold text-[#1f1629]">Online hair care shoppers</h3>
             <p className="mt-3 text-base leading-[1.55] text-[#1f1629]/80">
-              Shoppers order salon-tested Juuce, Pure Organic, QIQI and Wet Brush hair care packed in Bangor.
+              Hair care orders packed in Bangor.
             </p>
             {googleRating && googleCount ? (
               <p className="mt-5 text-lg font-semibold tabular-nums text-[#1f1629]">

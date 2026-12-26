@@ -24,6 +24,10 @@
 /assets/images/trio/condition.svg   /assets/images/trio/condition.svg   200
 /assets/images/trio/treatment.svg   /assets/images/trio/treatment.svg   200
 
+# Guessed Silver Bullet collection URLs.
+/collections/silver-bullet  /collections/hair-tools-brushes/  301!
+/collections/silver-bullet/  /collections/hair-tools-brushes/  301!
+
 # Broken Silver Bullet placeholder slug.
 /products/untitled-sep30_09-20-43  /collections/hair-tools-brushes/  301!
 /products/untitled-sep30_09-20-43/  /collections/hair-tools-brushes/  301!
