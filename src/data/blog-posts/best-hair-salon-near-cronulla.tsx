@@ -3,10 +3,10 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 
 const post = {
     slug: "best-hair-salon-near-cronulla",
-    title: "Best Hair Salon Near Cronulla: What the Locals Say",
-    seoTitle: "Hair Salon Near Cronulla: Local Guide | Hair Pinns",
-    metaDescription: "Looking for a hairdresser near Cronulla? See why Shire locals drive to Hair Pinns in Bangor for one-on-one colour, smoothing, cuts and easy parking.",
-    excerpt: "Looking for a hairdresser near Cronulla? Here is why some locals leave the beach strip for Jena's one-on-one studio in Bangor.",
+    title: "Planning Your Hair Appointment from Cronulla",
+    seoTitle: "Planning Your Hair Appointment from Cronulla | Hair Pinns",
+    metaDescription: "Planning a salon visit from Cronulla? See why some locals leave the beach strip for Jena's one-on-one colour, smoothing and cuts in Bangor.",
+    excerpt: "Planning a visit from Cronulla? Here is why some locals leave the beach strip for Jena's one-on-one studio in Bangor.",
     category: "Local",
     date: "April 19, 2026",
     readTime: "4 min read",

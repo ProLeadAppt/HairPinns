@@ -36,7 +36,7 @@ const post = {
         },
         {
           heading: "Our Top Leave-In Picks at Hair Pinns",
-          content: "After testing every leave-in we stock on clients in the salon, these are the three I reach for most:\n\nPure Precious Ends, a lightweight leave-in treatment with organic goji berry extract and vitamin E. Seals split ends, prevents breakage, adds shine without weighing hair down. My go-to for dry, frazzled, or colour-treated ends.\n\nJuuce Reviva Foam, a weightless hydrating foam, perfect for fine hair that gets weighed down by creams. Detangles, fights frizz, and protects from environmental stress.\n\nPure Guardian Angel, a leave-in mist that detangles, hydrates, and protects against heat. Sulphate- and paraben-free, with certified organic ingredients. Ideal for daily use on most hair types.\n\nAll three are available at hairpinns.com with free shipping over $150 Australia-wide."
+          content: "After testing every leave-in we stock on clients in the salon, these are the three I reach for most:\n\nPure Precious Ends, a lightweight leave-in treatment with organic goji berry extract and vitamin E. Seals split ends, prevents breakage, adds shine without weighing hair down. My go-to for dry, frazzled, or colour-treated ends.\n\nJuuce Reviva Foam, a weightless hydrating foam, perfect for fine hair that gets weighed down by creams. Detangles, fights frizz, and protects from environmental stress.\n\nPure Guardian Angel, a leave-in mist that detangles, hydrates, and protects against heat. Sulphate- and paraben-free, with certified organic ingredients. Ideal for daily use on most hair types.\n\nAll three are available at Hair Pinns online and in the salon."
         }
       ],
       productModule: {
@@ -60,24 +60,16 @@ const post = {
       ],
       faqSection: [
         {
-          question: "Is Hair Pinns a real salon I can visit?",
-          answer: "Yes, Hair Pinns is in Bangor, NSW, and has been at the same location since 2009. You can book online or call for a free 10-minute consultation.",
+          question: "When should you use a leave-in conditioner?",
+          answer: "Use a leave-in after every wash on damp, towel-dried hair, from the mid-lengths to the ends and never on the scalp. It matters most before heat styling, on humid Sydney days and after colour, bleach or smoothing treatments. It works with your normal conditioner, it does not replace it.",
         },
         {
-          question: "What services does Hair Pinns offer?",
-          answer: "Cuts, colour, foils, keratin smoothing, QIQI Vega, Nanoplasty, hair extensions, and bridal styling. Jena personally handles all smoothing, extensions, and bridal work.",
+          question: "Can you use leave-in conditioner every day?",
+          answer: "Yes. Daily use is fine for most hair types, as long as you use the right amount. Think a 10-cent piece for short hair and a 50-cent piece for long hair, applied to the ends. If your hair feels heavy or greasy, switch to a lighter foam or mist rather than stopping altogether.",
         },
         {
-          question: "Do you ship products Australia-wide?",
-          answer: "Yes, free shipping on orders over $150, flat $10 under that. Same-day dispatch for orders placed before 1pm AEDT.",
-        },
-        {
-          question: "Can I book a free consultation?",
-          answer: "Yes, every new client gets a free 10-minute consultation, redeemable on the first service. Online booking shows real-time availability.",
-        },
-        {
-          question: "What payment methods do you accept?",
-          answer: "Visa, Mastercard, AmEx, Afterpay (4 interest-free payments), and cash. Afterpay is available on all services and products.",
+          question: "Do you put leave-in conditioner on wet or dry hair?",
+          answer: "Damp hair is the one to use. Towel-dry first, because soaking wet hair dilutes the product and it slides off. Apply to the mid-lengths and ends, comb it through with a Wet Brush, then style as usual. On dry hair, use a small amount on the ends as a mid-week refresh.",
         }
       ],
     },

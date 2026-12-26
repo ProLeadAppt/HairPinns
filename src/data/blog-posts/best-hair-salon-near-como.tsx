@@ -3,10 +3,10 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 
 const post = {
     slug: "best-hair-salon-near-como",
-    title: "Best Hair Salon Near Como: What the Locals Say",
-    seoTitle: "Hair Salon Near Como: Local Guide | Hair Pinns",
-    metaDescription: "Looking for a hairdresser near Como? Discover one-on-one colour, smoothing and cuts with Jena at Hair Pinns in Bangor, with free parking out front.",
-    excerpt: "Looking for a hairdresser near Como? Hair Pinns is Jena's one-on-one studio in Bangor, with parking at the salon.",
+    title: "Planning Your Hair Appointment from Como",
+    seoTitle: "Planning Your Hair Appointment from Como | Hair Pinns",
+    metaDescription: "Planning a salon visit from Como? See how Jena plans one-on-one colour, smoothing and cuts at Hair Pinns in Bangor, plus booking tips.",
+    excerpt: "Planning a visit from Como? Hair Pinns is Jena's one-on-one studio in Bangor, with parking at the salon.",
     category: "Local",
     date: "April 19, 2026",
     readTime: "4 min read",

@@ -3,10 +3,10 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 
 const post = {
     slug: "best-hair-salon-near-illawong",
-    title: "Best Hair Salon Near Illawong: What the Locals Say",
-    seoTitle: "Hair Salon Near Illawong: Local Guide | Hair Pinns",
-    metaDescription: "Looking for a hair salon near Illawong? Visit Jena at Hair Pinns in nearby Bangor for one-on-one colour, smoothing, cuts and free parking.",
-    excerpt: "Looking for a hair salon near Illawong? Hair Pinns is Jena's one-on-one studio in nearby Bangor, with street parking at the salon.",
+    title: "Planning Your Hair Appointment from Illawong",
+    seoTitle: "Planning Your Hair Appointment from Illawong | Hair Pinns",
+    metaDescription: "Planning a salon visit from Illawong? See how Jena plans one-on-one colour, smoothing and cuts at Hair Pinns in nearby Bangor.",
+    excerpt: "Planning a visit from Illawong? Hair Pinns is Jena's one-on-one studio in nearby Bangor, with street parking at the salon.",
     category: "Local",
     date: "April 19, 2026",
     readTime: "4 min read",

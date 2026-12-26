@@ -368,7 +368,7 @@ export const blogSummaries: BlogSummary[] = [
   {
     slug: 'best-hair-salon-near-menai',
     title: 'Planning Your Hair Appointment from Menai',
-    excerpt: "Looking for a hair salon near Menai? Here is the short trip to Hair Pinns in Bangor, and how Jena plans colour, smoothing and cuts one-on-one.",
+    excerpt: "Planning a visit from Menai? Here is the short trip to Hair Pinns in Bangor, and how Jena plans colour, smoothing and cuts one-on-one.",
     category: 'Local',
     date: 'April 19, 2026',
     readTime: '5 min read',
@@ -545,8 +545,8 @@ export const blogSummaries: BlogSummary[] = [
   },
   {
     slug: 'best-hair-salon-near-illawong',
-    title: 'Best Hair Salon Near Illawong: What the Locals Say',
-    excerpt: "Looking for a hair salon near Illawong? Hair Pinns is Jena's one-on-one studio in nearby Bangor, with street parking at the salon.",
+    title: 'Planning Your Hair Appointment from Illawong',
+    excerpt: "Planning a visit from Illawong? Hair Pinns is Jena's one-on-one studio in nearby Bangor, with street parking at the salon.",
     category: 'Local',
     date: 'April 19, 2026',
     readTime: '4 min read',
@@ -555,8 +555,8 @@ export const blogSummaries: BlogSummary[] = [
   },
   {
     slug: 'best-hair-salon-near-sutherland',
-    title: 'Best Hair Salon Near Sutherland: What the Locals Say',
-    excerpt: "Looking for a hairdresser near Sutherland? Many locals head up Old Illawarra Road to Jena's one-on-one studio in Bangor.",
+    title: 'Planning Your Hair Appointment from Sutherland',
+    excerpt: "Planning a visit from Sutherland? Many locals head up Old Illawarra Road to Jena's one-on-one studio in Bangor.",
     category: 'Local',
     date: 'April 19, 2026',
     readTime: '4 min read',
@@ -565,8 +565,8 @@ export const blogSummaries: BlogSummary[] = [
   },
   {
     slug: 'best-hair-salon-near-cronulla',
-    title: 'Best Hair Salon Near Cronulla: What the Locals Say',
-    excerpt: "Looking for a hairdresser near Cronulla? Here is why some locals leave the beach strip for Jena's one-on-one studio in Bangor.",
+    title: 'Planning Your Hair Appointment from Cronulla',
+    excerpt: "Planning a visit from Cronulla? Here is why some locals leave the beach strip for Jena's one-on-one studio in Bangor.",
     category: 'Local',
     date: 'April 19, 2026',
     readTime: '4 min read',
@@ -575,8 +575,8 @@ export const blogSummaries: BlogSummary[] = [
   },
   {
     slug: 'best-hair-salon-near-como',
-    title: 'Best Hair Salon Near Como: What the Locals Say',
-    excerpt: "Looking for a hairdresser near Como? Hair Pinns is Jena's one-on-one studio in Bangor, with parking at the salon.",
+    title: 'Planning Your Hair Appointment from Como',
+    excerpt: "Planning a visit from Como? Hair Pinns is Jena's one-on-one studio in Bangor, with parking at the salon.",
     category: 'Local',
     date: 'April 19, 2026',
     readTime: '4 min read',
@@ -596,7 +596,7 @@ export const blogSummaries: BlogSummary[] = [
   {
     slug: 'best-hair-salon-near-engadine',
     title: 'Planning Your Hair Appointment from Engadine',
-    excerpt: "Searching for a hair salon near Engadine? Hair Pinns is Jena's one-on-one studio in Bangor, with street parking and online booking.",
+    excerpt: "Planning a visit from Engadine? Hair Pinns is Jena's one-on-one studio in Bangor, with street parking and online booking.",
     category: 'Local',
     date: 'April 19, 2026',
     readTime: '4 min read',
