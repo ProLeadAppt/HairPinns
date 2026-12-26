@@ -35,7 +35,7 @@ export const blogTopics: BlogTopic[] = [
     title: "Smoothing and Straight Up",
     description: "Straight Up Smoothing, keratin and frizz control.",
     blurb: "Straight Up grows out, suits all hair types, and here is how to look after it.",
-    serviceHub: {"label":"Straight Up Smoothing","href":"/services/smoothing/mid-length-straight-up-smoothing"},
+    serviceHub: {"label":"Straight Up Smoothing","href":"/straight-up-smoothing"},
     image: smoothingImage,
     imageAlt: "Long brunette hair from behind after Straight Up smoothing at Hair Pinns, sleek and glossy",
     keywords: ["straight up","smoothing","keratin","qiqi","vega","frizz"],

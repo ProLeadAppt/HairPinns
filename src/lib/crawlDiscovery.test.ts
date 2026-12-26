@@ -14,8 +14,12 @@ describe("crawler discovery surfaces", () => {
 
   it("renders the curated catalogue taxonomy and seasonal links for crawlers", () => {
     const source = read("src/pages/Collections.tsx");
-    expect(source).toContain("SHOP_TAXONOMY.map((group)");
-    expect(source).toContain("group.destinations.map((destination");
+    expect(source).toContain("Shop by Hair Goal");
+    expect(source).toContain("Shop by Brand");
+    expect(source).toContain("Kids & Accessories");
+    expect(source).toContain("SHOP_BY_HAIR_NEED");
+    expect(source).toContain("SHOP_BY_BRAND");
+    expect(source).toContain("KIDS_AND_ACCESSORIES");
     expect(source).not.toContain("Christmas packs are sold out.");
     expect(source).not.toContain("CHRISTMAS_PRODUCTS.map((product");
     expect(source).toContain("prerenderReady");

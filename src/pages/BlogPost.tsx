@@ -15,6 +15,8 @@ import ArticleFigure from "@/components/blog/ArticleFigure";
 import BeforeAfter from "@/components/blog/BeforeAfter";
 import BookPrompt from "@/components/blog/BookPrompt";
 import PullQuote from "@/components/blog/PullQuote";
+import JenaExplainsVideo from "@/components/media/JenaExplainsVideo";
+import { blogJenaVideo } from "@/data/jenaExplainsVideos";
 import SectionBody from "@/components/blog/SectionBody";
 import SocialShareBar from "@/components/blog/SocialShareBar";
 import PostLayout from "@/components/blog/PostLayout";
@@ -165,6 +167,7 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
           {post.content.quickAnswer ? (
             <QuickAnswer question={post.content.quickAnswer.question} answer={post.content.quickAnswer.answer} />
           ) : null}
+          <JenaExplainsVideo video={blogJenaVideo(post.slug)} />
           <p className="mb-10 max-w-[68ch] text-[1.125rem] leading-[1.75] text-pretty">{renderInlineLinks(post.content.introduction)}</p>
           {post.content.pullQuote ? <PullQuote quote={post.content.pullQuote} /> : null}
           {post.content.beforeAfter ? <BeforeAfter {...post.content.beforeAfter} /> : null}

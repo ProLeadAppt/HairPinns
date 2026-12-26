@@ -6,6 +6,8 @@ import {
   isPublicCollectionHandle as isPublicCollectionHandleData,
   PUBLIC_COLLECTION_HANDLES as PUBLIC_COLLECTION_HANDLES_DATA,
   SECONDARY_BRANDS as SECONDARY_BRANDS_DATA,
+  KIDS_AND_ACCESSORIES as KIDS_AND_ACCESSORIES_DATA,
+  SHOP_BY_BRAND as SHOP_BY_BRAND_DATA,
   SHOP_BY_HAIR_NEED as SHOP_BY_HAIR_NEED_DATA,
   SHOP_BY_PRODUCT as SHOP_BY_PRODUCT_DATA,
   SHOP_TAXONOMY as SHOP_TAXONOMY_DATA,
@@ -21,7 +23,7 @@ export interface CommerceDestination {
 }
 
 export interface CommerceTaxonomyGroup {
-  id: "hair-need" | "product" | "brand";
+  id: "hair-need" | "product" | "brand" | "kids";
   label: string;
   heading: string;
   description: string;
@@ -41,6 +43,8 @@ export const SHOP_BY_HAIR_NEED = SHOP_BY_HAIR_NEED_DATA as CommerceDestination[]
 export const SHOP_BY_CONCERN = SHOP_BY_HAIR_NEED;
 export const SHOP_BY_PRODUCT = SHOP_BY_PRODUCT_DATA as CommerceDestination[];
 export const FEATURED_BRANDS = FEATURED_BRANDS_DATA as CommerceDestination[];
+export const SHOP_BY_BRAND = SHOP_BY_BRAND_DATA as CommerceDestination[];
+export const KIDS_AND_ACCESSORIES = KIDS_AND_ACCESSORIES_DATA as CommerceDestination[];
 export const SECONDARY_BRANDS = SECONDARY_BRANDS_DATA as CommerceDestination[];
 export const SHOP_TAXONOMY = SHOP_TAXONOMY_DATA as CommerceTaxonomyGroup[];
 export const CHRISTMAS_PRODUCTS = CHRISTMAS_PRODUCTS_DATA as SeasonalProductDestination[];

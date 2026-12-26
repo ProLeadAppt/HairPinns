@@ -289,8 +289,10 @@ test('mobile menu and sticky action remain commerce first', async ({ page }) => 
     }
   });
   await expect(bar).toBeVisible();
-  await expect(bar.getByRole('link', { name: 'Shop all products' })).toHaveAttribute('href', '/collections');
-  await expect(bar.getByRole('link', { name: /book salon/i })).toHaveAttribute('href', /fresha\.com/);
+  await expect(bar.getByRole('link', { name: 'Shop' })).toHaveAttribute('href', '/collections');
+  await expect(bar.getByRole('link', { name: 'Straight Up' })).toHaveAttribute('href', '/straight-up-smoothing');
+  await expect(bar.getByRole('link', { name: 'Advice' })).toHaveAttribute('href', '/blog');
+  await expect(bar.getByRole('link', { name: /Book salon/i })).toHaveAttribute('href', /fresha\.com/);
 
   await page.evaluate(async () => {
     for (let step = 0; step < 30; step += 1) {
@@ -311,42 +313,33 @@ test('featured brand catalogue remains visible and responsive', async ({ page })
   ];
 
   const expectedBrands = [
-    'Hair Pinns',
     'Juuce',
     'Pure',
     'QIQI',
     'Aromaganic',
     'Wet Brush',
-    'Island Vibes',
-    'Poppet Locks',
-    'The Perfect Pony',
     'Brushworx',
     'Silver Bullet',
+    'Island Vibes',
   ];
 
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
     await page.goto('/collections', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('tab', { name: 'Brand' }).click();
 
-    const brandPanel = page.getByRole('tabpanel', { name: 'Brand' });
-    await expect(brandPanel.locator('h3')).toHaveText(expectedBrands);
-    await expect(brandPanel.getByRole('link', { name: /Hair Pinns/i }).first()).toHaveAttribute(
-      'href',
-      '/collections/hair-pinns-accessories/',
-    );
-    await expect(brandPanel.getByRole('link', { name: /Island Vibes/i }).first()).toHaveAttribute(
+    await expect(page.locator('[aria-labelledby="shop-by-brand"] h3')).toHaveText(expectedBrands);
+    await expect(page.getByRole('link', { name: /Island Vibes/i }).first()).toHaveAttribute(
       'href',
       '/collections/island-vibes-tanning/',
     );
-    await expect(brandPanel.getByRole('link', { name: /Poppet Locks/i }).first()).toHaveAttribute(
+    await expect(page.getByRole('link', { name: /Poppet Locks/i }).first()).toHaveAttribute(
       'href',
       '/collections/poppet-locks-reuseable-hair-extension-ponytails/',
     );
-    await expect(brandPanel.getByRole('link', { name: /Brushworx/i })).toHaveAttribute('href', '/products/brushworx-mystique-round-brush/');
-    await expect(brandPanel.getByRole('link', { name: /Silver Bullet/i })).toHaveAttribute('href', '/products/untitled-sep30_09-20-43/');
-    await expect(brandPanel.getByRole('link', { name: /Rose Sunkiss/i })).toHaveCount(0);
-    await expect(brandPanel.getByRole('link', { name: /Brushworx/i }).locator('img')).toHaveAttribute('src', /20882.jpg/);
+    await expect(page.getByRole('link', { name: /Brushworx/i })).toHaveAttribute('href', '/products/brushworx-mystique-round-brush/');
+    await expect(page.getByRole('link', { name: /Silver Bullet/i })).toHaveAttribute('href', '/collections/hair-tools-brushes/');
+    await expect(page.getByRole('link', { name: /Rose Sunkiss/i })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /Brushworx/i }).locator('img')).toHaveAttribute('src', /20882.jpg/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
   }
 });
@@ -398,7 +391,7 @@ test('sticky commerce bar yields to the contained salon close and restores above
   await expect(guideHeading).toBeVisible();
   await expect(bar).toBeVisible();
   await expect(scrollTop).toBeVisible();
-  await expect(bar.getByRole('link', { name: 'Shop all products' })).toHaveAttribute('href', '/collections');
+  await expect(bar.getByRole('link', { name: 'Shop' })).toHaveAttribute('href', '/collections');
 
   await salonHeading.scrollIntoViewIfNeeded();
   await expect(bar).toHaveCount(0);

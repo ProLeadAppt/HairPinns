@@ -47,6 +47,8 @@ import { productOptionGuidance } from "@/lib/productOptionGuidance";
 import { getProductAdvice } from "@/lib/productAdvice";
 import { getProductSeoOverride } from "@/lib/productSeo";
 import { ProductDescription } from "@/components/product/ProductDescription";
+import JenaExplainsVideo from "@/components/media/JenaExplainsVideo";
+import { productJenaVideo } from "@/data/jenaExplainsVideos";
 
 const buildShopifySrcSet = (url: string, widths: number[]) =>
   widths.map((width) => `${shopifyImage(url, width)} ${width}w`).join(", ");
@@ -798,14 +800,19 @@ const ProductDetail = () => {
                     <p className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-[hsl(var(--hp-ink)/0.76)]">Digital delivery</p>
                     <p className="mt-2 text-sm leading-6 text-[hsl(var(--hp-ink)/0.72)]">Delivered by email. No physical shipping is required.</p>
                   </> : <>
-                  <p className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-[hsl(var(--hp-ink)/0.76)]">Shipping across Australia</p>
-                  <p className="mt-2 text-sm leading-6 text-[hsl(var(--hp-ink)/0.72)]">Allow 1 to 2 business days for processing. Transit estimates start after dispatch and vary by destination. Preorders and items available to order may need extra time before dispatch. Check the product description for availability. Express shipping does not bring forward preorder dispatch.</p>
-                  <dl className="mt-2 text-sm text-[hsl(var(--hp-ink)/0.72)]">
-                    <div className="flex min-h-11 items-center justify-between border-t border-[hsl(var(--after-hours-plum)/0.14)]"><dt>Standard</dt><dd>$9.95 · See destination estimates</dd></div>
-                    <div className="flex min-h-11 items-center justify-between border-t border-[hsl(var(--after-hours-plum)/0.14)]"><dt>Express</dt><dd>$14.95 · Timing varies by destination</dd></div>
-                    <div className="flex min-h-11 items-center justify-between border-t border-[hsl(var(--after-hours-plum)/0.14)]"><dt>Orders {FREE_SHIPPING_THRESHOLD_DISPLAY}+</dt><dd>Free standard</dd></div>
-                  </dl>
-                  <Link to="/policies/shipping" className="inline-flex min-h-11 items-center text-sm font-medium text-[hsl(var(--hp-ink))] underline underline-offset-4">Read shipping policy</Link>
+                  <p className="text-sm font-semibold text-[hsl(var(--hp-ink))]">Free Australian shipping over {FREE_SHIPPING_THRESHOLD_DISPLAY}</p>
+                  <details className="mt-2">
+                    <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-[hsl(var(--hp-ink))] underline underline-offset-4">
+                      Shipping details
+                    </summary>
+                    <p className="mt-2 text-sm leading-6 text-[hsl(var(--hp-ink)/0.72)]">Allow 1 to 2 business days for processing. Transit estimates start after dispatch and vary by destination. Preorders and items available to order may need extra time before dispatch. Check the product description for availability. Express shipping does not bring forward preorder dispatch.</p>
+                    <dl className="mt-2 text-sm text-[hsl(var(--hp-ink)/0.72)]">
+                      <div className="flex min-h-11 items-center justify-between border-t border-[hsl(var(--after-hours-plum)/0.14)]"><dt>Standard</dt><dd>$9.95 · See destination estimates</dd></div>
+                      <div className="flex min-h-11 items-center justify-between border-t border-[hsl(var(--after-hours-plum)/0.14)]"><dt>Express</dt><dd>$14.95 · Timing varies by destination</dd></div>
+                      <div className="flex min-h-11 items-center justify-between border-t border-[hsl(var(--after-hours-plum)/0.14)]"><dt>Orders {FREE_SHIPPING_THRESHOLD_DISPLAY}+</dt><dd>Free standard</dd></div>
+                    </dl>
+                    <Link to="/policies/shipping" className="inline-flex min-h-11 items-center text-sm font-medium text-[hsl(var(--hp-ink))] underline underline-offset-4">Read shipping policy</Link>
+                  </details>
                   </>}
                 </div>
 
@@ -916,6 +923,8 @@ const ProductDetail = () => {
 
 
         {product && <SilentErrorBoundary><ProductReviews key={product.id} productId={product.id} title={product.title} /></SilentErrorBoundary>}
+
+        <JenaExplainsVideo video={productJenaVideo(handle)} />
 
         {/* Product Recommendations - wrapped so failures don't break product page */}
         {product && (

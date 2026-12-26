@@ -34,6 +34,7 @@ Timezone: Australia/Sydney. Hours source checked 2026-07-25.
 ## Primary links
 
 - Salon services: https://hairpinns.com/services/
+- Straight Up Smoothing: https://hairpinns.com/straight-up-smoothing/
 - Book: https://hairpinns.com/booking/
 - Shop: https://hairpinns.com/collections/
 - Guides: https://hairpinns.com/blog/

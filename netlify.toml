@@ -32,6 +32,19 @@
   status = 301
   force = true
 
+# Broken Silver Bullet placeholder slug. Keep the tools collection as the live destination.
+[[redirects]]
+  from = "/products/untitled-sep30_09-20-43"
+  to = "/collections/hair-tools-brushes/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/untitled-sep30_09-20-43/"
+  to = "/collections/hair-tools-brushes/"
+  status = 301
+  force = true
+
 # Removed catalogue products. Christmas packs go to gift sets; the rest go to Shop.
 [[redirects]]
   from = "/products/christmas-packs"

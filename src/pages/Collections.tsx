@@ -1,5 +1,4 @@
 import { canonicalCommerceHref } from "@/lib/canonicalCommerceHref";
-import { useRef, useState, type KeyboardEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
@@ -11,7 +10,9 @@ import { BOOK_URL } from "@/config/bookingConfig";
 import { BUSINESS_NAP } from "@/config/businessConfig";
 import { collectionIndexSchema } from "@/lib/collectionIndexSchema";
 import {
-  SHOP_TAXONOMY,
+  KIDS_AND_ACCESSORIES,
+  SHOP_BY_BRAND,
+  SHOP_BY_HAIR_NEED,
   type CommerceDestination,
 } from "@/config/commerceNavigation";
 import DraftReviewNotice from "@/components/blog/DraftReviewNotice";
@@ -20,8 +21,7 @@ import { generateBreadcrumbSchema, generateStoreSchema } from "@/lib/schema";
 import { getOGImage } from "@/lib/sitemap";
 import { shopifyImage, shopifyImageWebp } from "@/lib/shopifyImage";
 import { useCollectionArtwork } from "@/hooks/useCollectionArtwork";
-
-type ShopPath = (typeof SHOP_TAXONOMY)[number]["id"];
+import ProductTypeFilterBar from "@/components/shop/ProductTypeFilterBar";
 
 const collectionImageSizes = "(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 25vw";
 const collectionImageWidths = [360, 480, 640, 800];
@@ -31,13 +31,13 @@ const buildShopifySrcSet = (url: string, webp = false) =>
     .map((width) => `${webp ? shopifyImageWebp(url, width) : shopifyImage(url, width)} ${width}w`)
     .join(", ");
 
-const DestinationCard = ({ destination, index }: { destination: CommerceDestination; index: number }) => (
+const DestinationCard = ({ destination }: { destination: CommerceDestination }) => (
   <li className="min-w-0">
     <Link
       to={canonicalCommerceHref(destination.href)}
-      className="group block h-full border-t border-[hsl(var(--after-hours-plum)/0.24)] pt-3 text-[hsl(var(--hp-ink))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--after-hours-copper))] focus-visible:ring-offset-4"
+      className="group block h-full border-t border-[hsl(var(--hp-lilac))] pt-3 text-[#1f1629] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--hp-purple))] focus-visible:ring-offset-4"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-[hsl(var(--after-hours-cream))]">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[hsl(var(--hp-lavender))]">
         <picture>
           <source type="image/webp" srcSet={buildShopifySrcSet(destination.image, true)} sizes={collectionImageSizes} />
           <img
@@ -52,45 +52,61 @@ const DestinationCard = ({ destination, index }: { destination: CommerceDestinat
             height="600"
           />
         </picture>
-        <span className="absolute left-3 top-3 bg-[hsl(var(--after-hours-plum))] px-2 py-1 text-[0.62rem] font-semibold tracking-[0.16em] text-[hsl(var(--after-hours-cream))]">
-          {String(index + 1).padStart(2, "0")}
-        </span>
       </div>
       <div className="pt-4">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-heading text-xl leading-tight transition-colors group-hover:text-[hsl(var(--after-hours-copper))] sm:text-2xl">
+          <h3 className="font-heading text-xl leading-tight transition-colors group-hover:text-[hsl(var(--hp-purple))] sm:text-2xl">
             {destination.name}
           </h3>
           <ArrowRight className="mt-1 h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </div>
-        <p className="mt-2 text-sm leading-6 text-[hsl(var(--hp-ink)/0.7)]">{destination.description}</p>
+        <p className="mt-2 text-sm leading-6 text-[#1f1629]/70">{destination.description}</p>
       </div>
     </Link>
   </li>
 );
 
+const ShopBand = ({
+  id,
+  heading,
+  description,
+  destinations,
+  artwork,
+}: {
+  id: string;
+  heading: string;
+  description: string;
+  destinations: CommerceDestination[];
+  artwork: Record<string, { url?: string } | undefined>;
+}) => (
+  <section className="border-b border-[hsl(var(--hp-lilac))] py-10 md:py-14" aria-labelledby={id}>
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 id={id} className="font-heading text-3xl text-[#1f1629] md:text-4xl">
+        {heading}
+      </h2>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-[#1f1629]/72">{description}</p>
+      <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
+        {destinations.map((destination) => (
+          <DestinationCard
+            key={destination.handle}
+            destination={{
+              ...destination,
+              image: destination.href.startsWith("/products/")
+                ? destination.image
+                : artwork[destination.handle]?.url || destination.image,
+            }}
+          />
+        ))}
+      </ul>
+    </div>
+  </section>
+);
+
 const Collections = () => {
-  const { artwork, loading: artworkLoading } = useCollectionArtwork(SHOP_TAXONOMY.flatMap(group => group.destinations.filter(destination => destination.href.startsWith("/collections/")).map(destination => destination.handle)));
-  const [activePath, setActivePath] = useState<ShopPath>("hair-need");
-  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const selectAndFocusTab = (index: number) => {
-    const group = SHOP_TAXONOMY[index];
-    if (!group) return;
-    setActivePath(group.id);
-    tabRefs.current[index]?.focus();
-  };
-  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    let nextIndex: number | null = null;
-
-    if (event.key === "ArrowRight") nextIndex = (index + 1) % SHOP_TAXONOMY.length;
-    if (event.key === "ArrowLeft") nextIndex = (index - 1 + SHOP_TAXONOMY.length) % SHOP_TAXONOMY.length;
-    if (event.key === "Home") nextIndex = 0;
-    if (event.key === "End") nextIndex = SHOP_TAXONOMY.length - 1;
-    if (nextIndex === null) return;
-
-    event.preventDefault();
-    selectAndFocusTab(nextIndex);
-  };
+  const handles = [...SHOP_BY_HAIR_NEED, ...SHOP_BY_BRAND, ...KIDS_AND_ACCESSORIES]
+    .filter((destination) => destination.href.startsWith("/collections/"))
+    .map((destination) => destination.handle);
+  const { artwork, loading: artworkLoading } = useCollectionArtwork(handles);
   const schemas = [
     collectionIndexSchema(),
     generateStoreSchema(),
@@ -101,10 +117,10 @@ const Collections = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="editorial-route min-h-screen bg-[#fbf8fc] text-[#1f1629]" data-collections-page="">
       <SEOHead
-        title="Shop Hair Products by Need, Product or Brand | Hair Pinns"
-        description="Find salon-selected hair care by hair need, product type or brand. Shop Hair Pinns, Juuce, Pure, QIQI, Island Vibes, Poppet Locks and more, with Australia-wide shipping."
+        title="Shop Hair Care by Goal, Brand or Kids Range | Hair Pinns"
+        description="Shop Hair Pinns by hair goal, brand, or kids and accessories. Juuce, Pure, QIQI, Wet Brush and more, with Australia-wide shipping."
         canonical="https://hairpinns.com/collections"
         ogImage={getOGImage("collection")}
         ogType="website"
@@ -114,113 +130,65 @@ const Collections = () => {
 
       <Header />
       <DraftReviewNotice approver="Jena" items={DECEMBER_DRAFT_ITEMS} />
-      <div className="border-b border-[hsl(var(--after-hours-plum)/0.16)] bg-[hsl(var(--after-hours-paper))]">
+      <div className="border-b border-[hsl(var(--hp-lilac))] bg-white">
         <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Shop" }]} />
         </div>
       </div>
 
       <main id="main-content" tabIndex={-1}>
-        <section className="border-b border-[hsl(var(--after-hours-plum)/0.18)] bg-[hsl(var(--after-hours-cream))] py-8 sm:py-12 lg:py-16">
+        <section className="border-b border-[hsl(var(--hp-lilac))] bg-white py-10 sm:py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p className="after-hours-kicker text-[hsl(var(--hp-ink)/0.76)]">Shop / Hair Pinns</p>
-            <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_30rem] lg:items-end lg:gap-16">
-              <h1 className="max-w-[11ch] font-heading text-[clamp(2.75rem,7vw,6.8rem)] leading-[0.93] tracking-[-0.045em] text-[hsl(var(--hp-ink))]">
-                Find your hair care.
-              </h1>
-              <div className="border-t border-[hsl(var(--after-hours-plum)/0.22)] pt-4">
-                <p className="text-base font-semibold leading-7 text-[hsl(var(--hp-ink))]">Shop Jena's salon-selected shelf by hair need, product or brand.</p>
-              </div>
-            </div>
+            <p className="text-sm font-semibold tracking-[0.04em] text-[hsl(var(--hp-purple))]">Shop Hair Pinns</p>
+            <h1 className="mt-4 max-w-[14ch] font-heading text-[clamp(2.5rem,6vw,4.8rem)] leading-[0.96] tracking-[-0.03em]">
+              Find your hair care.
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-[#1f1629]/80">
+              Start with a hair goal, a brand Jena stocks, or the kids and accessories shelf. Product type sits on each collection as a filter.
+            </p>
           </div>
         </section>
 
-        <section className="bg-[hsl(var(--after-hours-paper))] py-7 md:py-14" aria-labelledby="shop-path-heading">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col gap-4 border-b border-[hsl(var(--after-hours-plum)/0.2)] pb-5 lg:flex-row lg:items-end lg:justify-between">
-              <div>
-                <p className="after-hours-kicker text-[hsl(var(--hp-ink)/0.72)]">01 / Choose your path</p>
-                <h2 id="shop-path-heading" className="mt-2 font-heading text-2xl leading-none text-[hsl(var(--hp-ink))] md:text-4xl">Shop by</h2>
-              </div>
-              <div className="grid grid-cols-3 border border-[hsl(var(--after-hours-plum)/0.24)]" role="tablist" aria-label="Ways to shop" aria-orientation="horizontal">
-                {SHOP_TAXONOMY.map((group, index) => {
-                  const selected = activePath === group.id;
-                  return (
-                    <button
-                      key={group.id}
-                      id={`shop-tab-${group.id}`}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      aria-controls={`shop-panel-${group.id}`}
-                      tabIndex={selected ? 0 : -1}
-                      onClick={() => setActivePath(group.id)}
-                      onKeyDown={(event) => handleTabKeyDown(event, index)}
-                      ref={(node) => {
-                        tabRefs.current[index] = node;
-                      }}
-                      className={`min-h-12 border-r border-[hsl(var(--after-hours-plum)/0.2)] px-4 text-sm font-semibold last:border-r-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[hsl(var(--after-hours-copper))] ${selected ? "bg-[hsl(var(--after-hours-plum))] text-[hsl(var(--after-hours-cream))]" : "bg-transparent text-[hsl(var(--hp-ink))] hover:bg-[hsl(var(--after-hours-plum)/0.06)]"}`}
-                    >
-                      {group.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+        <ProductTypeFilterBar />
 
-            {SHOP_TAXONOMY.map((group) => (
-              <div
-                key={group.id}
-                id={`shop-panel-${group.id}`}
-                role="tabpanel"
-                aria-labelledby={`shop-tab-${group.id}`}
-                hidden={activePath !== group.id}
-                className="pt-6 md:pt-9"
-              >
-                <div className="mb-5 max-w-2xl md:mb-8">
-                  <h2 className="font-heading text-2xl text-[hsl(var(--hp-ink))] md:text-3xl">{group.heading}</h2>
-                  <p className="mt-2 text-sm leading-6 text-[hsl(var(--hp-ink)/0.7)]">{group.description}</p>
-                </div>
-                <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-7 lg:grid-cols-4">
-                  {group.destinations.map((destination, index) => (
-                    <DestinationCard key={destination.handle} destination={{ ...destination, image: destination.href.startsWith('/products/') ? destination.image : artwork[destination.handle]?.url || '/placeholder.svg' }} index={index} />
-                  ))}
-                </ul>
-                {group.secondaryDestinations?.length ? (
-                  <div className="mt-12 border-t border-[hsl(var(--after-hours-plum)/0.2)] pt-6">
-                    <p className="after-hours-kicker text-[hsl(var(--hp-ink)/0.72)]">More brands</p>
-                    <ul className="mt-4 grid gap-0 border-t border-[hsl(var(--after-hours-plum)/0.16)] sm:grid-cols-3">
-                      {group.secondaryDestinations.map((destination) => (
-                        <li key={destination.handle} className="border-b border-[hsl(var(--after-hours-plum)/0.16)] sm:border-r sm:last:border-r-0">
-                          <Link to={canonicalCommerceHref(destination.href)} className="flex min-h-12 items-center justify-between px-3 text-sm font-semibold text-[hsl(var(--hp-ink))] hover:text-[hsl(var(--after-hours-copper))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[hsl(var(--after-hours-copper))]">
-                            {destination.name}<ArrowRight className="h-4 w-4" aria-hidden="true" />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        </section>
+        <ShopBand
+          id="shop-by-hair-goal"
+          heading="Shop by Hair Goal"
+          description="Seven clear paths for frizz, heat, blonde, fine hair, curls, scalp, and colour."
+          destinations={SHOP_BY_HAIR_NEED}
+          artwork={artwork}
+        />
+        <ShopBand
+          id="shop-by-brand"
+          heading="Shop by Brand"
+          description="Juuce, Pure, QIQI, Aromaganic, Wet Brush, Brushworx, Silver Bullet, and Island Vibes."
+          destinations={SHOP_BY_BRAND}
+          artwork={artwork}
+        />
+        <ShopBand
+          id="shop-kids-accessories"
+          heading="Kids & Accessories"
+          description="Poppet Locks, The Perfect Pony, hair accessories, and kids gifts."
+          destinations={KIDS_AND_ACCESSORIES}
+          artwork={artwork}
+        />
 
-        <section className="bg-[hsl(var(--after-hours-cream))] py-14 md:py-20">
+        <section className="bg-white py-14 md:py-20">
           <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_30rem] lg:items-end lg:gap-16 lg:px-8">
             <div>
-              <p className="after-hours-kicker text-[hsl(var(--hp-ink)/0.72)]">Need a second opinion?</p>
-              <h2 className="mt-4 max-w-[12ch] font-heading text-4xl leading-[0.98] text-[hsl(var(--hp-ink))] md:text-5xl">Not sure what's right for your hair?</h2>
+              <p className="text-sm font-semibold text-[hsl(var(--hp-purple))]">Need a second opinion?</p>
+              <h2 className="mt-4 max-w-[14ch] font-heading text-4xl leading-[0.98] md:text-5xl">Not sure what is right for your hair?</h2>
             </div>
-            <div className="border-t border-[hsl(var(--after-hours-plum)/0.22)] pt-5">
-              <p className="text-base leading-7 text-[hsl(var(--hp-ink)/0.74)]">Send Jena your product question or call for personalised advice.</p>
+            <div className="border-t border-[hsl(var(--hp-lilac))] pt-5">
+              <p className="text-base leading-7 text-[#1f1629]/74">Send Jena your product question or call for personalised advice.</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <Button variant="default" size="lg" asChild className="min-h-11 w-full rounded-none bg-[hsl(var(--hp-purple))] px-8 text-white sm:w-auto">
+                <Button variant="default" size="lg" asChild className="min-h-11 w-full rounded-full bg-[hsl(var(--hp-purple))] px-8 text-white sm:w-auto">
                   <Link to="/contact">Ask Jena</Link>
                 </Button>
-                <Button variant="outline" size="lg" asChild className="min-h-11 w-full rounded-none border-[hsl(var(--after-hours-plum)/0.35)] px-8 sm:w-auto">
+                <Button variant="outline" size="lg" asChild className="min-h-11 w-full rounded-full border-[hsl(var(--hp-purple))] px-8 sm:w-auto">
                   <a href={BUSINESS_NAP.phone.tel}>Call Jena now</a>
                 </Button>
-                <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-medium text-[hsl(var(--hp-ink))] underline underline-offset-4">Or book direct</a>
+                <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4">Or book direct</a>
               </div>
             </div>
           </div>

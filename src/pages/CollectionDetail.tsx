@@ -34,6 +34,7 @@ import KidsGiftPackBuilder from "@/components/shop/KidsGiftPackBuilder";
 import KidsGiftCollectionCard from "@/components/shop/KidsGiftCollectionCard";
 import { DIY_KIDS_GIFTS } from "@/config/commerceNavigation";
 import { useCollectionArtwork } from "@/hooks/useCollectionArtwork";
+import ProductTypeFilterBar from "@/components/shop/ProductTypeFilterBar";
 
 const CollectionDetail = () => {
   const { slug } = useParams(); // Route uses :slug, not :handle
@@ -361,6 +362,8 @@ const CollectionDetail = () => {
       {/* ExitIntentModal removed */}
       
       <main id="main-content" tabIndex={-1}>
+        <ProductTypeFilterBar currentHandle={handle} />
+
         {/* Breadcrumbs */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
             <Breadcrumbs 

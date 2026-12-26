@@ -78,7 +78,7 @@ const StraightUpShowcase = () => {
               Book Straight Up
             </a>
             <Link
-              to="/services/smoothing/mid-length-straight-up-smoothing"
+              to="/straight-up-smoothing"
               className="inline-flex min-h-12 items-center justify-center rounded-full border border-[hsl(var(--hp-purple))] px-6 text-sm font-semibold text-[#1f1629] hover:bg-[hsl(var(--hp-lavender))]"
             >
               See full treatment details

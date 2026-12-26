@@ -240,7 +240,7 @@ const Footer = () => {
               <p className="mb-3 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--after-hours-copper))]">
                 Popular guides
               </p>
-              <Link to="/blog/whats-a-straight-up-smoothing-treatment" className={`${linkClass} w-full`}>Straight Up</Link>
+              <Link to="/straight-up-smoothing" className={`${linkClass} w-full`}>Straight Up</Link>
               <Link to="/blog/topic/colour" className={`${linkClass} w-full`}>Colour care</Link>
               <Link to="/blog/?q=frizz" className={`${linkClass} w-full`}>Frizz</Link>
               <Link to="/blog/topic/gifts-products" className={`${linkClass} w-full`}>Gifts</Link>

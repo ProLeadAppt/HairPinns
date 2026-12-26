@@ -348,7 +348,8 @@ assert.match(stickyBarSource, /requestAnimationFrame[\s\S]*cancelAnimationFrame/
 assert.match(stickyBarSource, /window\.scrollY > 400/, 'Sticky commerce bar must retain its scroll threshold');
 assert.match(stickyBarSource, /passedScrollThreshold && !dockBlocked/, 'Sticky commerce bar must retain shared blocker suppression');
 assert.match(stickyBarSource, /data-mobile-action-dock=""/, 'Sticky commerce bar must expose the shared mobile-dock contract');
-assert.match(stickyBarSource, /to="\/collections"[\s\S]*href=\{BOOK_URL\}/, 'Sticky commerce bar must retain product-first and secondary salon actions');
+assert.match(stickyBarSource, /to="\/collections"[\s\S]*to="\/straight-up-smoothing"[\s\S]*to="\/blog"[\s\S]*href=\{BOOK_URL\}/, 'Sticky commerce bar must expose Shop, Straight Up, Advice, and Book');
+assert.match(stickyBarSource, /safe-area-inset-bottom/, 'Sticky commerce bar must keep safe-area bottom padding');
 
 const scrollTopSource = await readFile(path.join(ROOT, 'src/components/ScrollToTopButton.tsx'), 'utf8');
 const motionSource = await readFile(path.join(ROOT, 'src/lib/motion.ts'), 'utf8');
@@ -391,6 +392,7 @@ assert.match(headerSource, /usePromotionNow[\s\S]*const headerPromotion = getHea
 assert.match(headerSource, /data-cta-offer=\{headerPromotion\.id\}[\s\S]*trackPromoClick\("header_promo_strip"/, 'Header promo must retain click attribution and offer identity');
 assert.match(headerSource, /hidden items-center gap-5 xl:flex[\s\S]*xl:hidden/, 'Full desktop navigation must wait until xl while tablet keeps the stable drawer');
 assert.match(headerSource, /Straight Up Smoothing[\s\S]*Salon Services[\s\S]*Advice[\s\S]*About Jena/, 'Desktop navigation must keep the five approved routes, with Straight Up second');
+assert.match(headerSource, /to: "\/straight-up-smoothing"/, 'Straight Up navigation must point at the dedicated hub');
 assert.match(headerSource, /aria-label="Mobile navigation"[\s\S]*NAV_ITEMS\.map/, 'Mobile navigation must reuse the same five approved routes');
 assert.doesNotMatch(headerSource, /to="\/contact"/, 'Contact must leave the header and stay on About Jena and the footer');
 assert.match(headerSource, /aria-label=\{itemCount > 0 \? `View cart[\s\S]*xl:hidden[\s\S]*aria-haspopup="dialog"/, 'Mobile header must expose direct cart access before the menu');
@@ -415,15 +417,19 @@ const breadcrumbsSource = await readFile(path.join(ROOT, 'src/components/Breadcr
 assert.match(breadcrumbsSource, /<Fragment[\s\S]*<BreadcrumbItem>[\s\S]*<BreadcrumbSeparator/, 'Breadcrumbs must keep valid ordered-list semantics without div wrappers');
 assert.doesNotMatch(breadcrumbsSource, /<div key=\{index\}/, 'Breadcrumb lists must not wrap list items in direct div children');
 assert.match(indexCss, /--after-hours-paper:\s*var\(--hp-white\)/, 'Legacy paper surfaces must use the approved white refresh token');
-assert.match(collectionsSource, /SHOP_TAXONOMY\.map[\s\S]*grid grid-cols-2[\s\S]*DestinationCard/, 'Collection index must render the three curated paths as a two-column mobile catalogue');
+assert.match(collectionsSource, /Shop by Hair Goal[\s\S]*Shop by Brand[\s\S]*Kids & Accessories/, 'Collection index must render the three approved shop bands');
+assert.match(collectionsSource, /grid grid-cols-2[\s\S]*lg:grid-cols-4[\s\S]*DestinationCard/, 'Collection index must render a two-column mobile and four-column desktop catalogue');
 assert.match(collectionsSource, /collectionImageSizes = "\(max-width: 767px\) 50vw/, 'Collection index must request mobile half-width Shopify image candidates');
-assert.match(collectionsSource, /role="tablist"[\s\S]*activePath[\s\S]*role="tabpanel"/, 'Collection index must expose an accessible three-path selector');
+assert.match(collectionsSource, /ProductTypeFilterBar/, 'Collection index must expose product type as a filter bar rather than a third tab');
+assert.doesNotMatch(collectionsSource, /role="tablist"/, 'Collection index must not keep the cluttered three-tab selector');
+assert.doesNotMatch(collectionsSource, /padStart\(2, "0"\)/, 'Collection index must not use 01 02 03 counters');
 assert.doesNotMatch(collectionsSource, /Christmas packs are sold out|CHRISTMAS_PRODUCTS\.map|Seasonal edit \/ Christmas/, 'Collection index must not keep the leftover Christmas promo block');
 assert.doesNotMatch(collectionsSource, /Jena.?s Daily Trio|10% saving|Search collections|Sort collections/, 'Paused Daily Trio and the redundant collection search/sort controls must stay off the shop hub');
 assert.match(collectionsSource, /to="\/contact"[\s\S]*BUSINESS_NAP\.phone\.tel[\s\S]*BOOK_URL/, 'Collection advice close must preserve contact, phone, and booking routes');
 assert.doesNotMatch(collectionsSource, /product-count|Most Products/, 'Collection index must not rank by incomplete GraphQL product counts');
 assert.doesNotMatch(collectionsSource, /bg-gradient-to|radial-gradient|rounded-3xl|rounded-2xl/, 'Collection index must not regress to gradient or rounded template panels');
 assert.doesNotMatch(collectionsSource, /text-\[(?:0\.62|0\.66)rem\][^\n]*after-hours-copper/, 'Small collection labels need stronger than decorative copper contrast');
+assert.match(collectionDetailSource, /ProductTypeFilterBar/, 'Collection detail must expose the product type filter bar');
 assert.match(collectionDetailSource, /grid grid-cols-2[\s\S]*sortedProducts\.map/, 'Collection detail must remain a two-column mobile product catalogue');
 assert.match(collectionDetailSource, /object-contain[\s\S]*Quick View[\s\S]*Add to Bag/, 'Collection product plates must preserve full-image containment and both commerce actions');
 assert.match(collectionDetailSource, /aria-label="Filter by price"[\s\S]*aria-label="Sort products"/, 'Collection controls must keep persistent accessible names');
@@ -455,7 +461,11 @@ const searchResultsSource = await readFile(path.join(ROOT, 'src/pages/SearchResu
 assert.match(productDetailSource, /data-product-purchase-actions=""/, 'Product detail needs a stable primary-purchase marker');
 assert.match(productDetailSource, /data-product-detail-core=""/, 'Product detail needs a stable core marker for floating-control handoff');
 assert.match(productDetailSource, /object-contain/, 'Product detail gallery must preserve complete product imagery');
+assert.match(productDetailSource, /Free Australian shipping over/, 'Product detail must lead with the free Australian shipping line');
+assert.match(productDetailSource, /Shipping details/, 'Product detail must keep shipping rates behind an expandable toggle');
 assert.match(productDetailSource, /Standard<\/dt><dd>\$9\.95 · See destination estimates/, 'Product detail must use the published standard rate and regional policy estimates');
+assert.match(productDetailSource, /JenaExplainsVideo/, 'Product detail must reserve a hidden-when-empty Jena video slot');
+assert.match(productDetailSource, /Pairs well with|ProductRecommendations/, 'Product detail must keep a pairs-well-with recommendation strip');
 assert.match(productDetailSource, /Express<\/dt><dd>\$14\.95 · Timing varies by destination/, 'Product detail must use the published express rate without a nationwide timing promise');
 assert.match(productDetailSource, /FREE_SHIPPING_THRESHOLD_DISPLAY/, 'Product detail must use the canonical free-shipping threshold');
 assert.match(productDetailSource, /visibleOptionNames[\s\S]*?Default Title/, 'Product detail must hide Shopify default-only option chrome');
@@ -467,7 +477,7 @@ assert.match(stickyProductSource, /data-product-sticky-purchase=""/, 'Sticky pro
 assert.match(floatingActionsSource, /\[data-product-detail-core\]/, 'Scroll-to-top control must yield throughout the core product detail');
 assert.doesNotMatch(productRecommendationsSource, /content-visibility-auto/, 'Async product recommendations must remain scrollable in WebKit');
 assert.match(productRecommendationsSource, /RecommendationContext = "collection" \| "catalogue" \| "curated"/, 'Recommendation copy must reflect its actual data relationship');
-assert.match(productRecommendationsSource, /More from this range[\s\S]*More to browse/, 'Recommendation shelf needs truthful collection and catalogue headings');
+assert.match(productRecommendationsSource, /Pairs well with/, 'Recommendation shelf must use the Pairs well with heading');
 assert.match(productRecommendationsSource, /grid-cols-2[\s\S]*object-contain[\s\S]*View product/, 'Recommendation shelf must stay compact, identifiable, and honest on mobile');
 assert.match(productRecommendationsSource, /!text-\[hsl\(var\(--hp-ink\)\)\][\s\S]*data-recommendation-catalogue=""[\s\S]*Browse catalogue/, 'Recommendation shelf must resist global link colour overrides and balance the mobile final row');
 assert.match(productRecommendationsSource, /text-xs text-\[hsl\(var\(--hp-ink\)\/0\.72\)\] line-through/, 'Recommendation compare-at prices must retain AA contrast');

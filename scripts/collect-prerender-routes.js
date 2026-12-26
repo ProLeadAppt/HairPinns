@@ -89,11 +89,31 @@ async function fetchShopifyHandles(type) {
     }
     const catalogue = committedCatalogue();
     const handles = (type === 'products' ? catalogue.products : catalogue.collections).map((entry) => entry.handle).filter(Boolean);
-    if (handles.length === 0) {
+    if (type === 'products') {
+      const collectionHandles = (catalogue.collections || []).map((entry) => entry.handle).filter(Boolean);
+      for (const collectionHandle of collectionHandles) {
+        for (let page = 1; page <= 20; page += 1) {
+          try {
+            const response = await fetch(`https://${domain}/collections/${encodeURIComponent(collectionHandle)}/products.json?limit=250&page=${page}`);
+            if (!response.ok) break;
+            const payload = await response.json();
+            const batch = Array.isArray(payload?.products) ? payload.products : [];
+            for (const product of batch) {
+              if (product?.handle) handles.push(product.handle);
+            }
+            if (batch.length < 250) break;
+          } catch {
+            break;
+          }
+        }
+      }
+    }
+    const uniqueHandles = [...new Set(handles)];
+    if (uniqueHandles.length === 0) {
       throw new Error(`[prerender] Committed catalogue snapshot has no ${type}`);
     }
-    writeShopifyRouteCache({ [type]: handles });
-    return handles;
+    writeShopifyRouteCache({ [type]: uniqueHandles });
+    return uniqueHandles;
   }
 
   const query = `query catalogueHandles($after: String) {
@@ -180,7 +200,7 @@ export async function collectRoutes() {
   const routes = [];
 
   const staticPages = [
-    '/', '/about', '/blog', '/updates', '/contact', '/services', '/booking',
+    '/', '/about', '/blog', '/updates', '/contact', '/services', '/straight-up-smoothing', '/booking',
     '/faq', '/glossary', '/reviews', '/areas', '/collections', '/search',
     '/offers/free-extra',
     '/privacy', '/terms', '/policies/shipping', '/policies/returns',

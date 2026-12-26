@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
-import { CalendarCheck, ShoppingBag } from "lucide-react";
+import { BookOpen, CalendarCheck, Scissors, ShoppingBag } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 import { BOOK_URL, trackBookingClick } from "@/config/bookingConfig";
 import { useFloatingActions } from "@/contexts/FloatingActionsContext";
 
+const actionClass =
+  "inline-flex min-h-12 flex-1 flex-col items-center justify-center gap-1 px-1 text-[0.7rem] font-semibold text-[#1f1629] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--hp-purple))]";
+
 /**
- * Mobile quick-action bar. Shopping is the primary path across the product-led
- * homepage; salon booking remains available as a quieter secondary action.
+ * Mobile quick-action bar with four thumb-friendly destinations.
  */
 const StickyBookBar = () => {
   const [passedScrollThreshold, setPassedScrollThreshold] = useState(false);
@@ -45,53 +46,52 @@ const StickyBookBar = () => {
   return (
     <div
       ref={dockRef}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[hsl(var(--after-hours-copper)/0.72)] bg-[hsl(var(--after-hours-cream)/0.97)] text-[hsl(var(--hp-ink))] shadow-[0_-10px_28px_-18px_hsl(var(--after-hours-near-black)/0.5)] backdrop-blur lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[hsl(var(--hp-lilac))] bg-[#fbf8fc]/97 text-[#1f1629] backdrop-blur lg:hidden"
       role="region"
       aria-label="Quick shop bar"
       data-mobile-action-dock=""
     >
-      <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 pt-2.5 [padding-bottom:calc(0.625rem+env(safe-area-inset-bottom))]">
-          <Button
-            asChild
-            variant="primary"
-            size="default"
-            className="min-h-12 flex-1 rounded-none border border-[hsl(var(--after-hours-plum))] bg-[hsl(var(--after-hours-plum))] font-semibold text-[hsl(var(--after-hours-cream))] shadow-none hover:bg-[hsl(var(--after-hours-near-black))] focus-visible:ring-2 focus-visible:ring-[hsl(var(--after-hours-copper))] focus-visible:ring-offset-2"
-          >
-            <Link
-              to="/collections"
-              aria-label="Shop all products"
-              onClick={() => {
-                if (typeof window !== "undefined" && (window as any).dataLayer) {
-                  (window as any).dataLayer.push({
-                    event: "shop_click",
-                    location: "sticky_bar_mobile",
-                    cta: "shop_all",
-                  });
-                }
-              }}
-            >
-              <ShoppingBag className="w-4 h-4" />
-              <span>Shop products</span>
-            </Link>
-          </Button>
-          <Button
-            asChild
-            variant="outline"
-            size="default"
-            className="min-h-12 shrink-0 rounded-none border-[hsl(var(--after-hours-plum))] bg-transparent px-3 font-semibold text-[hsl(var(--hp-ink))] shadow-none hover:bg-[hsl(var(--after-hours-copper)/0.18)] focus-visible:ring-2 focus-visible:ring-[hsl(var(--after-hours-copper))] focus-visible:ring-offset-2"
-          >
-            <a
-              href={BOOK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Book salon appointment (opens in new tab)"
-              onClick={() => trackBookingClick("sticky_bar_mobile_secondary", window.location.pathname)}
-            >
-              <CalendarCheck className="w-4 h-4" />
-              <span>Book salon</span>
-            </a>
-          </Button>
-      </div>
+      <nav
+        className="mx-auto grid max-w-7xl grid-cols-4 px-1 pt-1.5 [padding-bottom:calc(0.5rem+env(safe-area-inset-bottom))]"
+        aria-label="Shop, Straight Up, Advice, and Book"
+      >
+        <Link
+          to="/collections"
+          className={actionClass}
+          aria-label="Shop"
+          onClick={() => {
+            if (typeof window !== "undefined" && (window as any).dataLayer) {
+              (window as any).dataLayer.push({
+                event: "shop_click",
+                location: "sticky_bar_mobile",
+                cta: "shop_all",
+              });
+            }
+          }}
+        >
+          <ShoppingBag className="h-4 w-4" />
+          <span>Shop</span>
+        </Link>
+        <Link to="/straight-up-smoothing" className={actionClass} aria-label="Straight Up">
+          <Scissors className="h-4 w-4" />
+          <span>Straight Up</span>
+        </Link>
+        <Link to="/blog" className={actionClass} aria-label="Advice">
+          <BookOpen className="h-4 w-4" />
+          <span>Advice</span>
+        </Link>
+        <a
+          href={BOOK_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${actionClass} text-[hsl(var(--hp-purple))]`}
+          aria-label="Book salon appointment (opens in new tab)"
+          onClick={() => trackBookingClick("sticky_bar_mobile_secondary", window.location.pathname)}
+        >
+          <CalendarCheck className="h-4 w-4" />
+          <span>Book</span>
+        </a>
+      </nav>
     </div>
   );
 };

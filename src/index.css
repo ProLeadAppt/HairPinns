@@ -743,6 +743,16 @@ main#main-content:focus-visible {
   );
 }
 
+html[data-mobile-action-dock-visible="true"] body {
+  padding-bottom: var(--mobile-action-dock-height, 0px);
+}
+
+@media (min-width: 1024px) {
+  html[data-mobile-action-dock-visible="true"] body {
+    padding-bottom: 0;
+  }
+}
+
 @media (min-width: 1024px) {
   .floating-scroll-top {
     bottom: 2rem;

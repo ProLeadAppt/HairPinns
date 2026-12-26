@@ -79,6 +79,7 @@ Timezone: ${hours.timezone}. Hours source checked ${hours.checkedDate}.
 ## Primary links
 
 - Salon services: ${canonicalUrl(site.url, '/services')}
+- Straight Up Smoothing: ${canonicalUrl(site.url, '/straight-up-smoothing')}
 - Book: ${canonicalUrl(site.url, '/booking')}
 - Shop: ${canonicalUrl(site.url, '/collections')}
 - Guides: ${canonicalUrl(site.url, '/blog')}

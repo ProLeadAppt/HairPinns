@@ -2,6 +2,7 @@
  * Public Online Store catalogue, used only when no Storefront token is available.
  * Prices and handles come from Shopify's public product and collection JSON.
  */
+import { isRetiredProductHandle } from "@/config/retiredProducts";
 
 const stripHtml = (value: unknown) => String(value ?? '')
   .replace(/<[^>]+>/g, ' ')
@@ -167,6 +168,7 @@ export function mapPublicCollection(collection: Record<string, unknown> | null |
   const edges = (Array.isArray(products) ? products : [])
     .map((product) => mapPublicCollectionProduct(product as Record<string, unknown>))
     .filter((product): product is NonNullable<typeof product> => Boolean(product))
+    .filter((product) => !isRetiredProductHandle(String(product.handle || "")))
     .map((node) => ({ node }));
   const image = collection.image && typeof collection.image === 'object'
     ? imageNode({
