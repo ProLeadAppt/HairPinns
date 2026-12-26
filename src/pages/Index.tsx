@@ -2,12 +2,13 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Header from "@/components/Header";
 import HeroHome from "@/components/home/HeroHome";
 import HeroSocialProofBar from "@/components/home/HeroSocialProofBar";
-import PromotionFeature from "@/components/home/PromotionFeature";
 import BoxingDaySale from "@/components/home/BoxingDaySale";
 import HomeFaq from "@/components/home/HomeFaq";
+import StraightUpShowcase from "@/components/home/StraightUpShowcase";
+import ReviewProofWall from "@/components/home/ReviewProofWall";
+import AskJenaHub from "@/components/home/AskJenaHub";
 import {
   BestSellersSkeleton,
-  BlogTrioSkeleton,
   BookingBannerSkeleton,
   FooterSkeleton,
   JenaPromiseSkeleton,
@@ -23,7 +24,6 @@ const StickyBookBar = lazy(() => import("@/components/home/StickyBookBar"));
 // Below-fold sections (lazy-loaded for performance)
 const ShopByConcern = lazy(() => import("@/components/home/ShopByConcern"));
 const BestSellers = lazy(() => import("@/components/home/BestSellers"));
-const BlogTrio = lazy(() => import("@/components/home/BlogTrio"));
 const BookingBanner = lazy(() => import("@/components/home/BookingBanner"));
 const JenaPromise = lazy(() => import("@/components/home/JenaPromise"));
 
@@ -38,7 +38,6 @@ import {
   generateBlogItemListSchema,
   generateFAQPageSchema,
 } from "@/lib/schema";
-import { BUSINESS_NAP } from "@/config/businessConfig";
 import DraftReviewNotice from "@/components/blog/DraftReviewNotice";
 import { DECEMBER_DRAFT_ITEMS } from "@/content/decemberStockDraft";
 import { homeFeaturedGuides } from "@/data/homeFeaturedGuides";
@@ -134,11 +133,10 @@ const Index = () => {
   const webSiteSchema = generateWebSiteSchema();
 
   const webPageSchema = generateWebPageSchema({
-    name: "Hair Pinns - Hair Care by Jena",
-    description: `Bangor hairdresser and Sutherland Shire hair salon with Jena. One-on-one colour, blonding, smoothing and cuts. Book online or call ${BUSINESS_NAP.phone.display}.`,
+    name: "Salon Hair Care and QIQI Smoothing in Bangor | Hair Pinns",
+    description: "Hair Pinns is Jena Pinn's one-on-one hair salon in Bangor and online store for salon-tested Juuce, Pure Organic, QIQI, and Wet Brush hair care, shipped Australia-wide.",
     url: "https://hairpinns.com",
   });
-
 
   const popularGuidesSchema = generateBlogItemListSchema(
     homeFeaturedGuides.map((post) => ({
@@ -175,10 +173,10 @@ const Index = () => {
   );
 
   return (
-    <div className="min-h-screen bg-background font-sans">
+    <div className="min-h-screen bg-background font-sans" data-home-page="">
       <SEOHead
-        title="Bangor Hairdresser | Sutherland Shire Salon | Hair Pinns"
-        description={`Bangor hairdresser and Sutherland Shire hair salon with Jena. One-on-one colour, blonding, smoothing and cuts. Book online or call ${BUSINESS_NAP.phone.display}.`}
+        title="Salon Hair Care & QIQI Smoothing in Bangor | Hair Pinns"
+        description="Hair Pinns is Jena Pinn's one-on-one hair salon in Bangor and online store for salon-tested Juuce, Pure Organic, QIQI, and Wet Brush hair care, shipped Australia-wide."
         canonical="https://hairpinns.com"
         ogImage={getOGImage('default')}
         ogType="website"
@@ -186,24 +184,14 @@ const Index = () => {
       />
       <Header />
       <DraftReviewNotice approver="Jena" items={DECEMBER_DRAFT_ITEMS} />
-      <main id="main-content" tabIndex={-1} ref={mainRef as any}>
+      <main id="main-content" tabIndex={-1} ref={mainRef as any} className="bg-[#fbf8fc] text-[#1f1629]">
 
-        {/* 1. Hero */}
         <HeroHome />
-
-        {/* 2. Trust bar, 3 quiet signals, lots of air */}
         <HeroSocialProofBar />
 
-        {/* 3. Time-boxed commerce offer; self-hides outside its configured window */}
-        <PromotionFeature />
-
-        {/* Boxing Day sale, before general shop browsing. */}
-        <BoxingDaySale />
-
-        {/* 4. Shop by concern, fast intent routing before the product grid */}
         <DeferredSection
           rootMargin="0px"
-          reserveClassName="min-h-[62.0625rem] min-[390px]:min-h-[56.625rem] lg:min-h-[80.1875rem]"
+          reserveClassName="min-h-[62.0625rem] min-[390px]:min-h-[56.625rem] lg:min-h-[48rem]"
           fallback={<ShopByConcernSkeleton />}
         >
           <Suspense fallback={<ShopByConcernSkeleton />}>
@@ -211,10 +199,12 @@ const Index = () => {
           </Suspense>
         </DeferredSection>
 
-        {/* 4. Best Sellers, live Shopify inventory and quick add */}
+        <BoxingDaySale />
+        <StraightUpShowcase />
+
         <DeferredSection
           className="reveal"
-          reserveClassName="min-h-[90.8125rem] min-[390px]:min-h-[97.375rem] lg:min-h-[105.875rem]"
+          reserveClassName="min-h-[48rem] min-[390px]:min-h-[52rem] lg:min-h-[42rem]"
           fallback={<BestSellersSkeleton />}
         >
           <Suspense fallback={<BestSellersSkeleton />}>
@@ -222,9 +212,11 @@ const Index = () => {
           </Suspense>
         </DeferredSection>
 
-        {/* 5. Product selection credibility */}
+        <ReviewProofWall />
+        <AskJenaHub />
+
         <DeferredSection
-          reserveClassName="min-h-[94.625rem] min-[390px]:min-h-[92.6875rem] lg:min-h-[71rem]"
+          reserveClassName="min-h-[42rem] min-[390px]:min-h-[40rem] lg:min-h-[36rem]"
           fallback={<JenaPromiseSkeleton />}
         >
           <Suspense fallback={<JenaPromiseSkeleton />}>
@@ -232,19 +224,8 @@ const Index = () => {
           </Suspense>
         </DeferredSection>
 
-        {/* 6. Product advice and education */}
         <DeferredSection
-          reserveClassName="min-h-[96rem] min-[390px]:min-h-[91.5625rem] lg:min-h-[76.875rem]"
-          fallback={<BlogTrioSkeleton />}
-        >
-          <Suspense fallback={<BlogTrioSkeleton />}>
-            <BlogTrio />
-          </Suspense>
-        </DeferredSection>
-
-        {/* 7. Contained salon path, kept deliberately near the close */}
-        <DeferredSection
-          reserveClassName="min-h-[65.875rem] min-[390px]:min-h-[66.6875rem] lg:min-h-[62.5625rem]"
+          reserveClassName="min-h-[42rem] min-[390px]:min-h-[40rem] lg:min-h-[36rem]"
           fallback={<BookingBannerSkeleton />}
         >
           <Suspense fallback={<BookingBannerSkeleton />}>
@@ -252,7 +233,6 @@ const Index = () => {
           </Suspense>
         </DeferredSection>
 
-        {/* 8. Visible homepage FAQ, same source as FAQPage schema */}
         <HomeFaq />
 
       </main>

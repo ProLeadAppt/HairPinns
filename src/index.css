@@ -783,3 +783,20 @@ main#main-content:focus-visible {
     letter-spacing: -0.025em !important;
   }
 }
+
+.hero-settle {
+  transform: scale(1.03);
+  animation: hero-settle 900ms ease-out forwards;
+}
+
+@keyframes hero-settle {
+  from { transform: scale(1.03); }
+  to { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-settle {
+    animation: none;
+    transform: none;
+  }
+}

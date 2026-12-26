@@ -1,41 +1,21 @@
-import { Scissors, Truck, Shield } from "lucide-react";
+const TRUST_ITEMS = [
+  "Salon-picked by Jena",
+  "Free shipping over $150",
+  "14-day unopened returns",
+  "Packed in Bangor, NSW",
+] as const;
 
-/**
- * HeroSocialProofBar, editorial-soft rev.
- *
- * The bar lives under the hero and carries the trust signals so the hero
- * itself can stay a single beat (one portrait, one headline, one CTA).
- *
- * Three quiet chips, plenty of air. No competing icon row.
- */
 const HeroSocialProofBar = () => {
   return (
-    <div className="border-y border-[hsl(var(--gold))]/15 bg-[hsl(var(--background))]/80 backdrop-blur">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-8 py-5 text-sm text-foreground/80">
-          <li className="flex items-center gap-3 justify-center sm:justify-start">
-            <Scissors className="h-4 w-4 text-[hsl(var(--gold))]" strokeWidth={1.5} aria-hidden="true" />
-            <span className="whitespace-nowrap">
-              <span className="font-semibold text-foreground">Salon-picked</span>{" "}
-              <span className="text-muted-foreground">by Jena</span>
-            </span>
+    <div className="border-y border-[hsl(var(--hp-lilac))] bg-[#fbf8fc]">
+      <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-2 px-4 py-4 text-center text-sm leading-6 text-[#1f1629] sm:gap-x-4 sm:px-6 lg:justify-between lg:px-8">
+        {TRUST_ITEMS.map((item, index) => (
+          <li key={item} className="inline-flex items-center gap-3">
+            {index > 0 ? <span className="hidden text-[hsl(var(--hp-purple))] lg:inline" aria-hidden="true">·</span> : null}
+            <span className="font-medium">{item}</span>
           </li>
-          <li className="flex items-center gap-3 justify-center sm:justify-start">
-            <Truck className="h-4 w-4 text-[hsl(var(--gold))]" strokeWidth={1.5} aria-hidden="true" />
-            <span className="whitespace-nowrap">
-              <span className="font-semibold text-foreground">Free shipping</span>{" "}
-              <span className="text-muted-foreground">over $150</span>
-            </span>
-          </li>
-          <li className="flex items-center gap-3 justify-center sm:justify-start">
-            <Shield className="h-4 w-4 text-[hsl(var(--gold))]" strokeWidth={1.5} aria-hidden="true" />
-            <span className="whitespace-nowrap">
-              <span className="font-semibold text-foreground">14-day returns</span>{" "}
-              <span className="text-muted-foreground">unopened products</span>
-            </span>
-          </li>
-        </ul>
-      </div>
+        ))}
+      </ul>
     </div>
   );
 };

@@ -9,7 +9,7 @@ describe("homepage Boxing Day sale and salon QR navigation", () => {
     const hero = read("src/components/home/HeroHome.tsx");
     const shelf = read("src/components/home/BoxingDaySale.tsx");
     expect(home.indexOf("<BoxingDaySale />")).toBeGreaterThan(home.indexOf("<HeroHome />"));
-    expect(home.indexOf("<BoxingDaySale />")).toBeLessThan(home.indexOf("<ShopByConcern />"));
+    expect(home.indexOf("<ShopByConcern />")).toBeLessThan(home.indexOf("<BoxingDaySale />"));
     expect(home).not.toContain("SeasonalShopEdit");
     expect(shelf).toContain("Boxing Day Sale");
     expect(shelf).toContain("Buy 3, Get 1 Free.");
@@ -29,8 +29,8 @@ describe("homepage Boxing Day sale and salon QR navigation", () => {
     expect(shelf).not.toContain("/products/christmas-packs");
     expect(shelf).not.toContain("/blog/christmas-hair-gifts-2026");
     expect(hero).not.toMatch(/Bond Blonde tote|What's left|limited stock|christmas-tote|christmas-hair-gifts/i);
-    expect(hero).toContain("/collections/juuce-botanicals");
-    expect(hero).toContain("/collections/pure-certified-organic-hair-care");
+    expect(hero).toContain("Shop hair care");
+    expect(hero).toContain("Book Bangor salon");
   });
 
   it("routes the four QR choices straight to the official destinations without filters", () => {

@@ -89,7 +89,8 @@ assert.doesNotMatch(sulfateFreeGuideSource, /QIQI Shampoo|most-sold|\$\d+(?:\.\d
 assert.match(sulfateFreeGuideSource, /aromaganic-pmint-hair-scalp-renewal-shampoo/, 'Sulfate-free guide must link to the current verified product');
 assert.doesNotMatch(truthSchemaSource, /reviewCount:\s*["']762["']/);
 assert.doesNotMatch(truthSchemaSource, /reviews\.slice\(/);
-assert.doesNotMatch(truthSchemaSource, /\baggregateRating\s*:/);
+assert.match(truthSchemaSource, /aggregateRating:[\s\S]*fresha-venue-rating|fresha-venue-rating[\s\S]*aggregateRating:/, 'Homepage HairSalon schema must publish the verified Fresha aggregate rating');
+assert.doesNotMatch(truthSchemaSource, /reviewCount:\s*762/);
 assert.match(homepageSource, /generateFAQPageSchema\(homeFaqs\)/, 'Homepage FAQ schema must use the visible homepage FAQ source');
 assert.doesNotMatch(homepageSource, /generateHowToSchema|googleReviews|PT2M|762\s+five-star/i);
 assert.doesNotMatch(reviewsPageSource, /4\.9\s+stars|53\+\s+verified|googleReviews/i);
@@ -105,12 +106,13 @@ assert.match(reviewGoogleSource, /editorial-route editorial-route--dark/, 'The l
 assert.doesNotMatch(reviewFeedbackSource, /localStorage/, 'Private feedback PII must not persist across browser sessions');
 assert.match(reviewFeedbackSource, /sessionStorage\.setItem\(SESSION_DRAFT_KEY, formData\.feedback\)/, 'Only the feedback message may receive same-tab draft recovery');
 assert.doesNotMatch(homepageTrustSource, /762|4\.9\s*\/\s*5|no drama/i);
-assert.match(homepageTrustSource, /14-day returns[\s\S]*unopened products/);
+assert.match(homepageTrustSource, /14-day unopened returns/);
+assert.match(homepageTrustSource, /Packed in Bangor, NSW/);
 assert.doesNotMatch(criticalViteConfigSource, /id\.includes\(['"]react['"]\)/, 'React vendor matching must not capture every package containing “react”');
 assert.match(criticalViteConfigSource, /react\|react-dom\|react-router\|react-router-dom/, 'React vendor matching must remain limited to core packages');
 assert.match(criticalHeaderSource, /matchMedia\(["']\(min-width: 1280px\)["']\)/, 'Desktop header enhancements must follow the xl breakpoint');
 assert.match(criticalHeaderSource, /showDesktopEnhancements[\s\S]*?<ShopDropdown \/>/, 'Mobile must not mount the desktop shop dropdown');
-assert.match(criticalHeaderSource, /showDesktopEnhancements[\s\S]*?<ProductSearch placeholder=["']Search products and articles/, 'Mobile must not mount desktop search');
+assert.match(criticalHeaderSource, /to="\/search"[\s\S]*aria-label="Search"/, 'Header must expose a Search action without crowding the five-item navigation');
 assert.doesNotMatch(notificationAppSource, /components\/ui\/toaster|<Toaster\s*\/>/, 'The duplicate Radix toast renderer must not return');
 assert.match(notificationAppSource, /<Sonner\s*\/>/, 'The shared Sonner notification surface must remain available');
 assert.doesNotMatch(notificationAdapterSource, /import\s+\{[^}]*toast[^}]*\}\s+from\s+["']sonner["']/, 'The notification adapter must not statically load Sonner');
@@ -278,12 +280,15 @@ assert.match(ogImageSource, /#753D91/, 'Open Graph artwork must use Jena’s bri
 assert.match(ogImageSource, /#F7F1FA/, 'Open Graph artwork must use Jena’s light lavender');
 
 const heroSource = await readFile(path.join(ROOT, 'src/components/home/HeroHome.tsx'), 'utf8');
-assert.match(heroSource, /Shop Jena's shelf/, 'Hero CTA must expose its visible shopping label');
-assert.doesNotMatch(heroSource, /aria-label="Shop Jena's product shelf"/, 'Hero CTA accessible name must exactly preserve its visible label');
+assert.match(heroSource, /Shop hair care/, 'Hero CTA must expose its visible shopping label');
+assert.match(heroSource, /Book Bangor salon/, 'Hero must keep a clear salon booking CTA');
+assert.match(heroSource, /Salon Hair Care & QIQI Smoothing in Bangor, Shipped Australia-Wide\./, 'Hero must use the approved SEO H1');
+assert.match(heroSource, /HeroTrustBar/, 'Hero must show the Fresha and Google trust bar above the headline');
+assert.doesNotMatch(heroSource, /actually/, 'Hero H1 must not use a generic italic word swap');
+assert.doesNotMatch(heroSource, /01 \//, 'Hero must not use numbered section counters');
 assert.match(heroSource, /hero-journal-640w\.avif[\s\S]*?srcSet=/, 'Hero must use the approved responsive first-party finish image');
 assert.match(heroSource, /hero-journal-mobile-640w\.avif/, 'Mobile hero must avoid decoding pixels that CSS immediately crops away');
 assert.match(heroSource, /loading="eager"[\s\S]*?fetchpriority="high"/, 'Homepage hero must prioritise its own LCP image');
-assert.match(heroSource, /Selected by Jena/, 'Hero must preserve Jena as the human trust signature');
 assert.doesNotMatch(heroSource, /hero-reel|<video/, 'Hero art direction must not be replaced after LCP by unrelated video footage');
 assert.doesNotMatch(heroSource, /["']Fraunces["']/, 'Hero must not pull the optional Fraunces family into the critical path');
 
@@ -295,8 +300,8 @@ assert.match(jenaPromiseSource, /jena-founder-540w\.avif[\s\S]*?srcSet=/, 'Found
 assert.match(jenaPromiseSource, /jena-founder-1080w\.webp/, 'Founder proof must retain a WebP fallback');
 assert.doesNotMatch(jenaPromiseSource, /jena-headshot|MEET JENA/, 'Founder proof must not restore the portrait with baked campaign text');
 assert.match(jenaPromiseSource, /Behind the chair since 2009/, 'Founder proof must retain Jena’s working-hairdresser context');
-assert.match(jenaPromiseSource, /Shop the shelf[\s\S]*Read Jena’s story/, 'Founder proof must keep commerce primary and biography secondary');
-assert.doesNotMatch(jenaPromiseSource, /Award|Heart|Sparkles|rounded-full|999px/, 'Founder proof must not regress to generic icon-list or pill-card styling');
+assert.match(jenaPromiseSource, /Shop the shelf[\s\S]*Read Jena/, 'Founder proof must keep commerce primary and biography secondary');
+assert.doesNotMatch(jenaPromiseSource, /Award|Heart|Sparkles|999px/, 'Founder proof must not regress to generic icon-list styling');
 
 const beforeAfterSource = await readFile(path.join(ROOT, 'src/components/home/BeforeAfterShowcase.tsx'), 'utf8');
 assert.match(beforeAfterSource, /hairdresser-taking-care-her-client-1280w\.avif/, 'Salon comparison must use the optimized finish image');
@@ -306,10 +311,11 @@ const productShelfSource = await readFile(path.join(ROOT, 'src/components/home/B
 assert.doesNotMatch(productShelfSource, /aria-label=\{`Add \$\{product\.title\} to bag`\}/, 'Quick-add accessible name must include the visible button label');
 assert.match(productShelfSource, /min-h-11/, 'Mobile quick-add target must be at least 44px tall');
 assert.doesNotMatch(productShelfSource, /most reordered|keep reordering/i, 'Curated product picks must not claim unsupported reorder data');
-assert.match(productShelfSource, /02 \/ Jena’s shelf/, 'Product shelf must retain its editorial sequence label');
+assert.doesNotMatch(productShelfSource, /0[1-9] \//, 'Product shelf must not use numbered section counters');
 assert.match(productShelfSource, /object-contain/, 'Product packaging must not be cropped inside the editorial plates');
 assert.match(productShelfSource, /\(max-width: 1023px\) 50vw, 30vw/, 'Secondary product images must request candidates sized for the two-column mobile shelf');
 assert.match(productShelfSource, /Shop all products/, 'Product shelf must close with a route to the full catalogue');
+assert.match(productShelfSource, /From Jena/, 'Product shelf must keep the chair-side heading');
 assert.doesNotMatch(productShelfSource, /text-\[0\.66rem\][^\n]*after-hours-copper/, 'Small shelf labels need stronger than decorative copper contrast on paper');
 assert.doesNotMatch(productShelfSource, /rounded-card|hover:shadow-lg/, 'Product shelf must not regress to generic floating card chrome');
 
@@ -324,14 +330,14 @@ assert.doesNotMatch(guideDeskSource, /content-visibility-auto/, 'Deferred advice
 assert.doesNotMatch(guideDeskSource, /rounded-card|hover:shadow-lg|<SectionHeader|<Badge/, 'Advice desk must not regress to generic floating card chrome');
 
 const bookingBannerSource = await readFile(path.join(ROOT, 'src/components/home/BookingBanner.tsx'), 'utf8');
-assert.match(bookingBannerSource, /05 \/ Visit the salon/, 'Salon close must own the final numbered homepage marker');
+assert.match(bookingBannerSource, /Visit the Bangor salon/, 'Salon close must keep a clear visit heading');
 assert.match(bookingBannerSource, /data-home-booking-close/, 'Salon close must expose a stable marker for sticky-bar suppression');
-assert.match(bookingBannerSource, /BOOK_CTA_LABEL[\s\S]*href=\{BOOK_URL\}/, 'Salon close must retain the centralized visible booking label and destination');
+assert.match(bookingBannerSource, /href=\{BOOK_URL\}[\s\S]*Book on Fresha/, 'Salon close must retain the visible Fresha booking label and destination');
 assert.match(bookingBannerSource, /trackBookingClick\("booking_banner", window\.location\.pathname\)/, 'Salon close must preserve booking attribution');
 assert.match(bookingBannerSource, /target="_blank"[\s\S]*rel="noopener noreferrer"/, 'External Fresha booking must open safely in a new tab');
-assert.match(bookingBannerSource, /import\s+\{\s*BUSINESS_NAP\s*\}\s+from\s+["']@\/config\/businessConfig["'][\s\S]*href=\{BUSINESS_NAP\.phone\.tel\}[\s\S]*\{BUSINESS_NAP\.phone\.display\}/, 'Salon close must render the canonical Hair Pinns mobile number from the NAP projection');
+assert.match(bookingBannerSource, /BUSINESS_NAP[\s\S]*href=\{BUSINESS_NAP\.phone\.tel\}[\s\S]*\{BUSINESS_NAP\.phone\.display\}/, 'Salon close must render the canonical Hair Pinns mobile number from the NAP projection');
 assert.match(bookingBannerSource, /jena-working-480w\.avif[\s\S]*srcSet[\s\S]*sizes=/, 'Salon close must use responsive first-party working imagery');
-assert.doesNotMatch(bookingBannerSource, /aria-label="Book an appointment"|rounded-full|999px|bg-gradient|contentVisibility/, 'Salon close must not regress to mismatched labels, pills, gradients, or double deferral');
+assert.doesNotMatch(bookingBannerSource, /aria-label="Book an appointment"|999px|bg-gradient|contentVisibility/, 'Salon close must not regress to mismatched labels, gradients, or double deferral');
 
 const stickyBarSource = await readFile(path.join(ROOT, 'src/components/home/StickyBookBar.tsx'), 'utf8');
 const floatingActionsSource = await readFile(path.join(ROOT, 'src/contexts/FloatingActionsContext.tsx'), 'utf8');
@@ -384,8 +390,9 @@ const mobileMenuSheetSource = await readFile(path.join(ROOT, 'src/components/nav
 assert.match(headerSource, /usePromotionNow[\s\S]*const headerPromotion = getHeaderPromotion\(promotionNow\)[\s\S]*to=\{headerPromotion\.href\}[\s\S]*\{headerPromotion\.message\}/, 'Header must retain live centralized promotion timing and fallback copy');
 assert.match(headerSource, /data-cta-offer=\{headerPromotion\.id\}[\s\S]*trackPromoClick\("header_promo_strip"/, 'Header promo must retain click attribution and offer identity');
 assert.match(headerSource, /hidden items-center gap-5 xl:flex[\s\S]*xl:hidden/, 'Full desktop navigation must wait until xl while tablet keeps the stable drawer');
-assert.match(headerSource, /aria-label="Main navigation"[\s\S]*to="\/blog"[\s\S]*to="\/about"[\s\S]*to="\/services"[\s\S]*to="\/contact"/, 'Desktop navigation must retain guides, founder, salon, and contact routes');
-assert.match(headerSource, /SHOP_TAXONOMY\.map[\s\S]*aria-label="Shop categories"|aria-label="Shop categories"[\s\S]*SHOP_TAXONOMY\.map/, 'Mobile navigation must retain all three centralised catalogue paths');
+assert.match(headerSource, /Straight Up Smoothing[\s\S]*Salon Services[\s\S]*Advice[\s\S]*About Jena/, 'Desktop navigation must keep the five approved routes, with Straight Up second');
+assert.match(headerSource, /aria-label="Mobile navigation"[\s\S]*NAV_ITEMS\.map/, 'Mobile navigation must reuse the same five approved routes');
+assert.doesNotMatch(headerSource, /to="\/contact"/, 'Contact must leave the header and stay on About Jena and the footer');
 assert.match(headerSource, /aria-label=\{itemCount > 0 \? `View cart[\s\S]*xl:hidden[\s\S]*aria-haspopup="dialog"/, 'Mobile header must expose direct cart access before the menu');
 assert.doesNotMatch(headerSource, /from ["']@\/components\/ui\/sheet["']/, 'Header must not statically import the mobile dialog runtime');
 assert.match(headerSource, /const MobileMenuSheet = lazy\(\(\) => import\("@\/components\/navigation\/MobileMenuSheet"\)\)[\s\S]*mobileMenuRequested \? \([\s\S]*<MobileMenuSheet/, 'Mobile dialog runtime must load only after menu intent');
@@ -393,8 +400,8 @@ assert.match(headerSource, /onCloseAutoFocus=\{\(\) => \{[\s\S]*mobileCartHandof
 assert.match(headerSource, /\[pathname\][\s\S]*event\.key === "Escape"[\s\S]*setMobileMenuOpen\(false\)/, 'Pending mobile menu intent must be cancellable by navigation and Escape');
 assert.match(headerSource, /trackBookingClick\("header_mobile"/, 'Mobile drawer must retain booking attribution');
 assert.match(mobileMenuSheetSource, /onOpenAutoFocus[\s\S]*firstLinkRef\.current\?\.focus\(\)[\s\S]*onCloseAutoFocus[\s\S]*onCloseAutoFocus\(\)/, 'Mobile drawer must retain deterministic opening and delegated close focus');
-assert.match(headerSource, /mobileNavLinkClass[\s\S]*min-h-11/, 'Mobile drawer must retain 44px navigation targets');
-assert.match(headerSource, /hp-lavender[\s\S]*hp-ink/, 'Header must use Jena’s light palette');
+assert.match(headerSource, /mobileNavLinkClass[\s\S]*min-h-12/, 'Mobile drawer must retain 44px navigation targets');
+assert.match(headerSource, /hp-lavender[\s\S]*#1f1629/, 'Header must use Jena’s light palette and deep plum ink');
 assert.doesNotMatch(headerSource, /rounded-lg border border-border bg-muted\/30/, 'Mobile concerns must not regress to generic rounded tiles');
 
 const shopDropdownSource = await readFile(path.join(ROOT, 'src/components/navigation/ShopDropdown.tsx'), 'utf8');
@@ -411,8 +418,7 @@ assert.match(indexCss, /--after-hours-paper:\s*var\(--hp-white\)/, 'Legacy paper
 assert.match(collectionsSource, /SHOP_TAXONOMY\.map[\s\S]*grid grid-cols-2[\s\S]*DestinationCard/, 'Collection index must render the three curated paths as a two-column mobile catalogue');
 assert.match(collectionsSource, /collectionImageSizes = "\(max-width: 767px\) 50vw/, 'Collection index must request mobile half-width Shopify image candidates');
 assert.match(collectionsSource, /role="tablist"[\s\S]*activePath[\s\S]*role="tabpanel"/, 'Collection index must expose an accessible three-path selector');
-assert.match(collectionsSource, /CHRISTMAS_PRODUCTS\.map/, 'Collection index must expose the removable Christmas products');
-assert.match(collectionsSource, /\/collections\/haircare-bundles-gift-sets/, 'Collection index must link its seasonal feature to Bundles & Gifts');
+assert.doesNotMatch(collectionsSource, /Christmas packs are sold out|CHRISTMAS_PRODUCTS\.map|Seasonal edit \/ Christmas/, 'Collection index must not keep the leftover Christmas promo block');
 assert.doesNotMatch(collectionsSource, /Jena.?s Daily Trio|10% saving|Search collections|Sort collections/, 'Paused Daily Trio and the redundant collection search/sort controls must stay off the shop hub');
 assert.match(collectionsSource, /to="\/contact"[\s\S]*BUSINESS_NAP\.phone\.tel[\s\S]*BOOK_URL/, 'Collection advice close must preserve contact, phone, and booking routes');
 assert.doesNotMatch(collectionsSource, /product-count|Most Products/, 'Collection index must not rank by incomplete GraphQL product counts');
@@ -597,23 +603,26 @@ assert.match(homeSource, /reserveClassName="min-h-\[/, 'Deferred homepage sectio
 assert.doesNotMatch(homeSource, /"@type":\s*"VideoObject"/, 'Homepage schema must not advertise a video that is no longer embedded');
 assert.doesNotMatch(homeSource, /<DeferredSection className="reveal" fallback=\{null\}>\s*<Suspense fallback=\{null\}>\s*<JenaPromise/, 'Deferred founder proof must not depend on a reveal observer that ran before it mounted');
 assert.doesNotMatch(homeSource, /<SectionNumber index="04"|<DeferredSection className="reveal py-12 bg-muted\/30"/, 'Advice desk must not retain a duplicate divider or reveal-dependent wrapper');
-for (const component of ['ShopByConcern', 'BestSellers', 'JenaPromise', 'BlogTrio', 'BookingBanner', 'HomeFaq']) {
+for (const component of ['ShopByConcern', 'BestSellers', 'JenaPromise', 'BookingBanner', 'HomeFaq', 'StraightUpShowcase', 'ReviewProofWall', 'AskJenaHub', 'BoxingDaySale']) {
   assert.match(homeSource, new RegExp(`<${component}\\s*\\/>`), `Product-first homepage is missing ${component}`);
 }
 assert.ok(
-  homeSource.indexOf('<ShopByConcern />') < homeSource.indexOf('<BestSellers />') &&
-  homeSource.indexOf('<BestSellers />') < homeSource.indexOf('<JenaPromise />') &&
-  homeSource.indexOf('<JenaPromise />') < homeSource.indexOf('<BlogTrio />') &&
-  homeSource.indexOf('<BlogTrio />') < homeSource.indexOf('<BookingBanner />') &&
+  homeSource.indexOf('<ShopByConcern />') < homeSource.indexOf('<BoxingDaySale />') &&
+  homeSource.indexOf('<BoxingDaySale />') < homeSource.indexOf('<StraightUpShowcase />') &&
+  homeSource.indexOf('<StraightUpShowcase />') < homeSource.indexOf('<BestSellers />') &&
+  homeSource.indexOf('<BestSellers />') < homeSource.indexOf('<ReviewProofWall />') &&
+  homeSource.indexOf('<ReviewProofWall />') < homeSource.indexOf('<AskJenaHub />') &&
+  homeSource.indexOf('<AskJenaHub />') < homeSource.indexOf('<JenaPromise />') &&
+  homeSource.indexOf('<JenaPromise />') < homeSource.indexOf('<BookingBanner />') &&
   homeSource.indexOf('<BookingBanner />') < homeSource.indexOf('<HomeFaq />'),
-  'Homepage must route product discovery before founder credibility, salon booking, and the closing FAQ',
+  'Homepage must route hair goals, Boxing Day, Straight Up, bestsellers, proof, advice, founder, salon, and FAQ in that order',
 );
-assert.doesNotMatch(homeSource, /<BeforeAfterShowcase\s*\/>|<ReviewsShowcase\s*\/>/, 'Salon-heavy showcases must not displace product discovery on the homepage');
+assert.doesNotMatch(homeSource, /<BeforeAfterShowcase\s*\/>|<ReviewsShowcase\s*\/>|<BlogTrio\s*\/>/, 'Retired homepage showcases must stay off the redesigned homepage');
 
 const homeHeroSource = await readFile(path.join(ROOT, 'src/components/home/HeroHome.tsx'), 'utf8');
 assert.ok(homeHeroSource.indexOf('to="/collections"') < homeHeroSource.indexOf('href={BOOK_URL}'), 'Homepage hero must present shopping before booking');
 assert.match(homeHeroSource, /trackBookingClick\("hero_home_secondary"/, 'Homepage booking must use the central booking tracker and URL');
-assert.match(homeHeroSource, /Shop Jena's shelf/, 'Homepage hero needs a clear product-first CTA');
+assert.match(homeHeroSource, /Shop hair care/, 'Homepage hero needs a clear product-first CTA');
 
 const stickyActionSource = await readFile(path.join(ROOT, 'src/components/home/StickyBookBar.tsx'), 'utf8');
 assert.match(stickyActionSource, /aria-label="Quick shop bar"/, 'Mobile sticky action must remain commerce-first');

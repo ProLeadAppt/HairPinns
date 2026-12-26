@@ -10,10 +10,10 @@ describe("publishable proof lookup", () => {
 
   it("does not return withheld or expired proof records", () => {
     expect(
-      getPublishableProofById("google-rating-unresolved", "2026-07-26"),
-    ).toBeUndefined();
+      getPublishableProofById("google-venue-rating", "2026-12-26")?.id,
+    ).toBe("google-venue-rating");
     expect(
-      getPublishableProofById("fresha-venue-rating", "2027-01-12"),
+      getPublishableProofById("fresha-venue-rating", "2027-01-26"),
     ).toBeUndefined();
   });
 });

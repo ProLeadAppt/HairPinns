@@ -16,8 +16,16 @@ export const homeFaqs: HomeFaq[] = [
     answer: `Book online through Fresha, or call or text Jena on ${BUSINESS_NAP.phone.display}.`,
   },
   {
+    question: "What is Straight Up Smoothing at Hair Pinns?",
+    answer: "Straight Up is the QIQI smoothing service at Hair Pinns in Bangor. It simply grows out, with no harsh regrowth line. Most clients have it redone every 6 to 9 months. The visit is about 2 hours.",
+  },
+  {
     question: "Can I buy hair care without visiting the salon?",
-    answer: "Yes. The Hair Pinns online store ships professional hair care Australia-wide.",
+    answer: "Yes. The Hair Pinns online store ships professional hair care Australia-wide, with free Australian shipping on orders over the published threshold.",
+  },
+  {
+    question: "Does Hair Pinns ship Australia-wide?",
+    answer: "Yes. Hair Pinns packs orders from the Bangor salon and ships salon-tested hair care across Australia.",
   },
   {
     question: "What are the salon opening hours?",

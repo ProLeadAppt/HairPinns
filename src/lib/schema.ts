@@ -123,6 +123,7 @@ import {
   ENTITY_REGISTRY,
   getOpeningHoursSpecification as getRegistryOpeningHoursSpecification,
 } from '@/config/entityRegistry';
+import { getPublishableProofById } from '@/config/proofRegistry';
 
 const BASE_URL = ENTITY_REGISTRY.site.url;
 const LOGO_URL = `${BASE_URL.replace(/\/$/, '')}/logo.png`;
@@ -254,6 +255,16 @@ export const generateOrganizationSchema = () => ({
     name: 'Australia',
   },
   sameAs: BUSINESS_SAME_AS,
+  brand: [
+    { '@type': 'Brand', name: 'Juuce' },
+    { '@type': 'Brand', name: 'Pure' },
+    { '@type': 'Brand', name: 'QIQI' },
+    { '@type': 'Brand', name: 'Wet Brush' },
+    { '@type': 'Brand', name: 'Poppet Locks' },
+    { '@type': 'Brand', name: 'Aromaganic' },
+    { '@type': 'Brand', name: 'Brushworx' },
+    { '@type': 'Brand', name: 'Silver Bullet' },
+  ],
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: SALON_PHONE,
@@ -288,6 +299,11 @@ export const generateLocalBusinessSchema = (pageUrl = BASE_URL) => ({
   telephone: SALON_PHONE,
   priceRange: '$$',
   foundingDate: '2009',
+  founder: {
+    '@type': 'Person',
+    '@id': ENTITY_REGISTRY.ids.jena,
+    name: ENTITY_REGISTRY.person.name,
+  },
   foundingLocation: schemaLocality('Bangor'),
   areaServed: AREA_SERVED.map((locality) => schemaLocality(locality)),
   ...PAYMENT_FIELDS,
@@ -626,13 +642,24 @@ export const generateKnowledgeGraphSchema = () => generateOrganizationSchema();
 export const generateStoreSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'Store',
+  additionalType: 'https://schema.org/OnlineStore',
   '@id': ENTITY_REGISTRY.ids.store,
   parentOrganization: {
     '@id': ENTITY_REGISTRY.ids.organization,
   },
   name: ENTITY_REGISTRY.business.name,
+  brand: [
+    { '@type': 'Brand', name: 'Juuce' },
+    { '@type': 'Brand', name: 'Pure' },
+    { '@type': 'Brand', name: 'QIQI' },
+    { '@type': 'Brand', name: 'Wet Brush' },
+    { '@type': 'Brand', name: 'Poppet Locks' },
+    { '@type': 'Brand', name: 'Aromaganic' },
+    { '@type': 'Brand', name: 'Brushworx' },
+    { '@type': 'Brand', name: 'Silver Bullet' },
+  ],
   description:
-    'Australia-wide hair care retailer. Picked by Jena since 2009. Free shipping over $150. Juuce, QIQI, Pure, Wet Brush and more. Ships to every state and territory.',
+    'Australia-wide hair care retailer. Picked by Jena since 2009. Free shipping over $150. Juuce, Pure, QIQI, Wet Brush, Poppet Locks, Aromaganic, Brushworx and Silver Bullet. Ships to every state and territory.',
   url: BASE_URL,
   image: LOGO_URL,
   telephone: SALON_PHONE,
@@ -1096,9 +1123,24 @@ export const generateEnhancedLocalBusinessSchema = (pageUrl?: string) => {
   //   - Product e-commerce: nationally available across AU. Payment fields
   //     live on the HairSalon and Store, which are the LocalBusiness types
   //     that can carry them.
+  const freshaProof = getPublishableProofById('fresha-venue-rating');
+  const freshaRating = freshaProof?.value?.rating;
+  const freshaCount = freshaProof?.value?.reviewCount;
+
   return {
     ...baseSchema,
     hasMap: ENTITY_REGISTRY.profiles.google.profileUrl,
+    ...(typeof freshaRating === 'number' && typeof freshaCount === 'number'
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: freshaRating,
+            reviewCount: freshaCount,
+            bestRating: 5,
+            worstRating: 1,
+          },
+        }
+      : {}),
     serviceArea: {
       '@type': 'GeoCircle',
       geoMidpoint: {

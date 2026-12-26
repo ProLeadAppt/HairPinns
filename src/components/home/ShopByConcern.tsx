@@ -1,80 +1,68 @@
-import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import Section from "@/components/design-system/Section";
-import SectionHeader from "@/components/design-system/SectionHeader";
-import { SHOP_BY_HAIR_NEED } from "@/config/commerceNavigation";
+import { homeHairGoals } from "@/data/homeHairGoals";
 import { shopifyImage, shopifyImageWebp } from "@/lib/shopifyImage";
 import useViewportImageGate from "@/hooks/useViewportImageGate";
-import { useCollectionArtwork } from "@/hooks/useCollectionArtwork";
 
 const ShopByConcern = () => {
-  const { targetRef: listRef, imagesEnabled } = useViewportImageGate<HTMLUListElement>();
-  const { artwork } = useCollectionArtwork(SHOP_BY_HAIR_NEED.map(item => item.handle));
+  const { targetRef, imagesEnabled } = useViewportImageGate<HTMLElement>();
 
   return (
-  <Section
-    number={{ index: "01", label: "find your shelf" }}
-    padding="editorial"
-    variant="muted"
-    className="overflow-hidden"
-  >
-    <SectionHeader
-      tagline="Not sure where to start?"
-      title="Start with what your hair needs."
-      subtitle="Shop Jena's salon-selected shelf by hair need, then narrow it down from there."
-      display
-    />
-
-    <ul ref={listRef} className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4">
-      {SHOP_BY_HAIR_NEED.map(item => ({ ...item, image: artwork[item.handle]?.url || '/placeholder.svg' })).map((concern) => (
-        <li key={concern.handle} className="min-w-[78%] snap-start sm:min-w-0">
-          <Link
-            to={concern.href}
-            aria-label={`Shop ${concern.name.toLowerCase()}`}
-            className="group block h-full overflow-hidden border-t border-[hsl(var(--after-hours-plum)/0.24)] bg-[hsl(var(--after-hours-paper))] pt-3 text-[hsl(var(--hp-ink))] transition-colors duration-200 hover:text-[hsl(var(--after-hours-copper))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--after-hours-copper))] focus-visible:ring-offset-4"
+    <section
+      ref={targetRef}
+      className="bg-[#fbf8fc] py-14 sm:py-16 lg:py-20"
+      aria-labelledby="hair-goals-title"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header className="mb-8 max-w-2xl">
+          <h2
+            id="hair-goals-title"
+            className="font-heading text-[clamp(2rem,5vw,3.4rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-[#1f1629]"
           >
-            <div className="aspect-[4/3] overflow-hidden bg-muted">
-              <picture className="block h-full w-full">
-                <source
-                  type="image/webp"
-                  srcSet={imagesEnabled ? `${shopifyImageWebp(concern.image, 480)} 480w, ${shopifyImageWebp(concern.image, 720)} 720w` : undefined}
-                  sizes="(max-width: 639px) 78vw, (max-width: 1023px) 50vw, 20vw"
-                />
-                <img
-                  src={imagesEnabled ? shopifyImage(concern.image, 720) : undefined}
-                  alt={`${concern.name} hair care at Hair Pinns`}
-                  width="720"
-                  height="540"
-                  loading="lazy"
-                  decoding="async"
-                  fetchpriority="low"
-                  data-image-pending={imagesEnabled ? undefined : "true"}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                />
-              </picture>
-            </div>
-            <div className="p-5">
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="font-heading text-xl text-[hsl(var(--hp-ink))]">{concern.name}</h3>
-                <ArrowRight className="h-4 w-4 shrink-0 text-[hsl(var(--after-hours-copper))] transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{concern.description}</p>
-            </div>
-          </Link>
-        </li>
-      ))}
-    </ul>
+            Start with your hair goal
+          </h2>
+          <p className="mt-4 text-base leading-[1.55] text-[#1f1629]/80">
+            Pick the result you want, then shop the salon shelf Jena uses for that hair.
+          </p>
+        </header>
 
-    <div className="mt-8 text-center">
-      <Link
-        to="/collections"
-        className="inline-flex min-h-11 items-center gap-2 border-b border-[hsl(var(--after-hours-copper))] font-semibold text-[hsl(var(--hp-ink))] hover:text-[hsl(var(--after-hours-copper))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--after-hours-copper))] focus-visible:ring-offset-4"
-      >
-        Choose another way to shop
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-      </Link>
-    </div>
-  </Section>
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+          {homeHairGoals.map((goal) => (
+            <li key={goal.href} className="min-w-0">
+              <Link
+                to={goal.href}
+                className="group block h-full overflow-hidden rounded-[1.25rem] bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--hp-purple))] focus-visible:ring-offset-2"
+              >
+                <div className="aspect-[4/5] overflow-hidden bg-[hsl(var(--hp-lavender))]">
+                  <picture className="block h-full w-full">
+                    <source
+                      type="image/webp"
+                      srcSet={imagesEnabled ? `${shopifyImageWebp(goal.image, 480)} 480w, ${shopifyImageWebp(goal.image, 720)} 720w` : undefined}
+                      sizes="(max-width: 1023px) 46vw, 22vw"
+                    />
+                    <img
+                      src={imagesEnabled ? shopifyImage(goal.image, 720) : undefined}
+                      alt={goal.imageAlt}
+                      width="720"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                      data-image-pending={imagesEnabled ? undefined : "true"}
+                      className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.02]"
+                    />
+                  </picture>
+                </div>
+                <div className="p-3 sm:p-4">
+                  <h3 className="font-heading text-base font-semibold leading-tight text-[#1f1629] sm:text-xl">
+                    {goal.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-5 text-[#1f1629]/75">{goal.outcome}</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 };
 
