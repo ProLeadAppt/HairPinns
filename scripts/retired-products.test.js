@@ -9,7 +9,8 @@ describe('retired product routing', () => {
   it('treats the live Pure Walnut Scrub product as active', () => {
     expect(isRetiredProductHandle('walnut-scrub-hair-scalp-pre-wash-treatment')).toBe(false);
     expect(isRetiredProductHandle('christmas-packs')).toBe(true);
-    expect(RETIRED_PRODUCT_HANDLES.size).toBe(9);
+    expect(RETIRED_PRODUCT_HANDLES.size).toBe(10);
+    expect(isRetiredProductHandle('juuce-christmas-tote-pack-hydrate')).toBe(true);
   });
 
   it('drops retired product handles from catalogue lists', () => {

@@ -17,6 +17,7 @@ const shopHandles = [
   'juuce-duo-gift-packs',
   'colour-pop-lucky-dip-hair-accessory-bags',
   'juuce-smooth-protect-duo',
+  'juuce-christmas-tote-pack-hydrate',
 ];
 
 const tomlRedirect = (from, to) =>

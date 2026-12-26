@@ -68,9 +68,9 @@ const post = {
       },
       {
         "heading": "Looking for the tote bag?",
-        "content": "One Bond Blonde tote bag is left.",
-        "label": "View the tote",
-        "href": "/products/juuce-christmas-tote-pack-hydrate"
+        "content": "The Bond Blonde tote bag is no longer on the shelf.",
+        "label": "Open the shop",
+        "href": "/collections"
       },
       {
         "heading": "Want something else?",

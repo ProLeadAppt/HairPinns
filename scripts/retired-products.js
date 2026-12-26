@@ -8,6 +8,7 @@ export const RETIRED_PRODUCT_HANDLES = new Set([
   'juuce-duo-gift-packs',
   'colour-pop-lucky-dip-hair-accessory-bags',
   'juuce-smooth-protect-duo',
+  'juuce-christmas-tote-pack-hydrate',
 ]);
 
 export const isRetiredProductHandle = (handle) => RETIRED_PRODUCT_HANDLES.has(handle);
