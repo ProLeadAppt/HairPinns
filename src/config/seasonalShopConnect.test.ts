@@ -3,23 +3,34 @@ import { describe, expect, it } from "vitest";
 import { ENTITY_REGISTRY } from "./entityRegistry";
 
 const read = (path: string) => readFileSync(new URL("../../" + path, import.meta.url), "utf8");
-describe("homepage seasonal collection and salon QR navigation", () => {
-  it("exposes Jena's requested seasonal shopping destinations before the general shop shelf", () => {
+describe("homepage Boxing Day sale and salon QR navigation", () => {
+  it("exposes the Boxing Day sale collections before the general shop shelf", () => {
     const home = read("src/pages/Index.tsx");
-    const shelf = read("src/components/home/SeasonalShopEdit.tsx");
-    expect(home.indexOf("<SeasonalShopEdit />")).toBeGreaterThan(home.indexOf("<HeroHome />"));
-    expect(home.indexOf("<SeasonalShopEdit />")).toBeLessThan(home.indexOf("<ShopByConcern />"));
-    for (const handle of ["juuce-christmas-tote-pack-hydrate", "brushworx-mystique-round-brush", "wet-brush-original-detangler"]) {
-      expect(shelf).toContain("/products/" + handle);
+    const hero = read("src/components/home/HeroHome.tsx");
+    const shelf = read("src/components/home/BoxingDaySale.tsx");
+    expect(home.indexOf("<BoxingDaySale />")).toBeGreaterThan(home.indexOf("<HeroHome />"));
+    expect(home.indexOf("<BoxingDaySale />")).toBeLessThan(home.indexOf("<ShopByConcern />"));
+    expect(home).not.toContain("SeasonalShopEdit");
+    expect(shelf).toContain("Boxing Day Sale");
+    expect(shelf).toContain("Buy 3, Get 1 Free.");
+    expect(shelf).toContain("Mix and match across Hair Pinns. Add 4 eligible items to your cart and the cheapest one is free automatically at checkout, no code needed. Plus a free mystery gift from Jena that complements your order.");
+    expect(shelf).toContain("Includes single products, Poppet Locks and hair accessories. Excludes gift cards, Perfect Pony Duo and haircare packs, bundles and sets.");
+    expect(shelf).toContain("Shop the Boxing Day sale");
+    expect(shelf).toContain('to="/collections"');
+    for (const href of [
+      "/collections/juuce-botanicals",
+      "/collections/pure-certified-organic-hair-care",
+      "/collections/wet-brush-detanglers",
+    ]) {
+      expect(shelf).toContain(href);
     }
-    expect(shelf).toContain("/blog/christmas-hair-gifts-2026");
-    expect(shelf).not.toContain("/products/christmas-packs");
-    expect(shelf).toContain("sold out");
-    expect(shelf).toContain("Limited stock");
-    expect(shelf).toContain("/collections/hair-tools-brushes");
-    expect(shelf).toContain("/collections/haircare-bundles-gift-sets");
     expect(shelf).toContain("useViewportImageGate");
-    expect(shelf).not.toMatch(/\$\d|only \d left|guaranteed|in stock/i);
+    expect(shelf).not.toMatch(/christmas|december shop|sold out|Bond Blonde|christmas-tote/i);
+    expect(shelf).not.toContain("/products/christmas-packs");
+    expect(shelf).not.toContain("/blog/christmas-hair-gifts-2026");
+    expect(hero).not.toMatch(/Bond Blonde tote|What's left|limited stock|christmas-tote|christmas-hair-gifts/i);
+    expect(hero).toContain("/collections/juuce-botanicals");
+    expect(hero).toContain("/collections/pure-certified-organic-hair-care");
   });
 
   it("routes the four QR choices straight to the official destinations without filters", () => {

@@ -84,7 +84,7 @@ const HeroHome = () => (
             className="mt-3 max-w-[36rem] text-[0.94rem] leading-7 sm:text-[1.05rem]"
             style={{ color: "hsl(var(--hp-ink))" }}
           >
-            Salon-tested hair care and styling brushes. Wet Brushes are limited stock. Good hair days start here.
+            Salon-tested hair care and styling brushes. Good hair days start here.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-9 sm:gap-x-7">
@@ -120,12 +120,12 @@ const HeroHome = () => (
             </a>
           </div>
 
-          {/* Fast paths for Jena’s December product priorities. */}
+          {/* Fast paths for the Boxing Day sale collections. */}
           <div className="mt-5 grid grid-cols-1 gap-1 border-t border-[hsl(var(--hp-lilac))] pt-3 sm:grid-cols-3 sm:gap-3" aria-label="Featured shop picks">
             {[
-              ["/products/juuce-christmas-tote-pack-hydrate", "Bond Blonde tote"],
+              ["/collections/juuce-botanicals", "Juuce hair care"],
+              ["/collections/pure-certified-organic-hair-care", "Pure organic care"],
               ["/collections/wet-brush-detanglers", "Wet Brushes"],
-              ["/blog/christmas-hair-gifts-2026", "What's left"],
             ].map(([href, label]) => (
               <Link key={href} to={href} className="inline-flex min-h-11 items-center justify-between gap-2 border-b border-[hsl(var(--hp-lilac))] py-2 text-sm font-semibold text-[hsl(var(--hp-purple))] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--hp-purple))]">
                 {label} <span aria-hidden="true">→</span>

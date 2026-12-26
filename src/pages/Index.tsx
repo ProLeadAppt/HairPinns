@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import HeroHome from "@/components/home/HeroHome";
 import HeroSocialProofBar from "@/components/home/HeroSocialProofBar";
 import PromotionFeature from "@/components/home/PromotionFeature";
-import SeasonalShopEdit from "@/components/home/SeasonalShopEdit";
+import BoxingDaySale from "@/components/home/BoxingDaySale";
 import HomeFaq from "@/components/home/HomeFaq";
 import {
   BestSellersSkeleton,
@@ -197,8 +197,8 @@ const Index = () => {
         {/* 3. Time-boxed commerce offer; self-hides outside its configured window */}
         <PromotionFeature />
 
-        {/* Jena’s December hero products, before general shop browsing. */}
-        <SeasonalShopEdit />
+        {/* Boxing Day sale, before general shop browsing. */}
+        <BoxingDaySale />
 
         {/* 4. Shop by concern, fast intent routing before the product grid */}
         <DeferredSection
