@@ -70,6 +70,18 @@
   force = true
 
 [[redirects]]
+  from = "/products/juuce-christmas-tote-pack-hydrate"
+  to = "/collections/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/juuce-christmas-tote-pack-hydrate/"
+  to = "/collections/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/products/glow-go-tote"
   to = "/collections/"
   status = 301
