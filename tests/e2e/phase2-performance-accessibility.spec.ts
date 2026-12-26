@@ -429,10 +429,9 @@ test('mobile navigation is a named dialog without nested controls', async ({ pag
   const menu = page.getByRole('dialog', { name: 'Mobile menu' });
   await expect(menu).toBeVisible();
   await expect(menu.locator('a button, button a')).toHaveCount(0);
-  await expect(page.locator('input:focus')).toHaveCount(0);
-  await expect(menu.getByRole('link', { name: 'Shop all products' })).toBeFocused();
+  await expect(menu.getByRole('searchbox', { name: 'Search hair care, brands, advice' })).toBeFocused();
 
-  await menu.getByRole('button', { name: 'Cart' }).click();
+  await menu.getByRole('button', { name: /Cart/ }).click();
   await expect(menu).toBeHidden();
   const cart = page.getByRole('dialog', { name: 'Your Bag' });
   await expect(cart).toBeVisible();
@@ -468,25 +467,19 @@ test('after-hours header preserves commerce paths across tablet and desktop navi
     elements.filter(element => element.getBoundingClientRect().height > 0).map(element => element.getBoundingClientRect().height),
   );
   expect(Math.min(...drawerTargets)).toBeGreaterThanOrEqual(44);
+  await drawer.getByRole('button', { name: 'Shop' }).click();
   const drawerHrefs = await drawer.getByRole('navigation', { name: 'Mobile navigation' }).locator('a').evaluateAll(links =>
     links.map(link => link.getAttribute('href')),
   );
   expect(drawerHrefs).toEqual([
     '/collections',
-    '/collections/frizz-free-must-haves',
-    '/collections/heat-protection',
-    '/collections/blonde-bombshells',
-    '/collections/pump-up-the-volume',
-    '/collections/shampoo-conditioners',
-    '/collections/hair-treatments-masks',
-    '/collections/hair-styling-products',
-    '/collections/hair-tools-brushes',
-    '/collections/juuce-botanicals',
-    '/collections/pure-certified-organic-hair-care',
-    '/collections/qiqi',
-    '/collections/aromaganic',
-    '/blog', '/about', '/services', '/contact',
-    'https://www.fresha.com/a/hair-pinns-bangor-studio-bangor-60-goorgool-road-eb7ff3lb',
+    '/collections#shop-by-hair-goal',
+    '/collections#shop-by-brand',
+    '/collections#shop-kids-accessories',
+    '/straight-up-smoothing',
+    '/services',
+    '/blog',
+    '/about',
   ]);
   await close.click();
   await expect(menuTrigger).toBeFocused();
@@ -551,8 +544,8 @@ test('mobile header defers desktop-only enhancement chunks until they are needed
   expect(requestedChunks.some((url) => url.includes('/ShopDropdown-'))).toBe(false);
 
   await page.getByRole('button', { name: 'Open menu' }).click();
-  await expect(page.getByRole('searchbox', { name: 'Search products and articles' })).toBeVisible();
-  await expect.poll(() => requestedChunks.some((url) => url.includes('/ProductSearch-'))).toBe(true);
+  await expect(page.getByRole('searchbox', { name: 'Search hair care, brands, advice' })).toBeVisible();
+  expect(requestedChunks.some((url) => url.includes('/ProductSearch-'))).toBe(false);
   expect(requestedChunks.some((url) => url.includes('/ShopDropdown-'))).toBe(false);
 
   await page.keyboard.press('Escape');

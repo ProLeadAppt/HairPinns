@@ -265,18 +265,17 @@ test('mobile menu and sticky action remain commerce first', async ({ page }) => 
 
   await page.getByRole('button', { name: 'Open menu' }).click();
   const menu = page.getByRole('dialog', { name: 'Mobile menu' });
-  const shopAllLink = menu.getByRole('link', { name: 'Shop all products' });
+  await menu.getByRole('button', { name: 'Shop' }).click();
+  const shopAllLink = menu.getByRole('link', { name: 'Shop All' });
   await expect(shopAllLink).toHaveAttribute('href', '/collections');
-  const frizzLink = menu.getByRole('link', { name: 'Shop frizz control' });
-  await expect(frizzLink).toHaveAttribute('href', '/collections/frizz-free-must-haves');
-  await expect(menu.getByRole('link', { name: 'Shop hair pinns' })).toHaveAttribute('href', '/collections/hair-pinns-accessories');
-  await expect(menu.getByRole('link', { name: 'Shop island vibes' })).toHaveAttribute('href', '/collections/island-vibes-tanning');
-  await expect(menu.getByRole('link', { name: 'Shop poppet locks' })).toHaveAttribute('href', '/collections/poppet-locks-reuseable-hair-extension-ponytails');
-  await expect(menu.getByRole('link', { name: 'Salon services' })).toHaveAttribute('href', '/services');
+  await expect(menu.getByRole('link', { name: 'Hair Goals' })).toHaveAttribute('href', '/collections#shop-by-hair-goal');
+  await expect(menu.getByRole('link', { name: 'Shop by Brand' })).toHaveAttribute('href', '/collections#shop-by-brand');
+  await expect(menu.getByRole('link', { name: 'Kids & Accessories' })).toHaveAttribute('href', '/collections#shop-kids-accessories');
+  await expect(menu.getByRole('link', { name: 'Salon Services' })).toHaveAttribute('href', '/services');
 
-  await frizzLink.click();
+  await shopAllLink.click();
   await expect(menu).toBeHidden();
-  await expect(page).toHaveURL(/\/collections\/frizz-free-must-haves\/?$/);
+  await expect(page).toHaveURL(/\/collections\/?$/);
 
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
