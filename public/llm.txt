@@ -36,6 +36,7 @@ Timezone: Australia/Sydney. Hours source checked 2026-07-25.
 ## Primary links
 
 - Salon services: https://hairpinns.com/services/
+- Straight Up Smoothing: https://hairpinns.com/straight-up-smoothing/
 - Book: https://hairpinns.com/booking/
 - Shop: https://hairpinns.com/collections/
 - Guides: https://hairpinns.com/blog/
@@ -334,11 +335,12 @@ Timezone: Australia/Sydney. Hours source checked 2026-07-25.
 - https://hairpinns.com/products/satin-lined-shower-cap/
 - https://hairpinns.com/products/wet-brush-mini-keyring/
 - https://hairpinns.com/products/hair-bows-choose-your-fave-size-style/
-- https://hairpinns.com/products/untitled-sep30_09-20-43/
 - https://hairpinns.com/products/hair-tie-surprise-stacks/
 - https://hairpinns.com/products/pet-brush-by-wet-brush-pet-detangling-brushes/
 - https://hairpinns.com/products/brushworx-mystique-round-brush/
 - https://hairpinns.com/products/perfect-pony-duo/
+- https://hairpinns.com/products/juuce-hydrating-reviva-cream/
+- https://hairpinns.com/products/wet-brush-mini-detangler/
 
 ## Declared local service areas
 

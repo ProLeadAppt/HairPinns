@@ -5,7 +5,10 @@ import { blogTopics, straightUpGuideSlugs } from "@/data/blogTopics";
 const titleFor = (slug: string) => blogSummaries.find((post) => post.slug === slug)?.title || slug.replace(/-/g, " ");
 
 export default function ServiceGuides({ categorySlug }: { categorySlug: string }) {
-  const topic = blogTopics.find((item) => item.serviceHub?.href.includes(`/services/${categorySlug}`));
+  const topic = blogTopics.find((item) =>
+    item.serviceHub?.href.includes(`/services/${categorySlug}`)
+    || (categorySlug === "smoothing" && item.slug === "smoothing"),
+  );
   if (!topic) return null;
   const slugs = categorySlug === "smoothing" ? [...straightUpGuideSlugs] : topic.slugs.slice(0, 5);
 

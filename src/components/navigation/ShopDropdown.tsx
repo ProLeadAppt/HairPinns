@@ -25,10 +25,9 @@ const ShopDropdown = () => (
         <div className="border-r border-[hsl(var(--after-hours-plum)/0.18)] p-5">
           <p className="text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-[hsl(var(--hp-ink)/0.7)]">Shop by hair need</p>
           <div className="mt-3 border-t border-[hsl(var(--after-hours-plum)/0.18)]">
-            {SHOP_BY_HAIR_NEED.map((need, index) => (
+            {SHOP_BY_HAIR_NEED.map((need) => (
               <DropdownMenuItem key={need.name} asChild className={itemClass}>
                 <Link to={need.href} className="border-b border-[hsl(var(--after-hours-plum)/0.16)]">
-                  <span className="mr-3 text-[0.62rem] text-[hsl(var(--after-hours-copper))]">0{index + 1}</span>
                   <span>{need.name}</span>
                 </Link>
               </DropdownMenuItem>

@@ -30,7 +30,7 @@ const routeMetadata = () => {
     ["/policies/shipping", "Free Shipping Australia-Wide | Hair Pinns Hair Care", "Free shipping Australia-wide on Hair Pinns orders over $150."],
     ["/policies/returns", "Hair Product Returns Australia | 14-Day Returns | Hair Pinns", "Hair product returns in Australia. Hair Pinns accepts 14-day returns."],
     ["/areas", "Hair Salon Sutherland Shire Areas | Hair Pinns", "Hair salon areas across the Sutherland Shire, with Hair Pinns based in Bangor."],
-    ["/collections", "Shop Hair Products by Need, Product or Brand | Hair Pinns", "Shop hair products by need, product or brand at Hair Pinns."],
+    ["/collections", "Shop Hair Care by Goal, Brand or Kids Range | Hair Pinns", "Shop Hair Pinns by hair goal, brand, or kids and accessories. Juuce, Pure, QIQI, Wet Brush and more, with Australia-wide shipping."],
   ].map(([route, title, description]) => ({ route, title, description }));
 
   for (const location of Object.values(locationPages)) {

@@ -15,6 +15,7 @@ const PAGE_URLS = {
   'src/pages/Index.tsx': 'https://hairpinns.com/',
   'src/pages/About.tsx': 'https://hairpinns.com/about/',
   'src/pages/Services.tsx': 'https://hairpinns.com/services/',
+  'src/pages/StraightUpSmoothing.tsx': 'https://hairpinns.com/straight-up-smoothing/',
   'src/pages/Booking.tsx': 'https://hairpinns.com/booking/',
   'src/pages/Contact.tsx': 'https://hairpinns.com/contact/',
   'src/pages/Collections.tsx': 'https://hairpinns.com/collections/',

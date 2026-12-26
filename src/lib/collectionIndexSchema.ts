@@ -1,12 +1,15 @@
 import { canonicalSiteUrl } from "@/config/businessConfig";
-import { SHOP_TAXONOMY } from "@/config/commerceNavigation";
+import { SHOP_BY_PRODUCT, SHOP_TAXONOMY } from "@/config/commerceNavigation";
 import { listItemReference } from "@/lib/schema";
 
 /** Actual destinations in the three user-accessible shop browse tabs. */
 export const collectionIndexSchema = () => {
-  const distinctDestinations = Array.from(new Map(SHOP_TAXONOMY.flatMap(group => [
-    ...group.destinations, ...(group.secondaryDestinations || []),
-  ]).map(destination => [canonicalSiteUrl(destination.href), destination])).values());
+  const distinctDestinations = Array.from(new Map([
+    ...SHOP_TAXONOMY.flatMap(group => [
+      ...group.destinations, ...(group.secondaryDestinations || []),
+    ]),
+    ...SHOP_BY_PRODUCT,
+  ].map(destination => [canonicalSiteUrl(destination.href), destination])).values());
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",

@@ -295,6 +295,7 @@ async function main() {
   // Core pages
   urls.push(url(BASE, 'weekly', 1.0, idxMod));
   urls.push(url(`${BASE}/services`, 'weekly', 0.9, svcMod));
+  urls.push(url(`${BASE}/straight-up-smoothing`, 'weekly', 0.9, gitLastMod('src/pages/StraightUpSmoothing.tsx')));
   urls.push(url(`${BASE}/about`, 'monthly', 0.8, aboutMod));
   urls.push(url(`${BASE}/booking`, 'weekly', 0.9, bookMod));
   urls.push(url(`${BASE}/contact`, 'monthly', 0.8, contactMod));

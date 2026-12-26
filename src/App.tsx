@@ -17,6 +17,8 @@ import Index from "./pages/Index";
 import { loadLazyRoute } from "@/lib/lazyRouteRecovery";
 const Sonner = lazy(() => import("@/components/ui/sonner").then(({ Toaster }) => ({ default: Toaster })));
 const Collections = lazy(() => import("./pages/Collections"));
+const StraightUpSmoothing = lazy(() => import("./pages/StraightUpSmoothing"));
+const StickyBookBar = lazy(() => import("@/components/home/StickyBookBar"));
 const CollectionDetail = lazy(() => import("./pages/CollectionDetail"));
 const JenasDailyTrioPage = lazy(() => import("./pages/JenasDailyTrioPage"));
 
@@ -130,6 +132,7 @@ const AppContent = () => {
             <Suspense fallback={<RouteFallback />}>
               <Routes>
               <Route path="/" element={<Index />} />
+              <Route path="/straight-up-smoothing" element={<StraightUpSmoothing />} />
               <Route path="/collections" element={<Collections />} />
               <Route path="/collections/jenas-daily-trio" element={<JenasDailyTrioPage />} />
               <Route path="/collections/:slug" element={<CollectionRoute />} />
@@ -166,6 +169,9 @@ const AppContent = () => {
               <Route path="/500" element={<ServerError />} />
               <Route path="*" element={<NotFound />} />
               </Routes>
+            </Suspense>
+            <Suspense fallback={null}>
+              <StickyBookBar />
             </Suspense>
           </CartProvider>
         </BrowserRouter>

@@ -25,6 +25,7 @@ const Sitemap = () => {
       links: [
         { title: "Home", url: "/" },
         { title: "Services", url: "/services" },
+        { title: "Straight Up Smoothing", url: "/straight-up-smoothing" },
         { title: "About Us", url: "/about" },
         { title: "Booking", url: "/booking" },
         { title: "Contact", url: "/contact" },
@@ -43,6 +44,11 @@ const Sitemap = () => {
             url: destination.href,
           })),
         ),
+        { title: "Shampoo & Conditioner", url: "/collections/shampoo-conditioners" },
+        { title: "Treatments & Masks", url: "/collections/hair-treatments-masks" },
+        { title: "Styling", url: "/collections/hair-styling-products" },
+        { title: "Tools & Brushes", url: "/collections/hair-tools-brushes" },
+        { title: "Bundles", url: "/collections/haircare-bundles-gift-sets" },
       ]
     },
     ...(UNCATEGORISED_PRODUCTS.length > 0 ? [{

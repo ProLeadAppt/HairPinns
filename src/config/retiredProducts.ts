@@ -9,6 +9,7 @@ export const RETIRED_PRODUCT_HANDLES = new Set<string>([
   "colour-pop-lucky-dip-hair-accessory-bags",
   "juuce-smooth-protect-duo",
   "juuce-christmas-tote-pack-hydrate",
+  "untitled-sep30_09-20-43",
 ]);
 
 export const isRetiredProductHandle = (handle: string): boolean =>
@@ -22,6 +23,7 @@ const CHRISTMAS_PACK_HANDLES = new Set([
 
 export const retiredProductRedirect = (handle: string): string | null => {
   if (CHRISTMAS_PACK_HANDLES.has(handle)) return "/collections/haircare-bundles-gift-sets/";
+  if (handle === "untitled-sep30_09-20-43") return "/collections/hair-tools-brushes/";
   if (isRetiredProductHandle(handle)) return "/collections/";
   return null;
 };

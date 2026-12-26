@@ -19,7 +19,6 @@ import useScrollReveal from "@/hooks/useScrollReveal";
 import SEOHead from "@/components/SEOHead";
 
 const Footer = lazy(() => import("@/components/Footer"));
-const StickyBookBar = lazy(() => import("@/components/home/StickyBookBar"));
 
 // Below-fold sections (lazy-loaded for performance)
 const ShopByConcern = lazy(() => import("@/components/home/ShopByConcern"));
@@ -244,9 +243,6 @@ const Index = () => {
           <Footer />
         </Suspense>
       </DeferredSection>
-      <Suspense fallback={null}>
-        <StickyBookBar />
-      </Suspense>
     </div>
   );
 };

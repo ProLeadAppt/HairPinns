@@ -15,7 +15,7 @@ const MobileMenuSheet = lazy(() => import("@/components/navigation/MobileMenuShe
 
 const NAV_ITEMS = [
   { label: "Shop", to: "/collections" },
-  { label: "Straight Up Smoothing", to: "/services/smoothing/mid-length-straight-up-smoothing" },
+  { label: "Straight Up Smoothing", to: "/straight-up-smoothing" },
   { label: "Salon Services", to: "/services" },
   { label: "Advice", to: "/blog" },
   { label: "About Jena", to: "/about" },

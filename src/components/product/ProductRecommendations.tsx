@@ -118,13 +118,9 @@ const ProductRecommendations = ({
 
   if (loading || recommendations.length === 0) return null;
 
-  const heading = context === "collection"
-    ? "More from this range"
-    : context === "curated"
-      ? "Selected to pair"
-      : "More to browse";
+  const heading = "Pairs well with";
   const note = context === "collection"
-    ? "Available products from the same Shopify collection."
+    ? "Available products from the same range, useful when you are building a Boxing Day basket."
     : context === "curated"
       ? "A considered continuation for this product."
       : "Available products from across the Hair Pinns catalogue.";
@@ -151,7 +147,6 @@ const ProductRecommendations = ({
 
             return (
               <article data-recommended-product="" key={product.slug || product.id} className="flex min-w-0 flex-col border-t border-[hsl(var(--after-hours-plum)/0.2)] pt-3">
-                <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[hsl(var(--hp-ink)/0.7)]">{String(index + 1).padStart(2, "0")}</p>
                 <Link to={`/products/${product.slug}`} className="mt-3 block aspect-square overflow-hidden bg-[hsl(var(--after-hours-cream))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--after-hours-plum))]">
                   <picture className="block h-full w-full">
                     {isRemoteImage && (
@@ -194,7 +189,6 @@ const ProductRecommendations = ({
           })}
 
           <article data-recommendation-catalogue="" className="flex min-w-0 flex-col border-t border-[hsl(var(--after-hours-plum)/0.2)] pt-3 md:hidden">
-            <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[hsl(var(--hp-ink)/0.7)]">04</p>
             <div className="mt-3 flex aspect-square flex-col justify-between bg-[hsl(var(--hp-lavender))] p-4 text-[hsl(var(--hp-ink))]">
               <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-[hsl(var(--after-hours-copper))]">All products</p>
               <p className="font-heading text-2xl leading-[0.95]">Keep browsing</p>

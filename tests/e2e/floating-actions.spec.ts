@@ -45,7 +45,7 @@ test.describe('website floating actions without third-party chat', () => {
       expect(dockBox!.y - (scrollTopBox!.y + scrollTopBox!.height)).toBeLessThanOrEqual(20);
 
       await expect(dock).toHaveAttribute('data-mobile-action-dock', '');
-      await expect(dock.locator('a')).toHaveCount(2);
+      await expect(dock.locator('a')).toHaveCount(4);
       for (const action of await dock.locator('a').all()) {
         const box = await action.boundingBox();
         expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
