@@ -1,4 +1,4 @@
-type NewsletterSource = "footer" | "blog";
+type NewsletterSource = "footer" | "blog" | "emails";
 
 interface NewsletterSubscriptionInput {
   email: string;

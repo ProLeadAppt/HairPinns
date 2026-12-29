@@ -23,4 +23,9 @@ describe('catalogue route policy', () => {
     expect(isIndexableRoute('/blog/christmas-gift-packs-at-hair-pinns')).toBe(false);
     expect(isIndexableRoute('/blog/christmas-hair-gifts-2026')).toBe(true);
   });
+
+  it('keeps unsent online emails out of the index', () => {
+    expect(isIndexableRoute('/emails')).toBe(true);
+    expect(isIndexableRoute('/emails/kids-sale-still-on')).toBe(false);
+  });
 });

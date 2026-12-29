@@ -1,0 +1,97 @@
+.hp-online-email {
+  background: #f3ecf7;
+  color: #3a2540;
+  overflow-x: hidden;
+}
+
+.hp-online-email img {
+  max-width: 100%;
+  height: auto;
+}
+
+.hp-online-email a {
+  color: inherit;
+}
+
+.hp-online-email h1,
+.hp-online-email h2 {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.hp-online-email .container {
+  width: 600px;
+  max-width: 600px;
+}
+
+@media only screen and (max-width: 620px) {
+  .hp-online-email .container {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .hp-online-email .pad {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .hp-online-email .col {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .hp-online-email .col img.fluid {
+    width: 100% !important;
+  }
+
+  .hp-online-email .txt {
+    padding: 22px 4px 0 4px !important;
+  }
+
+  .hp-online-email .h1 {
+    font-size: 36px !important;
+    line-height: 41px !important;
+  }
+
+  .hp-online-email .h2 {
+    font-size: 26px !important;
+    line-height: 31px !important;
+  }
+
+  .hp-online-email .tile {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+
+  .hp-online-email .tilewrap {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .hp-online-email .btn {
+    padding: 17px 24px !important;
+  }
+
+  .hp-online-email .band {
+    padding: 26px 24px 32px 24px !important;
+  }
+}
+
+@media only screen and (max-width: 360px) {
+  .hp-online-email .bar {
+    letter-spacing: 0.08em !important;
+    font-size: 12px !important;
+  }
+
+  .hp-online-email .h1 {
+    font-size: 31px !important;
+    line-height: 36px !important;
+  }
+
+  .hp-online-email .btn {
+    letter-spacing: 0.06em !important;
+    padding: 16px 18px !important;
+  }
+}
