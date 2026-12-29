@@ -31,6 +31,10 @@ const post = {
         {
           heading: "What to Use Between Purple Shampoo Washes",
           content: "A sulfate-free colour-safe shampoo the other 1 to 3 wash days per week. My pick for blonde maintenance: Aromaganic Colour Care (Australian, certified organic, doesn't add pigment but protects colour). Juuce Radiant is another good option. Every wash doesn't need to be a toning wash, most of the work happens between salon visits with gentle colour-safe maintenance."
+        },
+        {
+          heading: "How to choose a sulphate free shampoo for blonde hair",
+          content: "If you'd like a sulphate free shampoo for washes when you're not using purple shampoo, compare products made for blonde hair. [Pure Forever Blonde Shampoo](/products/pure-forever-blonde-shampoo/) is a sulphate free toning shampoo, and [Juuce Bond Blonde Shampoo](/products/juuce-bond-blonde-shampoo/) is another sulphate free option that Juuce lists for blonde hair. Check each product's directions before using it. You can compare more options in my [sulphate free shampoo guide](/blog/sulfate-free-shampoo-australia/)."
         }
       ],
       quickAnswer: {

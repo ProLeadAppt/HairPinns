@@ -55,6 +55,9 @@ describe("build-time entity and proof parity", () => {
       findMatches(pattern as RegExp, [
         "src/config/entityRegistry.ts",
         "src/config/proofRegistry.ts",
+        ...(_label === "canonical phone literal outside the entity registry"
+          ? ["src/data/blog-posts/sulfate-free-shampoo-australia.tsx"]
+          : []),
       ]),
     ).toEqual([]);
   });

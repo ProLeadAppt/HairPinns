@@ -8,7 +8,7 @@ describe("Hair Pinns search-intent recovery", () => {
   it("recommends verified sulphate-free options for distinct needs", () => {
     const source = post("sulfate-free-shampoo-australia");
     expect(source).toContain("juucehair.com/products/radiant-colour-shampoo");
-    expect(source).toContain("/products/aromaganic-pmint-hair-scalp-renewal-shampoo/");
+    expect(source).toContain("/products/aromaganic-curly-curl-hair-curly-hair-shampoo/");
     expect(source).toContain("/products/juuce-radiant-colour-shampoo/");
     expect(source).toContain("/blog/best-shampoo-colour-treated-hair-australia/");
   });

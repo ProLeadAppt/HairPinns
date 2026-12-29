@@ -25,7 +25,7 @@ const post = {
     "sections": [
       {
         "heading": "1. Start with the right shampoo and conditioner",
-        "content": "If you've just had your hair coloured or foiled, choose products suited to your hair type and colour. If your hair feels dry, look for hydration. If it's been lightened and feels fragile, consider a repair range. The Christmas packs, including the Juuce trios, are sold out."
+        "content": "If you've just had your hair coloured or foiled, choose products suited to your hair type and colour. If your hair feels dry, look for hydration. If it's been lightened and feels fragile, consider a repair range. The Christmas packs, including the Juuce trios, are sold out.\n\nIf you'd like a sulphate free shampoo this summer, see [my guide to sulphate free shampoo](/blog/sulfate-free-shampoo-australia/)."
       },
       {
         "heading": "2. Rinse after a swim",

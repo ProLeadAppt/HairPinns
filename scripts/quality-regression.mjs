@@ -86,7 +86,7 @@ const shopByConcernSource = await readFile(path.join(ROOT, 'src/components/home/
 const blogTrioSource = await readFile(path.join(ROOT, 'src/components/home/BlogTrio.tsx'), 'utf8');
 const sulfateFreeGuideSource = await readFile(path.join(ROOT, 'src/data/blog-posts/sulfate-free-shampoo-australia.tsx'), 'utf8');
 assert.doesNotMatch(sulfateFreeGuideSource, /QIQI Shampoo|most-sold|\$\d+(?:\.\d{2})?/, 'Sulfate-free guide must not retain disproven products, unsupported sales rankings or stale prices');
-assert.match(sulfateFreeGuideSource, /aromaganic-pmint-hair-scalp-renewal-shampoo/, 'Sulfate-free guide must link to the current verified product');
+assert.match(sulfateFreeGuideSource, /aromaganic-curly-curl-hair-curly-hair-shampoo/, 'Sulfate-free guide must link to the current verified product');
 assert.doesNotMatch(truthSchemaSource, /reviewCount:\s*["']762["']/);
 assert.doesNotMatch(truthSchemaSource, /reviews\.slice\(/);
 assert.match(truthSchemaSource, /aggregateRating:[\s\S]*fresha-venue-rating|fresha-venue-rating[\s\S]*aggregateRating:/, 'Homepage HairSalon schema must publish the verified Fresha aggregate rating');

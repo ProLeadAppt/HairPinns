@@ -35,7 +35,7 @@ const post = {
         },
         {
           heading: "Sulfate-Free Shampoos Let You Wash More Often",
-          content: "If you want to wash daily without damage, a gentle sulfate-free shampoo is the fix. Pure Sacred or Aromaganic Colour Care can be used daily without stripping hair because they use gentler surfactants. My fine-haired clients who need daily washes all use sulfate-free shampoos, they get clean hair without the compound damage of harsh detergents."
+          content: "If you want to wash daily without damage, a gentle sulfate-free shampoo is the fix. Pure Sacred or Aromaganic Colour Care can be used daily without stripping hair because they use gentler surfactants. My fine-haired clients who need daily washes all use sulfate-free shampoos, they get clean hair without the compound damage of harsh detergents.\n\nFor help choosing between formulas, read my [sulphate free shampoo guide](/blog/sulfate-free-shampoo-australia/)."
         }
       ],
       quickAnswer: {

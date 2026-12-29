@@ -38,7 +38,7 @@ const post = {
         },
         {
           heading: "What Actually Works",
-          content: "The basics that actually move the needle on hair health: sulfate-free shampoo, conditioner on mid-lengths to ends (never the scalp), a weekly bond-repair mask if you colour or heat-style, heat protection every time you use a hot tool, and a trim every 10 to 12 weeks. Skip the rest. No supplement, brush technique, or rinse temperature replaces those basics."
+          content: "The basics that actually move the needle on hair health: sulfate-free shampoo, conditioner on mid-lengths to ends (never the scalp), a weekly bond-repair mask if you colour or heat-style, heat protection every time you use a hot tool, and a trim every 10 to 12 weeks. Skip the rest. No supplement, brush technique, or rinse temperature replaces those basics.\n\nIf you're choosing a new shampoo, my guide explains [which sulphate free shampoo suits your hair](/blog/sulfate-free-shampoo-australia/)."
         }
       ],
       quickAnswer: {

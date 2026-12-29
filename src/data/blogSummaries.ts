@@ -408,8 +408,8 @@ export const blogSummaries: BlogSummary[] = [
   },
   {
     slug: 'sulfate-free-shampoo-australia',
-    title: 'Sulfate-Free Shampoo in Australia: How to Choose',
-    excerpt: 'A practical guide to sulfate-free shampoo in Australia, including what to check on the label and two options for different hair needs.',
+    title: 'Sulphate Free Shampoo in Australia: How to Choose',
+    excerpt: 'Compare sulphate free shampoo and conditioner by hair type, and learn what to check on the label before you buy.',
     category: 'Products',
     date: 'September 12, 2026',
     readTime: '6 min read',

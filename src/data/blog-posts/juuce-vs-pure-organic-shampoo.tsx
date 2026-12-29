@@ -26,7 +26,7 @@ const post = {
         },
         {
           heading: "Which One for Your Hair Type",
-          content: "Damaged or colour-treated hair: Juuce Bond Repair first, add Pure Precious Ends as a leave-in. Sensitive scalp or fragrance-sensitive: Pure everything, avoid Juuce's more heavily fragranced ranges. Fine or oily hair that gets weighed down: Juuce volume or daily wash ranges; Pure can be too rich. Thick, dry hair: Pure Sacred Mask weekly plus Juuce daily wash. Recently smoothed or keratin-treated hair: QIQI Bare Repair or Pure Precious Ends, both sulfate-free; Juuce has sulfate options so read labels carefully."
+          content: "Damaged or colour-treated hair: Juuce Bond Repair first, add Pure Precious Ends as a leave-in. Sensitive scalp or fragrance-sensitive: Pure everything, avoid Juuce's more heavily fragranced ranges. Fine or oily hair that gets weighed down: Juuce volume or daily wash ranges; Pure can be too rich. Thick, dry hair: Pure Sacred Mask weekly plus Juuce daily wash. Recently smoothed or keratin-treated hair: QIQI Bare Repair or Pure Precious Ends, both sulfate-free; Juuce has sulfate options so read labels carefully.\n\nIf sulphate free shampoo is what you're after, compare my [sulphate free shampoos from Juuce, Pure and Aromaganic](/blog/sulfate-free-shampoo-australia/)."
         },
         {
           heading: "Price Comparison",

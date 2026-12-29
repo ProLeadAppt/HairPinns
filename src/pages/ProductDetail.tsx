@@ -935,6 +935,48 @@ const ProductDetail = () => {
             />
           </SilentErrorBoundary>
         )}
+        {handle === "juuce-radiant-colour-shampoo" && (
+          <section className="border-t border-[hsl(var(--hp-ink)/0.14)] bg-[hsl(var(--hp-lavender))] py-10">
+            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+              <p className="text-base leading-7 text-[hsl(var(--hp-ink)/0.82)]">
+                Looking at more than one shampoo? Compare{" "}
+                <Link to="/blog/sulfate-free-shampoo-australia/" className="underline">other sulphate free shampoos</Link>
+                {" "}in my guide.
+              </p>
+            </div>
+          </section>
+        )}
+        {handle === "juuce-hyaluronic-hydrate-shampoo" && (
+          <section className="border-t border-[hsl(var(--hp-ink)/0.14)] bg-[hsl(var(--hp-lavender))] py-10">
+            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+              <p className="text-base leading-7 text-[hsl(var(--hp-ink)/0.82)]">
+                Not sure which shampoo to buy? Read my{" "}
+                <Link to="/blog/sulfate-free-shampoo-australia/" className="underline">sulphate free shampoo guide for different hair types</Link>.
+              </p>
+            </div>
+          </section>
+        )}
+        {handle === "pure-colour-angel-shampoo" && (
+          <section className="border-t border-[hsl(var(--hp-ink)/0.14)] bg-[hsl(var(--hp-lavender))] py-10">
+            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+              <p className="text-base leading-7 text-[hsl(var(--hp-ink)/0.82)]">
+                Want to compare Pure with other brands? Read my{" "}
+                <Link to="/blog/sulfate-free-shampoo-australia/" className="underline">sulphate free shampoo guide for different hair types</Link>.
+              </p>
+            </div>
+          </section>
+        )}
+        {handle === "aromaganic-curly-curl-hair-curly-hair-shampoo" && (
+          <section className="border-t border-[hsl(var(--hp-ink)/0.14)] bg-[hsl(var(--hp-lavender))] py-10">
+            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+              <p className="text-base leading-7 text-[hsl(var(--hp-ink)/0.82)]">
+                See how to pair your wash products in my{" "}
+                <Link to="/blog/sulfate-free-shampoo-australia/" className="underline">sulphate free shampoo and conditioner guide</Link>.
+              </p>
+            </div>
+          </section>
+        )}
+
         {/* Topic cluster: services and blog posts that use/apply this product */}
         {product?.collections?.edges?.[0]?.node?.handle && (
           <RelatedContent
