@@ -179,6 +179,43 @@
   status = 301
   force = true
 
+# Dead catalogue product URLs. Send each handle to its live collection.
+[[redirects]]
+  from = "/products/perfect-pony-duo"
+  to = "/collections/the-perfect-pony-hair/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/perfect-pony-duo/"
+  to = "/collections/the-perfect-pony-hair/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/aromaganic-blondie-hair-strong-anti-yellow-shampoo"
+  to = "/collections/aromaganic/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/aromaganic-blondie-hair-strong-anti-yellow-shampoo/"
+  to = "/collections/aromaganic/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/aromaganic-blondie-hair-strong-anti-yellow-conditioner"
+  to = "/collections/aromaganic/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/aromaganic-blondie-hair-strong-anti-yellow-conditioner/"
+  to = "/collections/aromaganic/"
+  status = 301
+  force = true
+
 # Shopify Messaging uses the primary domain for unsubscribe links. Route only
 # those token-bearing URLs to Shopify, which processes the opt-out.
 [[redirects]]
