@@ -5,7 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ShoppingBag, ExternalLink } from "lucide-react";
-import { getCollectionByHandle, getProductUrl, storeUrl } from "@/lib/shopify";
+import { getCollectionByHandle, getProductByHandle, getProductUrl, storeUrl } from "@/lib/shopify";
 import { notify } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -35,6 +35,7 @@ import KidsGiftCollectionCard from "@/components/shop/KidsGiftCollectionCard";
 import { DIY_KIDS_GIFTS } from "@/config/commerceNavigation";
 import { useCollectionArtwork } from "@/hooks/useCollectionArtwork";
 import ProductTypeFilterBar from "@/components/shop/ProductTypeFilterBar";
+import { extraCollectionProductHandles } from "@/lib/productLinkPriority";
 
 const CollectionDetail = () => {
   const { slug } = useParams(); // Route uses :slug, not :handle
@@ -78,7 +79,7 @@ const CollectionDetail = () => {
         console.log("🔍 Fetching", handle, "collection...");
         // Versioned so cards cached before variant-count safety was introduced
         // can never expose an arbitrary quick-add action.
-        const cacheKey = `hp_col_v2_${handle}`;
+        const cacheKey = `hp_col_v3_${handle}`;
         // Gift choices depend on current Shopify variant availability. Do not
         // present a previous session's choices as current stock.
         const inventorySensitive = handle === "diy-kids-gift-packs";
@@ -129,15 +130,23 @@ const CollectionDetail = () => {
         
         // Map Shopify products to our format
         const mappedProducts = productEdges.map((edge: any) => mapCollectionProduct(edge.node));
+        const presentHandles = new Set(mappedProducts.map((product: { handle?: string }) => product.handle));
+        const extraHandles = extraCollectionProductHandles(handle).filter((extraHandle) => !presentHandles.has(extraHandle));
+        const extraProducts = extraHandles.length > 0
+          ? (await Promise.all(extraHandles.map((extraHandle) => getProductByHandle(extraHandle))))
+              .filter(Boolean)
+              .map((product: any) => mapCollectionProduct(product))
+          : [];
+        const nextProducts = [...mappedProducts, ...extraProducts];
         
-        console.log("✅ Mapped products:", mappedProducts.length);
-        setProducts(mappedProducts);
+        console.log("✅ Mapped products:", nextProducts.length);
+        setProducts(nextProducts);
         
         if (!inventorySensitive) {
           try {
             sessionStorage.setItem(cacheKey, JSON.stringify({
               collection: collectionData,
-              products: mappedProducts
+              products: nextProducts
             }));
           } catch (e) {
             console.warn("Could not cache collection details", e);

@@ -55,6 +55,11 @@ const post = {
           "name": "Wet Brush Shower Detangler",
           "link": "https://hairpinns.com/products/wet-brush-shower-detangler/",
           "description": "Browse the shower detangling option"
+        },
+        {
+          "name": "Wet Brush Mini Detangler",
+          "link": "/products/wet-brush-mini-detangler/",
+          "description": "See the compact Wet Brush option"
         }
       ]
     },

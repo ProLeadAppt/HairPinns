@@ -26,6 +26,39 @@ describe("product SEO overrides", () => {
     expect(buildMetaDescription(seo?.description ?? "")).toBe(seo?.description);
   });
 
+  it("uses Tessa's approved short-title copy for the five flagged product pages", () => {
+    const expected = {
+      "qiqi-masque": {
+        title: "Qiqi Masque Deep Conditioning Hair Treatment | Hair Pinns",
+        description: "Qiqi Masque is a rich, intensive hair treatment for dry, damaged or chemically treated hair. Picked by Jena at Hair Pinns in Bangor. Shop online.",
+      },
+      "toner-masks": {
+        title: "Toner Masks for Blonde and Coloured Hair | Hair Pinns",
+        description: "Toner Masks refresh, tone and condition colour-treated or blonde hair in one step, and help neutralise brassiness between salon visits. Hair Pinns, Bangor.",
+      },
+      "qiqi-shampoo": {
+        title: "Qiqi Shampoo 300ml for Straightened Hair | Hair Pinns",
+        description: "Qiqi Shampoo 300ml gently cleanses without harsh sulfates and helps maintain straightened or treated hair. Picked by Jena at Hair Pinns in Bangor.",
+      },
+      "hydrate-bundle": {
+        title: "Hydrate Bundle with Juuce Hyaluronic Hydrate | Hair Pinns",
+        description: "The Hydrate Bundle pairs Juuce Hyaluronic Hydrate Shampoo and Conditioner with Reviva Foam and Super Soft Mask for dry, thirsty hair. Hair Pinns, Bangor.",
+      },
+      "qiqi-conditioner": {
+        title: "Qiqi Conditioner 300ml for Smooth, Soft Hair | Hair Pinns",
+        description: "Qiqi Conditioner 300ml hydrates and detangles without buildup, and helps maintain straightening treatments. Picked by Jena at Hair Pinns in Bangor.",
+      },
+    } as const;
+
+    for (const [handle, seo] of Object.entries(expected)) {
+      expect(getProductSeoOverride(handle)).toEqual(seo);
+      expect(seo.title.length).toBeLessThanOrEqual(60);
+      expect(seo.description.length).toBeLessThanOrEqual(155);
+      expect(buildMetaTitle([seo.title])).toBe(seo.title);
+      expect(buildMetaDescription(seo.description)).toBe(seo.description);
+    }
+  });
+
   it("leaves unrelated products on the default metadata path", () => {
     expect(getProductSeoOverride(undefined)).toBeUndefined();
     expect(getProductSeoOverride("juuce-radiant-colour-shampoo")).toBeUndefined();
