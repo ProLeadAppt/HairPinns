@@ -11,6 +11,8 @@ const mocks = vi.hoisted(() => ({
 vi.mock("./cartManagement", () => ({
   getCartId: mocks.getCartId,
   saveCartId: mocks.saveCartId,
+  saveCartItemCount: vi.fn(),
+  clearCartId: vi.fn(),
 }));
 vi.mock("./ecommerceTracking", () => ({
   trackAddToCart: mocks.trackAddToCart,

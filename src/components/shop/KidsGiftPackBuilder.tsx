@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { addCartLines, getCartSnapshot } from "@/lib/cartApi";
+import { getCartSnapshot } from "@/lib/cartApi";
+import { addCartLinesAndTrack } from "@/lib/confirmedCartAdd";
 import { getCartId } from "@/lib/cartManagement";
 import { buildGiftSelection, giftCategory, giftQuantitiesWereAdded, maxGiftQuantity, orderGiftProducts, sellableGiftVariants, type GiftCategory, type GiftChoice, type GiftProduct } from "@/lib/kidsGiftSelection";
 import { readGiftDraft, saveGiftDraft } from "@/lib/kidsGiftDraft";
@@ -28,7 +29,21 @@ export default function KidsGiftPackBuilder({ products }: { products: GiftProduc
     try {
       const existingCartId = getCartId();
       const before = existingCartId ? await getCartSnapshot(existingCartId).catch(() => null) : null;
-      const cart = await addCartLines(selection.lines);
+      const trackingItems = sellableProducts.flatMap((product) => {
+        const choice = choices[product.id];
+        if (!choice) return [];
+        const variant = sellableGiftVariants(product).find((entry) => entry.id === choice.variantId);
+        if (!variant) return [];
+        return [{
+          product_id: product.id,
+          title: product.title,
+          variant_id: variant.id,
+          price: Number(variant.price.amount),
+          currency: variant.price.currencyCode || selection.currency,
+          quantity: choice.quantity,
+        }];
+      });
+      const cart = await addCartLinesAndTrack(selection.lines, trackingItems);
       window.dispatchEvent(new CustomEvent("hp:openMiniCart", { detail: { cart, cartId: cart.id } }));
       if (giftQuantitiesWereAdded(before, cart, selection.lines)) notify.success(`${itemCount} ${itemCount === 1 ? "item" : "items"} added to your bag`);
       else notify.error("Shopify adjusted an item to available stock. Please check the quantities in your bag.");

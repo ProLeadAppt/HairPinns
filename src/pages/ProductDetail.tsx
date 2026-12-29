@@ -289,7 +289,7 @@ const ProductDetail = () => {
 
       // A direct buy-now action starts checkout without first mutating the cart.
       // Emit begin_checkout only so add_to_cart remains tied to confirmed cart writes.
-      void trackBeginCheckout({
+      await trackBeginCheckout({
         cart_total: price,
         item_count: 1,
         currency: "AUD",

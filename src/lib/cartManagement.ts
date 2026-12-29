@@ -28,6 +28,7 @@ export interface Cart {
 }
 
 const CART_STORAGE_KEY = "hp_cart_id";
+const CART_COUNT_KEY = "hp_cart_count";
 const CHECKOUT_URL_KEY = "hp_checkout_url";
 
 /**
@@ -55,10 +56,38 @@ export function saveCartId(cartId: string): void {
 }
 
 /**
+ * Read the last known bag item count stored with the cart ID.
+ * Used as the header badge value until Shopify confirms the saved cart.
+ */
+export function getCartItemCount(): number {
+  try {
+    if (!getCartId()) return 0;
+    const parsed = Number.parseInt(localStorage.getItem(CART_COUNT_KEY) || "", 10);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Persist the bag item count next to the cart ID.
+ */
+export function saveCartItemCount(count: number): void {
+  try {
+    const safeCount = Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
+    if (safeCount > 0) localStorage.setItem(CART_COUNT_KEY, String(safeCount));
+    else localStorage.removeItem(CART_COUNT_KEY);
+  } catch {
+    // Storage may be disabled.
+  }
+}
+
+/**
  * Clear cart ID from localStorage
  */
 export function clearCartId(): void {
   localStorage.removeItem(CART_STORAGE_KEY);
+  localStorage.removeItem(CART_COUNT_KEY);
   localStorage.removeItem(CHECKOUT_URL_KEY);
 }
 
