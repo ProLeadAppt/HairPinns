@@ -54,13 +54,13 @@ const StraightUpShowcase = () => {
             Straight Up smoothing with QIQI
           </h2>
           <p className="mt-5 max-w-xl text-base leading-[1.55] text-[#1f1629]/85">
-            Straight Up is Jena&apos;s QIQI smoothing service in Bangor. It grows out cleanly with no harsh regrowth line, and the visit is about 2 hours.
+            Straight Up is Jena&apos;s QIQI smoothing service in Bangor. It grows out cleanly with no harsh regrowth line, and the visit is about 2 hours 20 minutes.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2 text-sm tabular-nums text-[#1f1629]">
             <li className="rounded-full bg-white px-3 py-1.5">Teens from A$289</li>
             <li className="rounded-full bg-white px-3 py-1.5">Mid-Length A$339</li>
             <li className="rounded-full bg-white px-3 py-1.5">Long A$362</li>
-            <li className="rounded-full bg-white px-3 py-1.5">About 2 hours</li>
+            <li className="rounded-full bg-white px-3 py-1.5">About 2 hours 20 minutes</li>
           </ul>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a

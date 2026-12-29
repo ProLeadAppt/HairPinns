@@ -7,8 +7,8 @@ const post = {
   slug: "whats-a-straight-up-smoothing-treatment",
   title: "What's a Straight Up Smoothing Treatment?",
   seoTitle: "Straight Up smoothing: cost and visit | Hair Pinns Bangor",
-  excerpt: "Straight Up with QIQI simply grows out. Most clients redo it every 6 to 9 months. Teens from A$289, mid length A$339, long A$362. About 2 hours.",
-  metaDescription: "Straight Up Smoothing at Hair Pinns in Bangor. It grows out, suits all hair types, and takes about 2 hours. Teens from A$289, mid length A$339, long A$362.",
+  excerpt: "Straight Up with QIQI simply grows out. Most clients redo it every 6 to 9 months. Teens from A$289, mid length A$339, long A$362. About 2 hours 20 minutes.",
+  metaDescription: "Straight Up Smoothing at Hair Pinns in Bangor. It grows out, suits all hair types, and takes about 2 hours 20 minutes. Teens from A$289, mid length A$339, long A$362.",
   category: "Treatments",
   date: "September 02, 2025",
   publishedDate: "2025-09-02",
@@ -35,7 +35,7 @@ const post = {
     sections: [
       {
         heading: "Price and time",
-        content: "Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours.\n\nYou can read the [mid-length service page](/services/smoothing/mid-length-straight-up-smoothing), the [long or thick service](/services/smoothing/long-thick-straight-up-smoothing), or the [teen service](/services/smoothing/straight-up-smoothing-teens).",
+        content: "Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours 20 minutes.\n\nYou can read the [mid-length service page](/services/smoothing/mid-length-straight-up-smoothing), the [long or thick service](/services/smoothing/long-thick-straight-up-smoothing), or the [teen service](/services/smoothing/straight-up-smoothing-teens).",
       },
       {
         heading: "Hair types",

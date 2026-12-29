@@ -17,7 +17,7 @@ export const homeFaqs: HomeFaq[] = [
   },
   {
     question: "What is Straight Up Smoothing at Hair Pinns?",
-    answer: "Straight Up is the QIQI smoothing service at Hair Pinns in Bangor. It simply grows out, with no harsh regrowth line. Most clients have it redone every 6 to 9 months. The visit is about 2 hours.",
+    answer: "Straight Up is the QIQI smoothing service at Hair Pinns in Bangor. It simply grows out, with no harsh regrowth line. Most clients have it redone every 6 to 9 months. The visit is about 2 hours 20 minutes.",
   },
   {
     question: "Can I buy hair care without visiting the salon?",

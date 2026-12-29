@@ -16,7 +16,7 @@ const post = {
       sections: [
         {
           heading: "By Treatment Type",
-          content: "Straight Up Smoothing simply grows out, with no harsh regrowth line. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours. Other treatment names are not the same service, and this page does not give them a month count. Read the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment)."
+          content: "Straight Up Smoothing simply grows out, with no harsh regrowth line. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours 20 minutes. Other treatment names are not the same service, and this page does not give them a month count. Read the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment)."
         },
         {
           heading: "The Single Biggest Factor: Aftercare Shampoo",
@@ -53,7 +53,7 @@ const post = {
         },
         {
           question: "How much does keratin smoothing cost in Sydney?",
-          answer: "At Hair Pinns, Straight Up is teens from A$289, mid length A$339 and long A$362. The visit is about 2 hours.",
+          answer: "At Hair Pinns, Straight Up is teens from A$289, mid length A$339 and long A$362. The visit is about 2 hours 20 minutes.",
         },
         {
           question: "Is keratin smoothing the same as a Brazilian Blowout?",

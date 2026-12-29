@@ -2,26 +2,26 @@ export const STRAIGHT_UP_HUB_PATH = "/straight-up-smoothing";
 export const STRAIGHT_UP_HUB_URL = "https://hairpinns.com/straight-up-smoothing/";
 
 export const straightUpHubSummary =
-  "Straight Up is Jena Pinn's QIQI smoothing service at Hair Pinns in Bangor, Sutherland Shire. It grows out cleanly with no harsh regrowth line. Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours. Book on Fresha, then keep the finish with QIQI home care from the salon shelf.";
+  "Straight Up is Jena Pinn's QIQI smoothing service at Hair Pinns in Bangor, Sutherland Shire. It grows out cleanly with no harsh regrowth line. Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours 20 minutes. Book on Fresha, then keep the finish with QIQI home care from the salon shelf.";
 
 export const straightUpPricingTiers = [
   {
     name: "Teens",
     price: "from A$289",
     href: "/services/smoothing/straight-up-smoothing-teens",
-    detail: "Suitable for all ages, including kids. About 2 hours.",
+    detail: "Suitable for all ages, including kids. About 2 hours 20 minutes.",
   },
   {
     name: "Mid Length",
     price: "A$339",
     href: "/services/smoothing/mid-length-straight-up-smoothing",
-    detail: "For mid length hair. About 2 hours.",
+    detail: "For mid length hair. About 2 hours 20 minutes.",
   },
   {
     name: "Long",
     price: "A$362",
     href: "/services/smoothing/long-thick-straight-up-smoothing",
-    detail: "For long or thick hair. About 2 hours.",
+    detail: "For long or thick hair. About 2 hours 20 minutes.",
   },
 ] as const;
 
@@ -78,7 +78,7 @@ export const straightUpHubFaqs = [
   {
     question: "What is Straight Up QIQI Smoothing at Hair Pinns?",
     answer:
-      "Straight Up is the QIQI smoothing service at Hair Pinns in Bangor, Sutherland Shire. Jena applies it in the salon. It grows out cleanly with no harsh regrowth line, and the visit is about 2 hours.",
+      "Straight Up is the QIQI smoothing service at Hair Pinns in Bangor, Sutherland Shire. Jena applies it in the salon. It grows out cleanly with no harsh regrowth line, and the visit is about 2 hours 20 minutes.",
   },
   {
     question: "How much does Straight Up cost?",

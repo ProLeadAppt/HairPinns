@@ -84,7 +84,7 @@ const StraightUpSmoothing = () => {
                 <li aria-hidden="true">·</li>
                 <li>Long A$362</li>
                 <li aria-hidden="true">·</li>
-                <li>About 2 hours</li>
+                <li>About 2 hours 20 minutes</li>
                 <li aria-hidden="true">·</li>
                 <li>Grows out cleanly with no harsh regrowth line</li>
               </ul>
