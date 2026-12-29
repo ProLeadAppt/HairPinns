@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hair Pinns email share image</title>
+    <style>
+      @font-face {
+        font-family: "Playfair Display";
+        src: url("../../src/assets/fonts/playfair-display-latin.woff2") format("woff2");
+        font-weight: 600 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("../../src/assets/fonts/inter-latin.woff2") format("woff2");
+        font-weight: 400 600;
+        font-style: normal;
+      }
+      html, body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        background: #f3ecf7;
+      }
+      .card {
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        padding: 60px;
+        background: #f3ecf7;
+      }
+      .safe {
+        box-sizing: border-box;
+        width: 1080px;
+        height: 510px;
+        display: grid;
+        grid-template-columns: 1fr 390px;
+        gap: 36px;
+        align-items: center;
+        background: #ffffff;
+        padding: 36px 40px;
+      }
+      .logo {
+        display: block;
+        width: 168px;
+        height: auto;
+      }
+      .kicker {
+        margin: 22px 0 8px;
+        font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+        font-size: 22px;
+        line-height: 28px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #753d91;
+      }
+      h1 {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 64px;
+        line-height: 70px;
+        font-weight: 700;
+        color: #3a2540;
+      }
+      .photo {
+        display: block;
+        width: 390px;
+        height: 390px;
+        object-fit: contain;
+        background: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="safe">
+        <div>
+          <img class="logo" src="../../public/logo.png" alt="Hair Pinns" />
+          <p class="kicker">The sale is still on</p>
+          <h1>Buy 3, Get 1 Free</h1>
+        </div>
+        <img class="photo" src="./wet-brush-original.jpg" alt="Wet Brush Original Detangler" />
+      </div>
+    </div>
+  </body>
+</html>

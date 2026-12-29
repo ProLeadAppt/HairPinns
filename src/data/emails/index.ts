@@ -8,7 +8,8 @@ export interface OnlineEmail {
   date: string;
   summary: string;
   metaDescription: string;
-  ogImage: string;
+  ogImage?: string;
+  ogImageAlt?: string;
   htmlFile: string;
   sent: boolean;
   html: string;
@@ -18,12 +19,20 @@ const HTML_BY_FILE: Record<string, string> = {
   "kids-sale-still-on.html": kidsSaleStillOnHtml,
 };
 
+export const DEFAULT_EMAIL_OG_IMAGE = "https://hairpinns.com/og-default.jpg";
+export const DEFAULT_EMAIL_OG_IMAGE_ALT = "Hair Pinns email";
+
 const emails: OnlineEmail[] = (catalog as Omit<OnlineEmail, "html">[]).map((entry) => {
   const html = HTML_BY_FILE[entry.htmlFile];
   if (!html) {
     throw new Error(`Missing HTML for email ${entry.slug}`);
   }
-  return { ...entry, html };
+  return {
+    ...entry,
+    ogImage: entry.ogImage || DEFAULT_EMAIL_OG_IMAGE,
+    ogImageAlt: entry.ogImageAlt || DEFAULT_EMAIL_OG_IMAGE_ALT,
+    html,
+  };
 });
 
 export const listOnlineEmails = () =>

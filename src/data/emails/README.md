@@ -13,7 +13,8 @@ These pages let someone open a Hair Pinns marketing email on the website.
    - `date` (`YYYY-MM-DD`)
    - `summary`
    - `metaDescription` (under 155 characters)
-   - `ogImage` (the email hero image)
+   - `ogImage` (absolute `https://hairpinns.com` share image, 1200x630; falls back to the default Hair Pinns image)
+   - `ogImageAlt` (short description of that share image)
    - `htmlFile`
    - `sent` (`false` until the email has gone out)
 4. Keep `sent` as the only publish flag. While it is `false`, the page stays noindex and out of the sitemap, and it does not appear on `/emails/`. Flip `sent` to `true` after the email is sent. That turns indexing on, sets the canonical URL, and adds the page to the sitemap.

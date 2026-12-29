@@ -13,6 +13,8 @@ interface SEOHeadProps {
   canonical: string;
   /** OG image URL (absolute URL, defaults to hairpinns.com/og-default.jpg) */
   ogImage?: string;
+  /** Optional share image alt text for og:image:alt and twitter:image:alt */
+  ogImageAlt?: string;
   /** OG type (defaults to 'website') */
   ogType?: string;
   /** Whether to add robots noindex meta tag */
@@ -74,6 +76,7 @@ export const SEOHead = ({
   description,
   canonical,
   ogImage = "https://hairpinns.com/og-default.jpg",
+  ogImageAlt,
   ogType = "website",
   noIndex = false,
   noFollow = false,
@@ -171,6 +174,9 @@ export const SEOHead = ({
     addMeta({ property: 'og:image', content: cleanOgImage });
     addMeta({ property: 'og:image:width', content: '1200' });
     addMeta({ property: 'og:image:height', content: '630' });
+    if (ogImageAlt) {
+      addMeta({ property: 'og:image:alt', content: ogImageAlt });
+    }
     addMeta({ property: 'og:locale', content: 'en_AU' });
     addMeta({ property: 'og:site_name', content: 'Hair Pinns' });
     if (articleModifiedTime) {
@@ -182,6 +188,9 @@ export const SEOHead = ({
     addMeta({ name: 'twitter:title', content: resolvedTitle });
     addMeta({ name: 'twitter:description', content: resolvedDescription });
     addMeta({ name: 'twitter:image', content: cleanOgImage });
+    if (ogImageAlt) {
+      addMeta({ name: 'twitter:image:alt', content: ogImageAlt });
+    }
     addMeta({ name: 'twitter:site', content: '@hairpinns' });
     addMeta({ name: 'twitter:creator', content: '@hairpinns' });
 
@@ -210,6 +219,7 @@ export const SEOHead = ({
     resolvedDescription,
     cleanCanonical,
     cleanOgImage,
+    ogImageAlt,
     ogType,
     noIndex,
     noFollow,
