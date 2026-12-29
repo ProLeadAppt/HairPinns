@@ -7,7 +7,6 @@ import SEOHead from "@/components/SEOHead";
 import { generateOrganizationSchema, generateEnhancedLocalBusinessSchema, generateFAQPageSchema, generateBreadcrumbSchema, generateServiceItemListSchema } from "@/lib/schema";
 import { getOGImage } from "@/lib/sitemap";
 import { comprehensiveFAQs } from "@/data/faqs";
-import { serviceDetailData } from "@/data/serviceDetails";
 
 
 interface Service {
@@ -43,8 +42,8 @@ const serviceSlugMap: Record<string, string> = {
   "High School Formal Hairstyle": "high-school-formal-hairstyle",
 };
 
-// Public Fresha booking prices are the reference for current appointments.
-// Unlisted legacy options need Jena's confirmation before returning to this menu.
+// January 2027 salon prices from Jena's published price list.
+// Services that are still on the site but not on that list stay in place.
 export const serviceCategories: ServiceCategory[] = [
     {
       id: "smoothing",
@@ -77,38 +76,64 @@ export const serviceCategories: ServiceCategory[] = [
       title: "Foil Packages",
       services: [
         {
+          title: "Quarter head foils",
+          description: "Foils only. Short hair colour packages that include a cut and blow-dry are listed under Colouring Packages.",
+          price: "A$ 145"
+        },
+        {
+          title: "Half head foils",
+          description: "Foils only. Package prices that include a cut and blow-dry are listed under Colouring Packages.",
+          price: "A$ 170"
+        },
+        {
+          title: "Full head foils",
+          description: "Foils only. Package prices that include a cut and blow-dry are listed under Colouring Packages.",
+          price: "A$ 195"
+        },
+        {
+          title: "Regrowth colour + up to 20 foils, short hair",
+          description: "Regrowth colour with up to 20 foils for short hair.",
+          price: "A$ 155"
+        },
+        {
+          title: "Regrowth colour + up to 20 foils, mid-length or long hair",
+          description: "Regrowth colour with up to 20 foils for mid-length or long hair.",
+          price: "A$ 185"
+        },
+        {
           title: "Regrowth + Foils & cut/Blowdry for short/mid-length hair",
           duration: "2h 30min",
           serviceCount: "2 services",
-          description: "Root touch up, highlights, cut and blow-dry package",
-          price: "A$ 273"
+          description: "Root touch up, highlights, cut and blow-dry package. Short hair is A$245. Mid-length hair is A$280. Every package includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "from A$ 245"
         },
         {
           title: "Regrowth + Foils & cut/blowdry for Long Hair",
           duration: "2h 30min",
           serviceCount: "2 services",
-          price: "A$ 283"
+          description: "Every package includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 290"
         },
         {
           title: "1/4 Head Foils, Cut & Blow-dry",
           duration: "2h 15min",
           serviceCount: "2 services",
-          description: "Enhance your hair with a 1/4 head of foils, cut and blow-dry. Toner is not included. Pricing may vary with hair length.",
-          price: "A$ 223"
+          description: "Enhance your hair with a 1/4 head of foils, cut and blow-dry. Short hair A$235, mid-length A$240, long hair A$250. Toner is not included. Pricing may vary with hair length.",
+          price: "from A$ 235"
         },
         {
           title: "1/2 Head of Foils, Cut & Blow-dry",
           duration: "2h 15min",
           serviceCount: "2 services",
-          description: "Spice up is the perfect package that combines highlights, style cut and blowdry in one pampering session. Toner is not included. Pricing may vary with hair length.",
-          price: "A$ 253"
+          description: "Spice up is the perfect package that combines highlights, style cut and blowdry in one pampering session. Short hair A$260, mid-length A$265, long hair A$275. Toner is not included. Pricing may vary with hair length.",
+          price: "from A$ 260"
         },
         {
           title: "Full Head of Foils Package",
           duration: "2h 45min",
           serviceCount: "2 services",
-          description: "This package includes a full head of foils, style-cut & blow-dry. Toner is not included. Pricing may vary with hair length.",
-          price: "A$ 283"
+          description: "This package includes a full head of foils, style-cut & blow-dry. Short hair A$285, mid-length A$290, long hair A$300. Toner is not included. Pricing may vary with hair length.",
+          price: "from A$ 285"
         }
       ]
     },
@@ -120,22 +145,139 @@ export const serviceCategories: ServiceCategory[] = [
           title: "Long Hair Colour Package",
           duration: "2h 15min",
           serviceCount: "2 services",
-          description: "Freshen up your look with regrowth or full colour, plus a cut and blowdry for women with long hair. Enjoy a complete service designed especially for long-haired clients.",
-          price: "A$ 213"
+          description: "Long hair colour packages include a cut and blow-dry. Regrowth tint A$200, full colour A$225, quarter foils A$250, half head A$275, full head A$300, regrowth plus up to 20 foils A$290. Toner, if needed, is extra from A$45.",
+          price: "from A$ 200"
         },
         {
           title: "Mid-Length Colour Package",
           duration: "2h 15min",
           serviceCount: "2 services",
-          description: "Regrowth or full colour, cut and blowdry for mid length hair",
-          price: "A$ 198"
+          description: "Mid-length colour packages include a cut and blow-dry. Regrowth tint A$190, full colour A$205, quarter foils A$240, half head A$265, full head A$290, regrowth plus up to 20 foils A$280. Toner, if needed, is extra from A$45.",
+          price: "from A$ 190"
         },
         {
           title: "Short Hair Colour Package",
           duration: "2h",
           serviceCount: "2 services",
-          description: "Regrowth or full colour cut and blowdry for short hair",
-          price: "A$ 184"
+          description: "Short hair colour packages include a cut and blow-dry. Regrowth tint A$185, full colour A$190, quarter foils A$235, half head A$260, full head A$285, regrowth plus up to 20 foils A$245. Toner, if needed, is extra from A$45.",
+          price: "from A$ 185"
+        },
+        {
+          title: "Full colour, short hair",
+          description: "Full colour only. Toner is extra from A$45.",
+          price: "A$ 100"
+        },
+        {
+          title: "Full colour, mid-length hair",
+          description: "Full colour only. Toner is extra from A$45.",
+          price: "A$ 110"
+        },
+        {
+          title: "Full colour, long hair",
+          description: "Full colour only. Toner is extra from A$45.",
+          price: "A$ 120"
+        },
+        {
+          title: "Regrowth tint",
+          price: "A$ 95"
+        },
+        {
+          title: "Men's colour",
+          price: "A$ 65"
+        },
+        {
+          title: "Toner",
+          price: "from A$ 45"
+        },
+        {
+          title: "Long hair package, regrowth tint",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 200"
+        },
+        {
+          title: "Long hair package, full colour",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 225"
+        },
+        {
+          title: "Long hair package, quarter foils",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 250"
+        },
+        {
+          title: "Long hair package, half head foils",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 275"
+        },
+        {
+          title: "Long hair package, full head foils",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 300"
+        },
+        {
+          title: "Long hair package, regrowth + up to 20 foils",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 290"
+        },
+        {
+          title: "Mid-length package, regrowth tint",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 190"
+        },
+        {
+          title: "Mid-length package, full colour",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 205"
+        },
+        {
+          title: "Mid-length package, quarter foils",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 240"
+        },
+        {
+          title: "Mid-length package, half head foils",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 265"
+        },
+        {
+          title: "Mid-length package, full head foils",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 290"
+        },
+        {
+          title: "Mid-length package, regrowth + up to 20 foils",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 280"
+        },
+        {
+          title: "Short hair package, regrowth tint",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 185"
+        },
+        {
+          title: "Short hair package, full colour",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 190"
+        },
+        {
+          title: "Short hair package, quarter foils",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 235"
+        },
+        {
+          title: "Short hair package, half head foils",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 260"
+        },
+        {
+          title: "Short hair package, full head foils",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 285"
+        },
+        {
+          title: "Short hair package, regrowth + up to 20 foils",
+          description: "Includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
+          price: "A$ 245"
         }
       ]
     },
@@ -147,22 +289,22 @@ export const serviceCategories: ServiceCategory[] = [
           title: "Kids Cut & Blow-dry Bundle",
           duration: "1h",
           description: "Pamper your kids with a deep cleanse shampoo, relaxing head massage and condition paired with a haircut and blowdry",
-          price: "A$ 67"
+          price: "A$ 70"
         },
         {
           title: "Short Hair Cut & Blowdry",
           duration: "45min",
-          price: "A$ 87"
+          price: "A$ 90"
         },
         {
           title: "Mid-Length Cut/Blowdry",
           duration: "1h",
-          price: "A$ 94"
+          price: "A$ 95"
         },
         {
           title: "Long Cut/Blow-dry",
           duration: "1h",
-          price: "A$ 104"
+          price: "A$ 105"
         }
       ]
     },
@@ -189,7 +331,15 @@ export const serviceCategories: ServiceCategory[] = [
         {
           title: "3-4 Braids (cornrows)",
           duration: "40min",
-          price: "A$ 45"
+          price: "A$ 49"
+        },
+        {
+          title: "Little Princess crown braid",
+          price: "A$ 35"
+        },
+        {
+          title: "Two braids with coloured extensions",
+          price: "A$ 49"
         },
         {
           title: "Custom Braided Hairstyle",
@@ -228,13 +378,21 @@ export const serviceCategories: ServiceCategory[] = [
         },
         {
           title: "Haircut",
-          description: "Choose your haircut option and check the current price when booking with Jena.",
+          description: "Clipper or men's style A$45. Women's or long non-binary cut A$62.",
           price: "from A$ 45"
+        },
+        {
+          title: "Clipper or men's style",
+          price: "A$ 45"
+        },
+        {
+          title: "Women's or long non-binary cut",
+          price: "A$ 62"
         },
         {
           title: "Hair Wash & dry off",
           duration: "15min",
-          price: "A$ 19"
+          price: "A$ 21.50"
         },
         {
           title: "Fringe Trim",
@@ -244,8 +402,24 @@ export const serviceCategories: ServiceCategory[] = [
         },
         {
           title: "Kids Haircuts",
-          description: "Choose the age-appropriate option and check the current price when booking with Jena.",
-          price: "from A$ 33"
+          description: "Boys 0 to 10 years A$35. Boys 11 to 17 years A$40. Girls 0 to 10 years A$40. Girls 11 to 17 years A$45.",
+          price: "from A$ 35"
+        },
+        {
+          title: "Boys haircut, 0 to 10 years",
+          price: "A$ 35"
+        },
+        {
+          title: "Boys haircut, 11 to 17 years",
+          price: "A$ 40"
+        },
+        {
+          title: "Girls haircut, 0 to 10 years",
+          price: "A$ 40"
+        },
+        {
+          title: "Girls haircut, 11 to 17 years",
+          price: "A$ 45"
         }
       ]
     },
@@ -256,22 +430,22 @@ export const serviceCategories: ServiceCategory[] = [
         {
           title: "Add curls to other service",
           duration: "10min",
-          price: "A$ 27"
+          price: "A$ 25"
         },
         {
           title: "GHD Curls Short/Mid-Length",
           duration: "30min",
-          price: "A$ 49"
+          price: "A$ 50"
         },
         {
           title: "GHD Curls LONG",
           duration: "45min",
-          price: "A$ 64"
+          price: "A$ 60"
         },
         {
           title: "Upstyle SHORT",
           duration: "30min",
-          price: "A$ 89"
+          price: "A$ 90"
         },
         {
           title: "Upstyle mid-length",
@@ -281,17 +455,19 @@ export const serviceCategories: ServiceCategory[] = [
         {
           title: "Upstyle LONG",
           duration: "1h",
-          price: "A$ 104"
+          description: "Long or thick hair.",
+          price: "A$ 110"
         },
         {
           title: "Wedding Hairstyles",
           duration: "1h",
-          price: "from A$ 114"
+          price: "from A$ 120"
         },
         {
           title: "Iron Straight Add On",
           duration: "5min",
-          price: "A$ 24"
+          description: "Straightening with irons.",
+          price: "A$ 20"
         }
       ]
     },
@@ -347,17 +523,17 @@ export const serviceCategories: ServiceCategory[] = [
         {
           title: "Short Hair",
           duration: "30min",
-          price: "A$ 49"
+          price: "A$ 50"
         },
         {
           title: "Mid-length Hair",
           duration: "30min",
-          price: "A$ 54"
+          price: "A$ 55"
         },
         {
           title: "Long Hair",
           duration: "45min",
-          price: "A$ 59"
+          price: "A$ 60"
         }
       ]
     }
@@ -407,13 +583,16 @@ const Services = () => {
   // Prices already publicly visible on Services + ServiceDetail pages, so
   // emitting them in schema adds no new disclosure, just machine-readability.
   const serviceItemListSchema = generateServiceItemListSchema(
-    serviceDetailData.flatMap((category) =>
-      category.services.map((svc) => ({
-        name: svc.title,
-        url: `/services/${category.slug}/${svc.slug}`,
-        description: svc.tagline || svc.metaDescription,
-        price: svc.price?.replace(/[^\d.]/g, '') || undefined,
-      }))
+    serviceCategories.flatMap((category) =>
+      category.services.map((svc) => {
+        const detailSlug = serviceSlugMap[svc.title];
+        return {
+          name: svc.title,
+          url: detailSlug ? `/services/${category.id}/${detailSlug}` : `/services#${category.id}`,
+          description: svc.description,
+          price: svc.price?.replace(/[^\d.]/g, "") || undefined,
+        };
+      })
     )
   );
 
