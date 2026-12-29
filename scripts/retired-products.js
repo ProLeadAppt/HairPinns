@@ -10,6 +10,9 @@ export const RETIRED_PRODUCT_HANDLES = new Set([
   'juuce-smooth-protect-duo',
   'juuce-christmas-tote-pack-hydrate',
   'untitled-sep30_09-20-43',
+  'perfect-pony-duo',
+  'aromaganic-blondie-hair-strong-anti-yellow-shampoo',
+  'aromaganic-blondie-hair-strong-anti-yellow-conditioner',
 ]);
 
 export const isRetiredProductHandle = (handle) => RETIRED_PRODUCT_HANDLES.has(handle);

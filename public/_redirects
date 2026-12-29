@@ -53,3 +53,11 @@
 /products/colour-pop-lucky-dip-hair-accessory-bags/  /collections/  301!
 /products/juuce-smooth-protect-duo  /collections/  301!
 /products/juuce-smooth-protect-duo/  /collections/  301!
+
+# Dead catalogue product URLs. Send each handle to its live collection.
+/products/perfect-pony-duo  /collections/the-perfect-pony-hair/  301!
+/products/perfect-pony-duo/  /collections/the-perfect-pony-hair/  301!
+/products/aromaganic-blondie-hair-strong-anti-yellow-shampoo  /collections/aromaganic/  301!
+/products/aromaganic-blondie-hair-strong-anti-yellow-shampoo/  /collections/aromaganic/  301!
+/products/aromaganic-blondie-hair-strong-anti-yellow-conditioner  /collections/aromaganic/  301!
+/products/aromaganic-blondie-hair-strong-anti-yellow-conditioner/  /collections/aromaganic/  301!
