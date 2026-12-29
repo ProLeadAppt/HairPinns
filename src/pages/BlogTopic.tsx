@@ -35,7 +35,7 @@ const BlogTopic = () => {
     return [{ slug, title: summary.title }];
   }).slice(0, 6);
   const url = `https://hairpinns.com/blog/topic/${topic.slug}`;
-  const description = `${topic.blurb} Written by Jena at Hair Pinns in Bangor.`.slice(0, 155);
+  const description = (topic.metaDescription ?? `${topic.blurb} Written by Jena at Hair Pinns in Bangor.`).slice(0, 155);
   const heroHeld = isHeldClientPhoto(topic.image);
 
   return (
