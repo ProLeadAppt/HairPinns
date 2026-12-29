@@ -13,10 +13,11 @@ for (const width of [344, 390, 768, 1440]) {
     const shortcuts = page.getByRole('navigation', { name: 'Article shortcuts' });
     const read = shortcuts.getByRole('link', { name: 'Read the guide', exact: true });
     await expect(read).toHaveAttribute('href', '#article-content');
+    await expect(read).toBeVisible();
     expect((await read.boundingBox())?.height).toBeGreaterThanOrEqual(44);
     await read.click();
     await expect(page.locator('#article-content')).toBeInViewport();
-    await expect(page.locator('main article').first()).toContainText('Aromaganic Curly Curl Hair Shampoo');
+    await expect(page.locator('#article-content')).toContainText('Aromaganic Curly Curl Hair Shampoo');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     const hero = page.locator('main picture img').first();
     await expect(hero).toHaveAttribute('src', /Aromaganics-12\.jpg/);
