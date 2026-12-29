@@ -24,8 +24,8 @@ describe('catalogue route policy', () => {
     expect(isIndexableRoute('/blog/christmas-hair-gifts-2026')).toBe(true);
   });
 
-  it('keeps unsent online emails out of the index', () => {
+  it('indexes the kids sale email once it has been sent', () => {
     expect(isIndexableRoute('/emails')).toBe(true);
-    expect(isIndexableRoute('/emails/kids-sale-still-on')).toBe(false);
+    expect(isIndexableRoute('/emails/kids-sale-still-on')).toBe(true);
   });
 });
