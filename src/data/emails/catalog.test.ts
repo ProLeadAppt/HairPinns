@@ -9,5 +9,7 @@ describe("online email catalog", () => {
     expect(email?.metaDescription.length).toBeLessThanOrEqual(155);
     expect(listOnlineEmails().some((entry) => entry.slug === "kids-sale-still-on")).toBe(true);
     expect(listSentOnlineEmails().map((entry) => entry.slug)).toEqual(["kids-sale-still-on"]);
+    expect(email?.ogImage).toBe("https://hairpinns.com/images/emails/kids-sale-still-on-og.jpg");
+    expect(email?.ogImageAlt).toContain("Buy 3 Get 1 Free");
   });
 });

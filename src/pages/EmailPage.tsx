@@ -57,6 +57,7 @@ const EmailPage = () => {
         description={email.metaDescription}
         canonical={canonical}
         ogImage={email.ogImage}
+        ogImageAlt={email.ogImageAlt}
         noIndex={!email.sent}
         schemaJson={schemas}
       />
