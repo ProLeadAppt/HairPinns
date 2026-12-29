@@ -87,6 +87,34 @@ const ServiceDirectory = ({ categories, activeSection, totalServices, serviceSlu
       </div>
     </section>
 
+    <section data-services-length-guide="" className="border-b border-[hsl(var(--after-hours-plum)/0.18)] bg-[hsl(var(--after-hours-cream))]">
+      <div className="mx-auto max-w-[78rem] px-4 py-10 sm:px-6 lg:px-8">
+        <p className="after-hours-kicker text-[hsl(var(--after-hours-bronze))]">Hair length guide</p>
+        <h2 className="mt-3 font-heading text-3xl font-semibold tracking-[-0.03em] text-[hsl(var(--hp-ink))]">Short, mid-length and long</h2>
+        <p className="mt-3 max-w-[62ch] text-sm leading-6 text-[hsl(var(--hp-ink)/0.74)]">
+          Prices that use short, mid-length or long follow this guide. Unsure which length to book? Send Jena a photo of your hair.
+        </p>
+        <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="border-t border-[hsl(var(--after-hours-plum)/0.22)] pt-3">
+            <dt className="font-heading text-xl font-semibold text-[hsl(var(--hp-ink))]">Short</dt>
+            <dd className="mt-1 text-sm text-[hsl(var(--hp-ink)/0.74)]">Above the shoulders</dd>
+          </div>
+          <div className="border-t border-[hsl(var(--after-hours-plum)/0.22)] pt-3">
+            <dt className="font-heading text-xl font-semibold text-[hsl(var(--hp-ink))]">Medium</dt>
+            <dd className="mt-1 text-sm text-[hsl(var(--hp-ink)/0.74)]">Shoulders to collarbone</dd>
+          </div>
+          <div className="border-t border-[hsl(var(--after-hours-plum)/0.22)] pt-3">
+            <dt className="font-heading text-xl font-semibold text-[hsl(var(--hp-ink))]">Long</dt>
+            <dd className="mt-1 text-sm text-[hsl(var(--hp-ink)/0.74)]">Below collarbone to bra strap</dd>
+          </div>
+          <div className="border-t border-[hsl(var(--after-hours-plum)/0.22)] pt-3">
+            <dt className="font-heading text-xl font-semibold text-[hsl(var(--hp-ink))]">Extra long</dt>
+            <dd className="mt-1 text-sm text-[hsl(var(--hp-ink)/0.74)]">Below the bra strap</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
     <nav aria-label="Service categories" data-services-nav="" className="sticky top-0 z-30 border-b border-[hsl(var(--after-hours-plum)/0.18)] bg-[hsl(var(--after-hours-cream)/0.96)] backdrop-blur-md">
       <div className="mx-auto flex max-w-[78rem] gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
         {categories.map((category, index) => {

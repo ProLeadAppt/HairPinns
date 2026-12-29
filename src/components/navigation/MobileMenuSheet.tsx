@@ -28,6 +28,7 @@ const SHOP_LINKS = [
 const PRIMARY_LINKS = [
   { label: "Salon Services", to: "/services" },
   { label: "Advice", to: "/blog" },
+  { label: "News & Offers", to: "/emails/" },
   { label: "About Jena", to: "/about" },
 ] as const;
 

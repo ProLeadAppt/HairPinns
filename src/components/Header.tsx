@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   { label: "Straight Up Smoothing", to: "/straight-up-smoothing" },
   { label: "Salon Services", to: "/services" },
   { label: "Advice", to: "/blog" },
+  { label: "News & Offers", to: "/emails/" },
   { label: "About Jena", to: "/about" },
 ] as const;
 

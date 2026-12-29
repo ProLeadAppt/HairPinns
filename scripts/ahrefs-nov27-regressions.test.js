@@ -12,8 +12,8 @@ describe('26 November Ahrefs crawl follow-up', () => {
       'Book a long hair wash, cut and blow-dry at Hair Pinns in Bangor.',
       'Book a kids haircut and blow-dry at Hair Pinns in Bangor.',
     ]) expect(service).toContain(descriptor);
-    expect(service).toContain('price: "A$ 104"');
-    expect(service).toContain('price: "A$ 67"');
+    expect(service).toContain('price: "A$ 105"');
+    expect(service).toContain('price: "A$ 70"');
   });
 
   it('retains authoritative references and removes obsolete source URLs', () => {
