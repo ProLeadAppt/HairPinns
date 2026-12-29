@@ -29,7 +29,7 @@ import { shopifyImage, shopifyImageWebp } from "@/lib/shopifyImage";
 import RelatedContent from "@/components/RelatedContent";
 import { topicsForCollection } from "@/data/topicMap";
 import { mapCollectionProduct } from "@/lib/collectionProduct";
-import { addCartLines } from "@/lib/cartApi";
+import { addCartLinesAndTrack } from "@/lib/confirmedCartAdd";
 import KidsGiftPackBuilder from "@/components/shop/KidsGiftPackBuilder";
 import KidsGiftCollectionCard from "@/components/shop/KidsGiftCollectionCard";
 import { DIY_KIDS_GIFTS } from "@/config/commerceNavigation";
@@ -179,7 +179,20 @@ const CollectionDetail = () => {
     setAddingToCart(productHandle);
     
     try {
-      const cart = await addCartLines([{ merchandiseId: variantId, quantity: 1 }]);
+      const product = products.find((entry) => entry.handle === productHandle);
+      const cart = await addCartLinesAndTrack(
+        [{ merchandiseId: variantId, quantity: 1 }],
+        product
+          ? [{
+              product_id: product.id,
+              title: product.title,
+              variant_id: variantId,
+              price: product.price,
+              currency: product.currency || "AUD",
+              quantity: 1,
+            }]
+          : [],
+      );
       window.dispatchEvent(new CustomEvent("hp:openMiniCart", { detail: { cart, cartId: cart.id } }));
       notify.success("Added to bag!");
     } catch (error: any) {

@@ -9,7 +9,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { clearCartId, getCartId, normalizeCartId } from "@/lib/cartManagement";
+import { clearCartId, getCartId, getCartItemCount, normalizeCartId } from "@/lib/cartManagement";
+import { loadCartWithRetry } from "@/lib/cartHydration";
 import {
   getCartSnapshot,
   isStaleCartError,
@@ -52,6 +53,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [drawerRequested, setDrawerRequested] = useState(false);
   const [cart, setCart] = useState<CartSnapshot | null>(null);
+  const [storedItemCount, setStoredItemCount] = useState(() => getCartItemCount());
   const [cartLoading, setCartLoading] = useState(false);
   const [cartError, setCartError] = useState<string | null>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -59,6 +61,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const acceptCart = useCallback((nextCart: CartSnapshot | null) => {
     setCart(nextCart);
+    setStoredItemCount(countItems(nextCart));
     setCartError(null);
   }, []);
 
@@ -92,9 +95,18 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [acceptCart]);
 
   useEffect(() => {
-    void refreshCart().catch((error) => {
-      console.warn("[Cart] Could not hydrate the saved bag", error);
-    });
+    let cancelled = false;
+    const hydrateSavedBag = async () => {
+      try {
+        await loadCartWithRetry(() => refreshCart());
+      } catch (error) {
+        if (!cancelled) console.warn("[Cart] Could not hydrate the saved bag", error);
+      }
+    };
+    void hydrateSavedBag();
+    return () => {
+      cancelled = true;
+    };
   }, [refreshCart]);
 
   const showDrawer = useCallback((trigger?: HTMLElement) => {
@@ -171,7 +183,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<CartContextValue>(() => ({
     openCart,
     closeCart,
-    itemCount: countItems(cart),
+    itemCount: cart ? countItems(cart) : storedItemCount,
     cart,
     cartLoading,
     cartError,
@@ -179,7 +191,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     removeLine,
     updateLine,
     prepareCheckout,
-  }), [cart, cartError, cartLoading, closeCart, openCart, prepareCheckout, refreshCart, removeLine, updateLine]);
+  }), [cart, cartError, cartLoading, closeCart, openCart, prepareCheckout, refreshCart, removeLine, storedItemCount, updateLine]);
 
   return (
     <CartContext.Provider value={value}>

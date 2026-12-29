@@ -3,7 +3,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   trackProductView: vi.fn(),
   trackAddToCart: vi.fn(),
-  trackBeginCheckout: vi.fn(),
+  trackBeginCheckout: vi.fn((_cart?: unknown, options?: { eventCallback?: () => void }) => {
+    options?.eventCallback?.();
+  }),
 }));
 
 vi.mock("./pixelTracking", () => ({
@@ -68,7 +70,7 @@ describe("ecommerceTracking", () => {
     });
 
     expect(mocks.trackBeginCheckout).toHaveBeenCalledOnce();
-    expect(mocks.trackBeginCheckout).toHaveBeenCalledWith({
+    expect(mocks.trackBeginCheckout.mock.calls[0]?.[0]).toEqual({
       total: 49.9,
       currency: "AUD",
       items: [
@@ -80,5 +82,46 @@ describe("ecommerceTracking", () => {
         },
       ],
     });
+  });
+
+  it("resolves begin_checkout immediately when gtag or dataLayer is unavailable", async () => {
+    vi.stubGlobal("window", { gtag: undefined, dataLayer: undefined });
+    await expect(trackBeginCheckout({
+      cart_total: 49.9,
+      item_count: 2,
+      currency: "AUD",
+      items: [item],
+    })).resolves.toBeUndefined();
+    vi.unstubAllGlobals();
+  });
+
+  it("resolves begin_checkout within 500 ms when the send callback never fires", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("window", {
+      gtag: vi.fn(),
+      dataLayer: [],
+      setTimeout: globalThis.setTimeout.bind(globalThis),
+      clearTimeout: globalThis.clearTimeout.bind(globalThis),
+    });
+    mocks.trackBeginCheckout.mockImplementation(() => undefined);
+
+    let settled = false;
+    const pending = trackBeginCheckout({
+      cart_total: 49.9,
+      item_count: 2,
+      currency: "AUD",
+      items: [item],
+    }).then(() => {
+      settled = true;
+    });
+
+    await vi.advanceTimersByTimeAsync(499);
+    expect(settled).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    await pending;
+    expect(settled).toBe(true);
+
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
   });
 });

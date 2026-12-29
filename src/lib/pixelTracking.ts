@@ -117,7 +117,7 @@ export const ga4 = {
   /**
    * Track begin_checkout event
    */
-  beginCheckout: (data: EcommerceData) => {
+  beginCheckout: (data: EcommerceData, options?: { eventCallback?: () => void }) => {
     const gtag = getGtag();
     if (gtag) {
       gtag('event', 'begin_checkout', {
@@ -129,6 +129,8 @@ export const ga4 = {
           price: item.price,
           quantity: item.quantity || 1,
         })),
+        transport_type: 'beacon',
+        event_callback: options?.eventCallback,
       });
       console.log('[GA4] begin_checkout:', data);
     }
@@ -396,7 +398,7 @@ export const pixelTracking = {
     }>;
     total: number;
     currency?: string;
-  }) => {
+  }, options?: { eventCallback?: () => void }) => {
     const currency = cart.currency || 'AUD';
     const itemCount = cart.items.reduce((sum, item) => sum + item.quantity, 0);
     const contentIds = cart.items.map(item => item.id);
@@ -411,7 +413,7 @@ export const pixelTracking = {
         price: item.price,
         quantity: item.quantity,
       })),
-    });
+    }, options);
 
     // Meta Pixel
     metaPixel.initiateCheckout({

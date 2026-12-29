@@ -16,8 +16,15 @@ interface BeginCheckoutParams {
   items: EcommerceTrackingItem[];
 }
 
+const BEGIN_CHECKOUT_SEND_CAP_MS = 500;
+
 const currencyFor = (currency?: string) => currency || "AUD";
 const itemIdFor = (item: EcommerceTrackingItem) => item.variant_id || item.product_id;
+
+const analyticsTransportAvailable = () =>
+  typeof window !== "undefined"
+  && typeof window.gtag === "function"
+  && window.dataLayer != null;
 
 const trackBrowserEvent = (eventName: string, payload: Record<string, unknown>) => {
   if (typeof window !== "undefined" && typeof window.gtag === "function") {
@@ -105,11 +112,12 @@ export async function trackFunnelStep(
 
 /**
  * Track begin_checkout with complete line-item data.
+ * Uses beacon transport and waits for the send callback or a 500 ms cap.
+ * Missing analytics never blocks checkout navigation.
  */
 export async function trackBeginCheckout(params: BeginCheckoutParams): Promise<void> {
   const currency = currencyFor(params.currency);
-
-  pixelTracking.trackBeginCheckout({
+  const payload = {
     total: params.cart_total,
     currency,
     items: params.items.map((item) => ({
@@ -118,5 +126,30 @@ export async function trackBeginCheckout(params: BeginCheckoutParams): Promise<v
       price: item.price,
       quantity: item.quantity || 1,
     })),
+  };
+
+  if (!analyticsTransportAvailable()) {
+    try {
+      pixelTracking.trackBeginCheckout(payload);
+    } catch {
+      // Checkout must continue even if analytics throws.
+    }
+    return;
+  }
+
+  await new Promise<void>((resolve) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      resolve();
+    };
+    const timer = window.setTimeout(finish, BEGIN_CHECKOUT_SEND_CAP_MS);
+    try {
+      pixelTracking.trackBeginCheckout(payload, { eventCallback: finish });
+    } catch {
+      finish();
+    }
   });
 }

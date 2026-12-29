@@ -26,4 +26,10 @@ describe('content security policy', () => {
     expect(directive('connect-src')).toContain('https://analytics.ahrefs.com');
     expect(directive('default-src')).not.toContain('ahrefs');
   });
+
+  it('lets Shopify consent tracking reach the monorail edge without a wildcard', () => {
+    expect(directive('connect-src')).toContain('https://monorail-edge.shopifysvc.com');
+    expect(directive('connect-src')).not.toContain('https://*.shopifysvc.com');
+    expect(directive('default-src')).not.toContain('shopifysvc');
+  });
 });
