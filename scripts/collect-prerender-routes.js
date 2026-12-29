@@ -200,7 +200,7 @@ export async function collectRoutes() {
   const routes = [];
 
   const staticPages = [
-    '/', '/about', '/blog', '/updates', '/contact', '/services', '/straight-up-smoothing', '/booking',
+    '/', '/about', '/blog', '/updates', '/emails', '/contact', '/services', '/straight-up-smoothing', '/booking',
     '/faq', '/glossary', '/reviews', '/areas', '/collections', '/search',
     '/offers/free-extra',
     '/privacy', '/terms', '/policies/shipping', '/policies/returns',
@@ -225,6 +225,8 @@ export async function collectRoutes() {
 
   const updateHandles = await fetchUpdateArticleHandles();
   updateHandles.forEach((handle) => routes.push(`/updates/${handle}`));
+  const emailCatalog = JSON.parse(readFileSync(resolve(root, 'src/data/emails/catalog.json'), 'utf8'));
+  emailCatalog.forEach((entry) => routes.push(`/emails/${entry.slug}`));
   const shopifyBlogHandles = await fetchUpdateArticleHandles('blogs');
   shopifyBlogHandles.map((handle) => `/blog/${handle}`).filter(isIndexableRoute)
     .forEach((route) => routes.push(route));
@@ -271,7 +273,7 @@ export async function collectRoutes() {
   productHandles.forEach((h) => routes.push(`/products/${h}`));
 
   const publicRoutes = [...new Set(routes)].filter((route) =>
-    isIndexableRoute(route) || PRERENDER_ONLY_ROUTES.has(route));
+    isIndexableRoute(route) || PRERENDER_ONLY_ROUTES.has(route) || route.startsWith('/emails/'));
   console.log(`[prerender] Collected ${publicRoutes.length} routes for prerendering`);
   return publicRoutes;
 }

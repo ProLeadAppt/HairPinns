@@ -15,4 +15,9 @@ describe("footer newsletter subscription", () => {
   it("sets an accurate welcome-offer expectation", () => {
     expect(source).toContain("You're on the list. New here? Look out for your welcome email and first-order code.");
   });
+
+  it("hides the footer newsletter on online email pages", () => {
+    expect(source).toContain('pathname.startsWith("/emails/")');
+    expect(source).toContain("hideFooterNewsletter ? null");
+  });
 });

@@ -309,6 +309,13 @@ async function main() {
     urls.push(url(`${BASE}/blog/topic/${match[1]}`, 'weekly', 0.7, topicMod));
   });
   urls.push(url(`${BASE}/updates`, 'weekly', 0.6, updatesIdxMod));
+  urls.push(url(`${BASE}/emails`, 'weekly', 0.6, gitLastMod('src/pages/EmailsIndex.tsx') || gitLastMod('src/data/emails/catalog.json')));
+  const emailCatalog = JSON.parse(readFileSync(resolve(root, 'src/data/emails/catalog.json'), 'utf8'));
+  emailCatalog
+    .filter((entry) => entry.sent === true)
+    .forEach((entry) => {
+      urls.push(url(`${BASE}/emails/${entry.slug}`, 'monthly', 0.55, entry.date));
+    });
 
   const updateEntries = await getShopifyUpdates();
   updateEntries.forEach((entry) => {

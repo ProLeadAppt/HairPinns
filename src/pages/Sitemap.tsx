@@ -31,6 +31,7 @@ const Sitemap = () => {
         { title: "Contact", url: "/contact" },
         { title: "Blog", url: "/blog" },
         { title: "Email updates", url: "/updates" },
+        { title: "Emails", url: "/emails" },
       ]
     },
     {

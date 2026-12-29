@@ -56,6 +56,8 @@ const ReviewGoogle = lazy(() => import("./pages/ReviewGoogle"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
 const OfferFreeExtra = lazy(() => import("./pages/OfferFreeExtra"));
 const ServerError = lazy(() => import("./pages/ServerError"));
+const EmailsIndex = lazy(() => import("./pages/EmailsIndex"));
+const EmailPage = lazy(() => import("./pages/EmailPage"));
 
 // Fallback while a lazy route chunk is downloading.
 const RouteFallback = () => (
@@ -146,6 +148,8 @@ const AppContent = () => {
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/updates" element={<Updates />} />
               <Route path="/updates/:handle" element={<UpdatePost />} />
+              <Route path="/emails" element={<EmailsIndex />} />
+              <Route path="/emails/:slug" element={<EmailPage />} />
               <Route path="/search" element={<SearchResults />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/offers/free-extra" element={<OfferFreeExtra />} />
