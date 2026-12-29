@@ -130,7 +130,7 @@ export default function MiniCart({ open, onClose, subtotal: propSubtotal = 0 }: 
 
       const checkoutCartTotal = discountedCart?.cost?.totalAmount?.amount ?? cart?.cost?.totalAmount?.amount;
       const cartTotal = checkoutCartTotal ? parseFloat(checkoutCartTotal) : subtotal;
-      void trackBeginCheckout({
+      await trackBeginCheckout({
         cart_total: cartTotal,
         item_count: itemCount,
         currency: discountedCart?.cost?.totalAmount?.currencyCode || cart?.cost?.totalAmount?.currencyCode || currency,

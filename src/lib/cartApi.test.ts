@@ -4,6 +4,7 @@ const cartManagement = vi.hoisted(() => ({
   clearCartId: vi.fn(),
   getCartId: vi.fn(),
   saveCartId: vi.fn(),
+  saveCartItemCount: vi.fn(),
 }));
 
 vi.mock("./cartManagement", () => cartManagement);
@@ -74,6 +75,7 @@ describe("cart API boundary", () => {
     });
     expect(cartManagement.clearCartId).toHaveBeenCalledOnce();
     expect(cartManagement.saveCartId).toHaveBeenCalledWith(cart.id);
+    expect(cartManagement.saveCartItemCount).toHaveBeenCalledWith(1);
   });
 
   it("does not retry a non-stale add failure", async () => {

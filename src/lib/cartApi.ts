@@ -1,4 +1,4 @@
-import { clearCartId, getCartId, saveCartId } from "./cartManagement";
+import { clearCartId, getCartId, saveCartId, saveCartItemCount } from "./cartManagement";
 import { getCampaign } from './campaignAttribution';
 
 export interface CartMoney {
@@ -106,8 +106,14 @@ async function postCartAction(payload: CartActionRequest): Promise<CartSnapshot>
   return result.cart as CartSnapshot;
 }
 
+function cartItemCount(cart: CartSnapshot): number {
+  if (typeof cart.totalQuantity === "number") return cart.totalQuantity;
+  return cart.lines?.edges?.reduce((total, edge) => total + (edge.node?.quantity || 0), 0) ?? 0;
+}
+
 function persistCart(cart: CartSnapshot) {
   if (cart.id) saveCartId(cart.id);
+  saveCartItemCount(cartItemCount(cart));
   return cart;
 }
 
