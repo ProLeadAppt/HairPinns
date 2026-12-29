@@ -8,8 +8,11 @@ const directoryPrices = new Map(
   ),
 );
 
-describe("January 2027 salon service menu", () => {
+describe("Fresha salon service menu", () => {
   it.each([
+    ["Infrared Sauna", "from A$ 25"],
+    ["Express Sauna", "A$ 25"],
+    ["1 hour session", "A$ 35"],
     ["Mid-Length Straight Up Smoothing Treatment", "A$ 339"],
     ["Long/Thick Straight Up Smoothing Treatment", "A$ 362"],
     ["Straight Up Smoothing for Teens", "A$ 289"],
@@ -18,12 +21,13 @@ describe("January 2027 salon service menu", () => {
     ["Full head foils", "A$ 195"],
     ["Regrowth colour + up to 20 foils, short hair", "A$ 155"],
     ["Regrowth colour + up to 20 foils, mid-length or long hair", "A$ 185"],
-    ["Full Head of Foils Package", "from A$ 285"],
-    ["1/2 Head of Foils, Cut & Blow-dry", "from A$ 260"],
-    ["1/4 Head Foils, Cut & Blow-dry", "from A$ 235"],
-    ["Long Hair Colour Package", "from A$ 200"],
-    ["Mid-Length Colour Package", "from A$ 190"],
-    ["Short Hair Colour Package", "from A$ 185"],
+    ["Regrowth + Foils & cut/Blowdry for short/mid-length hair", "A$ 280"],
+    ["Full Head of Foils Package", "A$ 290"],
+    ["1/2 Head of Foils, Cut & Blow-dry", "A$ 265"],
+    ["1/4 Head Foils, Cut & Blow-dry", "A$ 240"],
+    ["Long Hair Colour Package", "A$ 225"],
+    ["Mid-Length Colour Package", "A$ 205"],
+    ["Short Hair Colour Package", "A$ 190"],
     ["Full colour, short hair", "A$ 100"],
     ["Full colour, mid-length hair", "A$ 110"],
     ["Full colour, long hair", "A$ 120"],
@@ -45,10 +49,11 @@ describe("January 2027 salon service menu", () => {
     ["Girls haircut, 11 to 17 years", "A$ 45"],
     ["Hair Wash & dry off", "A$ 21.50"],
     ["3-4 Braids (cornrows)", "A$ 49"],
-    ["Little Princess crown braid", "A$ 35"],
-    ["Two braids with coloured extensions", "A$ 49"],
-    ["Primary Formal Hairstyle", "A$ 69"],
-    ["High School Formal Hairstyle", "A$ 79"],
+    ["Coloured Hair Braids", "from A$ 35"],
+    ["Little Princess Crown Braid", "A$ 35"],
+    ["2 x Hair Braids with Coloured Extensions", "A$ 49"],
+    ["Primary Formal Hairstyle", "A$ 75"],
+    ["High School Formal Hairstyle", "A$ 90"],
     ["Add curls to other service", "A$ 25"],
     ["GHD Curls Short/Mid-Length", "A$ 50"],
     ["GHD Curls LONG", "A$ 60"],
@@ -57,6 +62,9 @@ describe("January 2027 salon service menu", () => {
     ["Upstyle LONG", "A$ 110"],
     ["Wedding Hairstyles", "from A$ 120"],
     ["Superior Conditioning Treatment", "A$ 34"],
+    ["Malibu C Scalp Detox", "A$ 79"],
+    ["Hot Towel Express Treatment Add On", "A$ 15"],
+    ["Iron Straight Add On", "A$ 20"],
     ["Step 2- Rinse, dry/straighten", "A$ 419"],
     ["Short Hair", "A$ 50"],
     ["Mid-length Hair", "A$ 55"],
@@ -75,11 +83,19 @@ describe("January 2027 salon service menu", () => {
     }
   });
 
-  it("keeps services that are still on the site but not on the January list", () => {
+  it("keeps services that are still on the site but not on the Fresha menu", () => {
     for (const title of [
-      "Coloured Hair Braids",
+      "Quarter head foils",
+      "Half head foils",
+      "Full head foils",
+      "Regrowth colour + up to 20 foils, short hair",
+      "Regrowth colour + up to 20 foils, mid-length or long hair",
+      "Full colour, short hair",
+      "Regrowth tint",
+      "Men's colour",
+      "Toner",
+      "Long hair package, regrowth tint",
       "Hot Towel Express Treatment Add On",
-      "Scalp Detox",
       "Primary Formal Hairstyle",
       "High School Formal Hairstyle",
       "Superior Conditioning Treatment",
@@ -88,6 +104,11 @@ describe("January 2027 salon service menu", () => {
     ]) {
       expect(directoryPrices.has(title), title).toBe(true);
     }
+  });
+
+  it("does not keep the old coloured braid starting price", () => {
+    expect(directoryPrices.get("Coloured Hair Braids")).not.toBe("from A$ 33");
+    expect([...directoryPrices.values()]).not.toContain("from A$ 33");
   });
 });
 
@@ -105,9 +126,13 @@ describe("approved service menu clarifications", () => {
     expect(directoryPrices.get("Hot Towel Express Treatment Add On")).toBe("A$ 15");
     expect(directoryPrices.has("Hot Towel Treatment Add On")).toBe(false);
   });
-  it("shows five minutes for the iron-straight add-on at the January price", () => {
+  it("shows five minutes for the iron-straight add-on at the Fresha price", () => {
     const service = serviceCategories.flatMap(category => category.services).find(service => service.title === "Iron Straight Add On");
     expect(service?.duration).toBe("5min");
     expect(service?.price).toBe("A$ 20");
+  });
+  it("shows Fresha Straight Up durations", () => {
+    const service = serviceCategories.flatMap(category => category.services).find(service => service.title === "Mid-Length Straight Up Smoothing Treatment");
+    expect(service?.duration).toBe("2h 20min");
   });
 });

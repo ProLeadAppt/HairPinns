@@ -44,14 +44,14 @@ export const straightUpWear =
 export const straightUpHair =
   "It is fine on all hair types. On curly hair it can tame the frizz and keep the curl.";
 export const straightUpPrice =
-  "Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours.";
+  "Teens A$289, mid length A$339, long A$362. The visit is 2h 20min.";
 
 export function straightUpFacts(): QuickFacts {
   return {
     title: "Straight Up Smoothing",
     rows: [
-      { label: "Price", value: "Teens from A$289, mid length A$339, long A$362" },
-      { label: "Time", value: "About 2 hours" },
+      { label: "Price", value: "Teens A$289, mid length A$339, long A$362" },
+      { label: "Time", value: "2h 20min" },
       { label: "How it wears", value: "It simply grows out. Most clients redo it every 6 to 9 months. Some go longer." },
       { label: "Hair", value: "Fine on all hair types. On curly hair it can tame frizz and keep the curl." },
       { label: "Age", value: "Suitable for all ages, including kids." },

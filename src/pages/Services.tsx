@@ -42,31 +42,55 @@ const serviceSlugMap: Record<string, string> = {
   "High School Formal Hairstyle": "high-school-formal-hairstyle",
 };
 
-// January 2027 salon prices from Jena's published price list.
-// Services that are still on the site but not on that list stay in place.
+// Fresha is the source of truth for bookable services, prices and durations.
+// Items still listed here but not on the 30 December 2026 Fresha menu stay in place and are flagged in the pull request.
 export const serviceCategories: ServiceCategory[] = [
+    {
+      id: "infrared-sauna",
+      title: "Infrared Sauna",
+      services: [
+        {
+          title: "Infrared Sauna",
+          duration: "30min to 1h",
+          description: "Infrared sauna sessions. Express Sauna is 30 minutes. The 1 hour session is the longer visit.",
+          price: "from A$ 25"
+        },
+        {
+          title: "Express Sauna",
+          duration: "30min",
+          description: "Express 30 minute infrared sauna session.",
+          price: "A$ 25"
+        },
+        {
+          title: "1 hour session",
+          duration: "1 hour",
+          description: "Up to 60 minutes for the infrared sauna, then time to cool down.",
+          price: "A$ 35"
+        }
+      ]
+    },
     {
       id: "smoothing",
       title: "Straight Up Smoothing Treatments",
       services: [
         {
           title: "Mid-Length Straight Up Smoothing Treatment",
-          duration: "about 2 hours",
+          duration: "2h 20min",
           serviceCount: "2 services",
           price: "A$ 339"
         },
         {
           title: "Long/Thick Straight Up Smoothing Treatment",
-          duration: "about 2 hours",
+          duration: "2h 20min",
           serviceCount: "2 services",
           description: "Discuss the intended finish, hair history and aftercare with Jena before choosing this service.",
           price: "A$ 362"
         },
         {
           title: "Straight Up Smoothing for Teens",
-          duration: "about 2 hours",
+          duration: "2h 20min",
           serviceCount: "2 services",
-          description: "From A$289, about 2 hours. Fine on all hair types. Suitable for all ages, including kids.",
+          description: "A$289, 2h 20min. Fine on all hair types. Suitable for all ages, including kids.",
           price: "A$ 289"
         }
       ]
@@ -104,8 +128,8 @@ export const serviceCategories: ServiceCategory[] = [
           title: "Regrowth + Foils & cut/Blowdry for short/mid-length hair",
           duration: "2h 30min",
           serviceCount: "2 services",
-          description: "Root touch up, highlights, cut and blow-dry package. Short hair is A$245. Mid-length hair is A$280. Every package includes a cut and blow-dry. Toner, if needed, is extra from A$45.",
-          price: "from A$ 245"
+          description: "Root touch up, highlights, cut and blow-dry package. Every package includes a cut and blow-dry. Toner, if needed, is extra.",
+          price: "A$ 280"
         },
         {
           title: "Regrowth + Foils & cut/blowdry for Long Hair",
@@ -118,22 +142,22 @@ export const serviceCategories: ServiceCategory[] = [
           title: "1/4 Head Foils, Cut & Blow-dry",
           duration: "2h 15min",
           serviceCount: "2 services",
-          description: "Enhance your hair with a 1/4 head of foils, cut and blow-dry. Short hair A$235, mid-length A$240, long hair A$250. Toner is not included. Pricing may vary with hair length.",
-          price: "from A$ 235"
+          description: "Enhance your hair with a 1/4 head of foils, cut and blow-dry. Toner is not included. Pricing may vary with hair length.",
+          price: "A$ 240"
         },
         {
           title: "1/2 Head of Foils, Cut & Blow-dry",
           duration: "2h 15min",
           serviceCount: "2 services",
-          description: "Spice up is the perfect package that combines highlights, style cut and blowdry in one pampering session. Short hair A$260, mid-length A$265, long hair A$275. Toner is not included. Pricing may vary with hair length.",
-          price: "from A$ 260"
+          description: "This package combines highlights, style cut and blowdry in one session. Toner is not included. Pricing may vary with hair length.",
+          price: "A$ 265"
         },
         {
           title: "Full Head of Foils Package",
           duration: "2h 45min",
           serviceCount: "2 services",
-          description: "This package includes a full head of foils, style-cut & blow-dry. Short hair A$285, mid-length A$290, long hair A$300. Toner is not included. Pricing may vary with hair length.",
-          price: "from A$ 285"
+          description: "This package includes a full head of foils, style-cut and blow-dry. Toner is not included. Pricing may vary with hair length.",
+          price: "A$ 290"
         }
       ]
     },
@@ -145,22 +169,22 @@ export const serviceCategories: ServiceCategory[] = [
           title: "Long Hair Colour Package",
           duration: "2h 15min",
           serviceCount: "2 services",
-          description: "Long hair colour packages include a cut and blow-dry. Regrowth tint A$200, full colour A$225, quarter foils A$250, half head A$275, full head A$300, regrowth plus up to 20 foils A$290. Toner, if needed, is extra from A$45.",
-          price: "from A$ 200"
+          description: "Long hair colour package with regrowth or full colour, plus a cut and blow-dry.",
+          price: "A$ 225"
         },
         {
           title: "Mid-Length Colour Package",
           duration: "2h 15min",
           serviceCount: "2 services",
-          description: "Mid-length colour packages include a cut and blow-dry. Regrowth tint A$190, full colour A$205, quarter foils A$240, half head A$265, full head A$290, regrowth plus up to 20 foils A$280. Toner, if needed, is extra from A$45.",
-          price: "from A$ 190"
+          description: "Mid-length colour package with regrowth or full colour, plus a cut and blow-dry. Pricing varies with regrowth or full colour.",
+          price: "A$ 205"
         },
         {
           title: "Short Hair Colour Package",
-          duration: "2h",
+          duration: "2 hours",
           serviceCount: "2 services",
-          description: "Short hair colour packages include a cut and blow-dry. Regrowth tint A$185, full colour A$190, quarter foils A$235, half head A$260, full head A$285, regrowth plus up to 20 foils A$245. Toner, if needed, is extra from A$45.",
-          price: "from A$ 185"
+          description: "Short hair colour package with regrowth or full colour, plus a cut and blow-dry. Pricing varies with regrowth or full colour.",
+          price: "A$ 190"
         },
         {
           title: "Full colour, short hair",
@@ -287,7 +311,7 @@ export const serviceCategories: ServiceCategory[] = [
       services: [
         {
           title: "Kids Cut & Blow-dry Bundle",
-          duration: "1h",
+          duration: "1 hour",
           description: "Pamper your kids with a deep cleanse shampoo, relaxing head massage and condition paired with a haircut and blowdry",
           price: "A$ 70"
         },
@@ -298,12 +322,12 @@ export const serviceCategories: ServiceCategory[] = [
         },
         {
           title: "Mid-Length Cut/Blowdry",
-          duration: "1h",
+          duration: "1 hour",
           price: "A$ 95"
         },
         {
           title: "Long Cut/Blow-dry",
-          duration: "1h",
+          duration: "1 hour",
           price: "A$ 105"
         }
       ]
@@ -315,7 +339,8 @@ export const serviceCategories: ServiceCategory[] = [
         {
           title: "Coloured Hair Braids",
           duration: "20min",
-          price: "from A$ 33"
+          description: "Crown braid with coloured hair extensions, or 2 braids with coloured hair extensions.",
+          price: "from A$ 35"
         },
         {
           title: "Single Braid",
@@ -334,23 +359,25 @@ export const serviceCategories: ServiceCategory[] = [
           price: "A$ 49"
         },
         {
-          title: "Little Princess crown braid",
+          title: "Little Princess Crown Braid",
+          duration: "20min",
           price: "A$ 35"
         },
         {
-          title: "Two braids with coloured extensions",
+          title: "2 x Hair Braids with Coloured Extensions",
+          duration: "20min",
           price: "A$ 49"
         },
         {
           title: "Custom Braided Hairstyle",
-          duration: "1h",
+          duration: "1 hour",
           price: "from A$ 55"
         }
       ]
     },
     {
       id: "timeout",
-      title: "Time-Out",
+      title: "Hair & Scalp Treatments",
       services: [
         {
           title: "Hot Towel Express Treatment Add On",
@@ -359,10 +386,10 @@ export const serviceCategories: ServiceCategory[] = [
           price: "A$ 15"
         },
         {
-          title: "Scalp Detox",
-          duration: "1h",
+          title: "Malibu C Scalp Detox",
+          duration: "1 hour",
           description: "Refresh your scalp with a gentle treatment designed to remove everyday buildup and impurities. Enjoy a soothing experience that leaves your hair feeling cleaner and your scalp revitalised. Perfect for anyone seeking a clean, balanced foundation for healthier hair.\nWe use a scope camera to check your scalp for impurities and build up then after the specialized cleanse and blowdry, we re-scope to show you the amazing results afterwards",
-          price: "A$ 74"
+          price: "A$ 79"
         },
       ]
     },
@@ -378,6 +405,7 @@ export const serviceCategories: ServiceCategory[] = [
         },
         {
           title: "Haircut",
+          duration: "20min to 30min",
           description: "Clipper or men's style A$45. Women's or long non-binary cut A$62.",
           price: "from A$ 45"
         },
@@ -401,7 +429,8 @@ export const serviceCategories: ServiceCategory[] = [
           price: "A$ 22.50"
         },
         {
-          title: "Kids Haircuts",
+          title: "Kids & Teens Haircuts",
+          duration: "20min to 30min",
           description: "Boys 0 to 10 years A$35. Boys 11 to 17 years A$40. Girls 0 to 10 years A$40. Girls 11 to 17 years A$45.",
           price: "from A$ 35"
         },
@@ -454,13 +483,13 @@ export const serviceCategories: ServiceCategory[] = [
         },
         {
           title: "Upstyle LONG",
-          duration: "1h",
+          duration: "1 hour",
           description: "Long or thick hair.",
           price: "A$ 110"
         },
         {
           title: "Wedding Hairstyles",
-          duration: "1h",
+          duration: "1 hour",
           price: "from A$ 120"
         },
         {
@@ -478,12 +507,12 @@ export const serviceCategories: ServiceCategory[] = [
         {
           title: "Primary Formal Hairstyle",
           duration: "45min",
-          price: "A$ 69"
+          price: "A$ 75"
         },
         {
           title: "High School Formal Hairstyle",
-          duration: "1h",
-          price: "A$ 79"
+          duration: "1 hour",
+          price: "A$ 90"
         }
       ]
     },
@@ -511,7 +540,7 @@ export const serviceCategories: ServiceCategory[] = [
         },
         {
           title: "Step 2- Rinse, dry/straighten",
-          duration: "2h",
+          duration: "2 hours",
           price: "A$ 419"
         }
       ]

@@ -1,0 +1,1055 @@
+{
+  "source": "live",
+  "sourceUrl": "https://www.fresha.com/a/hair-pinns-bangor-studio-bangor-60-goorgool-road-eb7ff3lb",
+  "fetchedAtUtc": "2026-12-29T22:17:35Z",
+  "savedCopyCompared": "/cursor/stores/bot/hair-pinns-fresha-sync-2026-12-30/fresha-page-2026-12-30.html",
+  "savedCopyServicesIdentical": true,
+  "venue": "Hair Pinns- Bangor Studio",
+  "serviceCountReportedByFresha": 51,
+  "priceRange": {
+    "priceMaximum": {
+      "currency": "AUD",
+      "value": 419
+    },
+    "priceMinimum": {
+      "currency": "AUD",
+      "value": 15
+    }
+  },
+  "rowCount": 68,
+  "rows": [
+    {
+      "category": "Infrared Sauna",
+      "group": "Infrared Sauna",
+      "service": "Infrared Sauna",
+      "variant": null,
+      "price": 25,
+      "formattedPrice": "from A$25",
+      "from": true,
+      "duration": "30min - 1h",
+      "minInSeconds": 1800,
+      "priceType": "STARTS_AT",
+      "freshaServiceId": "19199356"
+    },
+    {
+      "category": "Infrared Sauna",
+      "group": "Infrared Sauna",
+      "service": "Infrared Sauna",
+      "variant": "Express Sauna Seah",
+      "price": 25,
+      "formattedPrice": "A$25",
+      "from": false,
+      "duration": "30min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "22019106",
+      "freshaServiceId": "19199356"
+    },
+    {
+      "category": "Infrared Sauna",
+      "group": "Infrared Sauna",
+      "service": "Infrared Sauna",
+      "variant": "1 hour Seesion",
+      "price": 35,
+      "formattedPrice": "A$35",
+      "from": false,
+      "duration": "1 hour",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "24451253",
+      "freshaServiceId": "19199356"
+    },
+    {
+      "category": "Straight Up Smoothing Treatments",
+      "group": "Straight Up Smoothing Treatments",
+      "service": "Mid-Length Straight Up Smoothing Treatment",
+      "variant": null,
+      "price": 339,
+      "formattedPrice": "A$339",
+      "from": false,
+      "duration": "2h 20min • 2 services",
+      "minInSeconds": 8400,
+      "priceType": "FIXED",
+      "freshaServiceId": "p:529030",
+      "includes": [
+        {
+          "name": "Straight Up Treatment",
+          "caption": "1h 20min • Step 1- Cleanse, Treat & Heat"
+        },
+        {
+          "name": "Straight Up Treatment",
+          "caption": "1 hour • Step 2- Rinse, dry/straighten"
+        }
+      ]
+    },
+    {
+      "category": "Straight Up Smoothing Treatments",
+      "group": "Straight Up Smoothing Treatments",
+      "service": "Long/Thick Straight Up Smoothing Treatment",
+      "variant": null,
+      "price": 362,
+      "formattedPrice": "A$362",
+      "from": false,
+      "duration": "2h 20min • 2 services",
+      "minInSeconds": 8400,
+      "priceType": "FIXED",
+      "freshaServiceId": "p:330318",
+      "includes": [
+        {
+          "name": "Straight Up Treatment",
+          "caption": "1h 20min • Step 1- Cleanse, Treat & Heat"
+        },
+        {
+          "name": "Straight Up Treatment",
+          "caption": "1 hour • Step 2- Rinse, dry/straighten"
+        }
+      ]
+    },
+    {
+      "category": "Straight Up Smoothing Treatments",
+      "group": "Straight Up Smoothing Treatments",
+      "service": "Straight Up Smoothing for Teens",
+      "variant": null,
+      "price": 289,
+      "formattedPrice": "A$289",
+      "from": false,
+      "duration": "2h 20min • 2 services",
+      "minInSeconds": 8400,
+      "priceType": "FIXED",
+      "freshaServiceId": "p:330317",
+      "includes": [
+        {
+          "name": "Straight Up Treatment",
+          "caption": "1h 20min • Step 1- Cleanse, Treat & Heat"
+        },
+        {
+          "name": "Straight Up Treatment",
+          "caption": "1 hour • Step 2- Rinse, dry/straighten"
+        }
+      ]
+    },
+    {
+      "category": "Foil Packages",
+      "group": "Foil Packages",
+      "service": "Regrowth + Foils & cut/Blowdry for short/mid-length hair",
+      "variant": null,
+      "price": 280,
+      "formattedPrice": "A$280",
+      "from": false,
+      "duration": "2h 30min • 2 services",
+      "minInSeconds": 9000,
+      "priceType": "FIXED",
+      "freshaServiceId": "p:346982",
+      "includes": [
+        {
+          "name": "Hair Colours & Toners",
+          "caption": "1h 30min • Mid/Long Hair Regrowth colour + up to 20 foils"
+        },
+        {
+          "name": "Blow-Dries & Haircut Packages",
+          "caption": "1 hour • Mid-Length Cut/Blowdry"
+        }
+      ]
+    },
+    {
+      "category": "Foil Packages",
+      "group": "Foil Packages",
+      "service": "Regrowth + Foils & cut/blowdry for Long Hair",
+      "variant": null,
+      "price": 290,
+      "formattedPrice": "A$290",
+      "from": false,
+      "duration": "2h 30min • 2 services",
+      "minInSeconds": 9000,
+      "priceType": "FIXED",
+      "freshaServiceId": "p:346983",
+      "includes": [
+        {
+          "name": "Hair Colours & Toners",
+          "caption": "1h 30min • Mid/Long Hair Regrowth colour + up to 20 foils"
+        },
+        {
+          "name": "Blow-Dries & Haircut Packages",
+          "caption": "1 hour • Long Cut/Blow-dry"
+        }
+      ]
+    },
+    {
+      "category": "Foil Packages",
+      "group": "Foil Packages",
+      "service": "1/4 Head Foils, cut and blowdry",
+      "variant": null,
+      "price": 240,
+      "formattedPrice": "A$240",
+      "from": false,
+      "duration": "2h 15min • 2 services",
+      "minInSeconds": 8100,
+      "priceType": "FIXED",
+      "freshaServiceId": "p:346703",
+      "includes": [
+        {
+          "name": "Foils",
+          "caption": "1h 15min • 1/4 head of foils"
+        },
+        {
+          "name": "Blow-Dries & Haircut Packages",
+          "caption": "1 hour • Mid-Length Cut/Blowdry"
+        }
+      ]
+    },
+    {
+      "category": "Foil Packages",
+      "group": "Foil Packages",
+      "service": "1/2 Head of Foils, cut & blowdry",
+      "variant": null,
+      "price": 265,
+      "formattedPrice": "A$265",
+      "from": false,
+      "duration": "2h 15min • 2 services",
+      "minInSeconds": 8100,
+      "priceType": "FIXED",
+      "freshaServiceId": "p:330321",
+      "includes": [
+        {
+          "name": "Foils",
+          "caption": "1h 15min • 1/2 head of foils"
+        },
+        {
+          "name": "Blow-Dries & Haircut Packages",
+          "caption": "1 hour • Mid-Length Cut/Blowdry"
+        }
+      ]
+    },
+    {
+      "category": "Foil Packages",
+      "group": "Foil Packages",
+      "service": "Full Head of Foils Package",
+      "variant": null,
+      "price": 290,
+      "formattedPrice": "A$290",
+      "from": false,
+      "duration": "2h 45min • 2 services",
+      "minInSeconds": 9900,
+      "priceType": "FIXED",
+      "freshaServiceId": "p:247029",
+      "includes": [
+        {
+          "name": "Foils",
+          "caption": "1h 45min • Full Head of Foils"
+        },
+        {
+          "name": "Blow-Dries & Haircut Packages",
+          "caption": "1 hour • Mid-Length Cut/Blowdry"
+        }
+      ]
+    },
+    {
+      "category": "Colouring Packages",
+      "group": "Colouring Packages",
+      "service": "Long Hair Colour Package",
+      "variant": null,
+      "price": 225,
+      "formattedPrice": "A$225",
+      "from": false,
+      "duration": "2h 15min • 2 services",
+      "minInSeconds": 8100,
+      "priceType": "FIXED",
+      "freshaServiceId": "p:346706",
+      "includes": [
+        {
+          "name": "Hair Colours & Toners",
+          "caption": "1h 15min • Full Colour Long Hair"
+        },
+        {
+          "name": "Blow-Dries & Haircut Packages",
+          "caption": "1 hour • Long Cut/Blow-dry"
+        }
+      ]
+    },
+    {
+      "category": "Colouring Packages",
+      "group": "Colouring Packages",
+      "service": "Mid-Length Colour Package",
+      "variant": null,
+      "price": 205,
+      "formattedPrice": "A$205",
+      "from": false,
+      "duration": "2h 15min • 2 services",
+      "minInSeconds": 8100,
+      "priceType": "FIXED",
+      "freshaServiceId": "p:346705",
+      "includes": [
+        {
+          "name": "Hair Colours & Toners",
+          "caption": "1h 15min • Full Colour Mid-length"
+        },
+        {
+          "name": "Blow-Dries & Haircut Packages",
+          "caption": "1 hour • Mid-Length Cut/Blowdry"
+        }
+      ]
+    },
+    {
+      "category": "Colouring Packages",
+      "group": "Colouring Packages",
+      "service": "Short Hair Colour Package",
+      "variant": null,
+      "price": 190,
+      "formattedPrice": "A$190",
+      "from": false,
+      "duration": "2 hours • 2 services",
+      "minInSeconds": 7200,
+      "priceType": "FIXED",
+      "freshaServiceId": "p:346704",
+      "includes": [
+        {
+          "name": "Hair Colours & Toners",
+          "caption": "1h 15min • Full Colour Short Hair"
+        },
+        {
+          "name": "Blow-Dries & Haircut Packages",
+          "caption": "45min • Short Hair Cut & Blowdry"
+        }
+      ]
+    },
+    {
+      "category": "Pretty Princess Braids",
+      "group": "Coloured Hair Braids",
+      "service": "Coloured Hair Braids",
+      "variant": null,
+      "price": 35,
+      "formattedPrice": "from A$35",
+      "from": true,
+      "duration": "20min",
+      "minInSeconds": 1200,
+      "priceType": "STARTS_AT",
+      "freshaServiceId": "5670607"
+    },
+    {
+      "category": "Pretty Princess Braids",
+      "group": "Coloured Hair Braids",
+      "service": "Coloured Hair Braids",
+      "variant": "Little Princess Crown Braid",
+      "price": 35,
+      "formattedPrice": "A$35",
+      "from": false,
+      "duration": "20min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "9937002",
+      "freshaServiceId": "5670607"
+    },
+    {
+      "category": "Pretty Princess Braids",
+      "group": "Coloured Hair Braids",
+      "service": "Coloured Hair Braids",
+      "variant": "2 x Hair Braids with Coloured Extensions",
+      "price": 49,
+      "formattedPrice": "A$49",
+      "from": false,
+      "duration": "20min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "13479459",
+      "freshaServiceId": "5670607"
+    },
+    {
+      "category": "Pretty Princess Braids",
+      "group": "Single Braid",
+      "service": "Single Braid",
+      "variant": null,
+      "price": 25,
+      "formattedPrice": "A$25",
+      "from": false,
+      "duration": "15min",
+      "minInSeconds": 900,
+      "priceType": "FIXED",
+      "freshaServiceId": "15359057"
+    },
+    {
+      "category": "Pretty Princess Braids",
+      "group": "Single Braid",
+      "service": "Single Braid",
+      "variant": "Single Braid",
+      "price": 25,
+      "formattedPrice": "A$25",
+      "from": false,
+      "duration": "15min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "17718993",
+      "freshaServiceId": "15359057"
+    },
+    {
+      "category": "Pretty Princess Braids",
+      "group": "Double Braids",
+      "service": "Double Braids",
+      "variant": null,
+      "price": 35,
+      "formattedPrice": "A$35",
+      "from": false,
+      "duration": "20min",
+      "minInSeconds": 1200,
+      "priceType": "FIXED",
+      "freshaServiceId": "15358712"
+    },
+    {
+      "category": "Pretty Princess Braids",
+      "group": "Double Braids",
+      "service": "Double Braids",
+      "variant": "Double Braids",
+      "price": 35,
+      "formattedPrice": "A$35",
+      "from": false,
+      "duration": "20min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "17718610",
+      "freshaServiceId": "15358712"
+    },
+    {
+      "category": "Pretty Princess Braids",
+      "group": "3-4 Braids (cornrows)",
+      "service": "3-4 Braids (cornrows)",
+      "variant": null,
+      "price": 49,
+      "formattedPrice": "A$49",
+      "from": false,
+      "duration": "40min",
+      "minInSeconds": 2400,
+      "priceType": "FIXED",
+      "freshaServiceId": "15358868"
+    },
+    {
+      "category": "Pretty Princess Braids",
+      "group": "3-4 Braids (cornrows)",
+      "service": "3-4 Braids (cornrows)",
+      "variant": "3-4 Braids (cornrows)",
+      "price": 49,
+      "formattedPrice": "A$49",
+      "from": false,
+      "duration": "40min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "17718783",
+      "freshaServiceId": "15358868"
+    },
+    {
+      "category": "Pretty Princess Braids",
+      "group": "Custom Braided Hairstyle",
+      "service": "Custom Braided Hairstyle",
+      "variant": null,
+      "price": 55,
+      "formattedPrice": "from A$55",
+      "from": true,
+      "duration": "1 hour",
+      "minInSeconds": 3600,
+      "priceType": "STARTS_AT",
+      "freshaServiceId": "15358874"
+    },
+    {
+      "category": "Pretty Princess Braids",
+      "group": "Custom Braided Hairstyle",
+      "service": "Custom Braided Hairstyle",
+      "variant": "Custom Braided Hairstyle",
+      "price": 55,
+      "formattedPrice": "from A$55",
+      "from": true,
+      "duration": "1 hour",
+      "minInSeconds": null,
+      "priceType": "STARTS_AT",
+      "freshaVariantId": "17718789",
+      "freshaServiceId": "15358874"
+    },
+    {
+      "category": "Hair & Scalp Treatments",
+      "group": "Hot Towel Express Treatment Add On",
+      "service": "Hot Towel Express Treatment Add On",
+      "variant": null,
+      "price": 15,
+      "formattedPrice": "A$15",
+      "from": false,
+      "duration": "10min",
+      "minInSeconds": 600,
+      "priceType": "FIXED",
+      "freshaServiceId": "21010143"
+    },
+    {
+      "category": "Hair & Scalp Treatments",
+      "group": "Hot Towel Express Treatment Add On",
+      "service": "Hot Towel Express Treatment Add On",
+      "variant": "Hot Towel Express Treatment Add On",
+      "price": 15,
+      "formattedPrice": "A$15",
+      "from": false,
+      "duration": "10min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "24086934",
+      "freshaServiceId": "21010143"
+    },
+    {
+      "category": "Hair & Scalp Treatments",
+      "group": "Malibu C Scalp Detox",
+      "service": "Malibu C Scalp Detox",
+      "variant": null,
+      "price": 79,
+      "formattedPrice": "A$79",
+      "from": false,
+      "duration": "1 hour",
+      "minInSeconds": 3600,
+      "priceType": "FIXED",
+      "freshaServiceId": "16418324"
+    },
+    {
+      "category": "Hair & Scalp Treatments",
+      "group": "Malibu C Scalp Detox",
+      "service": "Malibu C Scalp Detox",
+      "variant": "Malibu C Scalp Detox",
+      "price": 79,
+      "formattedPrice": "A$79",
+      "from": false,
+      "duration": "1 hour",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "18938767",
+      "freshaServiceId": "16418324"
+    },
+    {
+      "category": "Hair",
+      "group": "Kids Blow-dry",
+      "service": "Kids Blow-dry",
+      "variant": null,
+      "price": 45,
+      "formattedPrice": "A$45",
+      "from": false,
+      "duration": "30min",
+      "minInSeconds": 1800,
+      "priceType": "FIXED",
+      "freshaServiceId": "13166008"
+    },
+    {
+      "category": "Hair",
+      "group": "Kids Blow-dry",
+      "service": "Kids Blow-dry",
+      "variant": "Kids Blow-dry",
+      "price": 45,
+      "formattedPrice": "A$45",
+      "from": false,
+      "duration": "30min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "15237081",
+      "freshaServiceId": "13166008"
+    },
+    {
+      "category": "Hair",
+      "group": "Haircut",
+      "service": "Haircut",
+      "variant": null,
+      "price": 45,
+      "formattedPrice": "from A$45",
+      "from": true,
+      "duration": "20min - 30min",
+      "minInSeconds": 1200,
+      "priceType": "STARTS_AT",
+      "freshaServiceId": "3100957"
+    },
+    {
+      "category": "Hair",
+      "group": "Haircut",
+      "service": "Haircut",
+      "variant": "Clipper Cut or Mens Style Haircut",
+      "price": 45,
+      "formattedPrice": "A$45",
+      "from": false,
+      "duration": "20min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "3662322",
+      "freshaServiceId": "3100957"
+    },
+    {
+      "category": "Hair",
+      "group": "Haircut",
+      "service": "Haircut",
+      "variant": "Womens Haircut or Long Non Binary Style Cut",
+      "price": 62,
+      "formattedPrice": "A$62",
+      "from": false,
+      "duration": "30min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "3662203",
+      "freshaServiceId": "3100957"
+    },
+    {
+      "category": "Hair",
+      "group": "Hair Wash & dry off",
+      "service": "Hair Wash & dry off",
+      "variant": null,
+      "price": 21.5,
+      "formattedPrice": "A$21.50",
+      "from": false,
+      "duration": "15min",
+      "minInSeconds": 900,
+      "priceType": "FIXED",
+      "freshaServiceId": "9360604"
+    },
+    {
+      "category": "Hair",
+      "group": "Hair Wash & dry off",
+      "service": "Hair Wash & dry off",
+      "variant": "Hair Wash & dry off",
+      "price": 21.5,
+      "formattedPrice": "A$21.50",
+      "from": false,
+      "duration": "15min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "10908123",
+      "freshaServiceId": "9360604"
+    },
+    {
+      "category": "Hair",
+      "group": "Fringe Trim",
+      "service": "Fringe Trim",
+      "variant": null,
+      "price": 22.5,
+      "formattedPrice": "A$22.50",
+      "from": false,
+      "duration": "15min",
+      "minInSeconds": 900,
+      "priceType": "FIXED",
+      "freshaServiceId": "12014153"
+    },
+    {
+      "category": "Hair",
+      "group": "Fringe Trim",
+      "service": "Fringe Trim",
+      "variant": "Fringe Trim",
+      "price": 22.5,
+      "formattedPrice": "A$22.50",
+      "from": false,
+      "duration": "15min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "13924311",
+      "freshaServiceId": "12014153"
+    },
+    {
+      "category": "Hair",
+      "group": "Kids & Teens Haircuts",
+      "service": "Kids & Teens Haircuts",
+      "variant": null,
+      "price": 35,
+      "formattedPrice": "from A$35",
+      "from": true,
+      "duration": "20min - 30min",
+      "minInSeconds": 1200,
+      "priceType": "STARTS_AT",
+      "freshaServiceId": "3101061"
+    },
+    {
+      "category": "Hair",
+      "group": "Kids & Teens Haircuts",
+      "service": "Kids & Teens Haircuts",
+      "variant": "Boys 0-10 years old",
+      "price": 35,
+      "formattedPrice": "A$35",
+      "from": false,
+      "duration": "20min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "3662329",
+      "freshaServiceId": "3101061"
+    },
+    {
+      "category": "Hair",
+      "group": "Kids & Teens Haircuts",
+      "service": "Kids & Teens Haircuts",
+      "variant": "Boys 11-17 years old",
+      "price": 40,
+      "formattedPrice": "A$40",
+      "from": false,
+      "duration": "20min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "3662332",
+      "freshaServiceId": "3101061"
+    },
+    {
+      "category": "Hair",
+      "group": "Kids & Teens Haircuts",
+      "service": "Kids & Teens Haircuts",
+      "variant": "Girls Cut 0-10yrs old",
+      "price": 40,
+      "formattedPrice": "A$40",
+      "from": false,
+      "duration": "20min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "25818736",
+      "freshaServiceId": "3101061"
+    },
+    {
+      "category": "Hair",
+      "group": "Kids & Teens Haircuts",
+      "service": "Kids & Teens Haircuts",
+      "variant": "Girls 11-17yrs old",
+      "price": 45,
+      "formattedPrice": "A$45",
+      "from": false,
+      "duration": "30min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "25818735",
+      "freshaServiceId": "3101061"
+    },
+    {
+      "category": "Hair",
+      "group": "Curls, Upstyles & Special Occasions",
+      "service": "Curls, Upstyles & Special Occasions",
+      "variant": null,
+      "price": 20,
+      "formattedPrice": "from A$20",
+      "from": true,
+      "duration": "5min - 1h",
+      "minInSeconds": 300,
+      "priceType": "STARTS_AT",
+      "freshaServiceId": "3599807"
+    },
+    {
+      "category": "Hair",
+      "group": "Curls, Upstyles & Special Occasions",
+      "service": "Curls, Upstyles & Special Occasions",
+      "variant": "Add curls to other service",
+      "price": 25,
+      "formattedPrice": "A$25",
+      "from": false,
+      "duration": "10min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "10521297",
+      "freshaServiceId": "3599807"
+    },
+    {
+      "category": "Hair",
+      "group": "Curls, Upstyles & Special Occasions",
+      "service": "Curls, Upstyles & Special Occasions",
+      "variant": "GHD Curls Short/Mid-Length",
+      "price": 50,
+      "formattedPrice": "A$50",
+      "from": false,
+      "duration": "30min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "4248161",
+      "freshaServiceId": "3599807"
+    },
+    {
+      "category": "Hair",
+      "group": "Curls, Upstyles & Special Occasions",
+      "service": "Curls, Upstyles & Special Occasions",
+      "variant": "GHD Curls LONG",
+      "price": 60,
+      "formattedPrice": "A$60",
+      "from": false,
+      "duration": "45min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "4248162",
+      "freshaServiceId": "3599807"
+    },
+    {
+      "category": "Hair",
+      "group": "Curls, Upstyles & Special Occasions",
+      "service": "Curls, Upstyles & Special Occasions",
+      "variant": "Upstyle SHORT",
+      "price": 90,
+      "formattedPrice": "A$90",
+      "from": false,
+      "duration": "30min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "4248163",
+      "freshaServiceId": "3599807"
+    },
+    {
+      "category": "Hair",
+      "group": "Curls, Upstyles & Special Occasions",
+      "service": "Curls, Upstyles & Special Occasions",
+      "variant": "Upstyle mid-length",
+      "price": 99,
+      "formattedPrice": "A$99",
+      "from": false,
+      "duration": "45min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "4248167",
+      "freshaServiceId": "3599807"
+    },
+    {
+      "category": "Hair",
+      "group": "Curls, Upstyles & Special Occasions",
+      "service": "Curls, Upstyles & Special Occasions",
+      "variant": "Upstyle LONG/THICK Hair",
+      "price": 110,
+      "formattedPrice": "A$110",
+      "from": false,
+      "duration": "1 hour",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "4248164",
+      "freshaServiceId": "3599807"
+    },
+    {
+      "category": "Hair",
+      "group": "Curls, Upstyles & Special Occasions",
+      "service": "Curls, Upstyles & Special Occasions",
+      "variant": "Wedding Hairstyles",
+      "price": 120,
+      "formattedPrice": "from A$120",
+      "from": true,
+      "duration": "1 hour",
+      "minInSeconds": null,
+      "priceType": "STARTS_AT",
+      "freshaVariantId": "4248165",
+      "freshaServiceId": "3599807"
+    },
+    {
+      "category": "Hair",
+      "group": "Curls, Upstyles & Special Occasions",
+      "service": "Curls, Upstyles & Special Occasions",
+      "variant": "Iron Straight Add On",
+      "price": 20,
+      "formattedPrice": "A$20",
+      "from": false,
+      "duration": "5min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "28996082",
+      "freshaServiceId": "3599807"
+    },
+    {
+      "category": "Hair",
+      "group": "Kids Formal Hairstyle",
+      "service": "Kids Formal Hairstyle",
+      "variant": null,
+      "price": 75,
+      "formattedPrice": "from A$75",
+      "from": true,
+      "duration": "45min - 1h",
+      "minInSeconds": 2700,
+      "priceType": "STARTS_AT",
+      "freshaServiceId": "8700660"
+    },
+    {
+      "category": "Hair",
+      "group": "Kids Formal Hairstyle",
+      "service": "Kids Formal Hairstyle",
+      "variant": "Primary Formal Hairstyle",
+      "price": 75,
+      "formattedPrice": "A$75",
+      "from": false,
+      "duration": "45min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "10159080",
+      "freshaServiceId": "8700660"
+    },
+    {
+      "category": "Hair",
+      "group": "Kids Formal Hairstyle",
+      "service": "Kids Formal Hairstyle",
+      "variant": "High School Formal Hairstyle",
+      "price": 90,
+      "formattedPrice": "A$90",
+      "from": false,
+      "duration": "1 hour",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "24440212",
+      "freshaServiceId": "8700660"
+    },
+    {
+      "category": "Hair",
+      "group": "Superior Conditioning Treatment",
+      "service": "Superior Conditioning Treatment",
+      "variant": null,
+      "price": 34,
+      "formattedPrice": "A$34",
+      "from": false,
+      "duration": "20min",
+      "minInSeconds": 1200,
+      "priceType": "FIXED",
+      "freshaServiceId": "12002112"
+    },
+    {
+      "category": "Hair",
+      "group": "Superior Conditioning Treatment",
+      "service": "Superior Conditioning Treatment",
+      "variant": "Superior Conditioning Treatment",
+      "price": 34,
+      "formattedPrice": "A$34",
+      "from": false,
+      "duration": "20min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "13910823",
+      "freshaServiceId": "12002112"
+    },
+    {
+      "category": "Hair",
+      "group": "Straight Up Treatment",
+      "service": "Straight Up Treatment",
+      "variant": null,
+      "price": 0,
+      "formattedPrice": "from A$0",
+      "from": true,
+      "duration": "1h 20min - 2h",
+      "minInSeconds": 4800,
+      "priceType": "STARTS_AT",
+      "freshaServiceId": "7248031"
+    },
+    {
+      "category": "Hair",
+      "group": "Straight Up Treatment",
+      "service": "Straight Up Treatment",
+      "variant": "Step 1- Cleanse, Treat & Heat",
+      "price": 0,
+      "formattedPrice": "free",
+      "from": false,
+      "duration": "1h 20min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "9749183",
+      "freshaServiceId": "7248031"
+    },
+    {
+      "category": "Hair",
+      "group": "Straight Up Treatment",
+      "service": "Straight Up Treatment",
+      "variant": "Step 2- Rinse, dry/straighten",
+      "price": 419,
+      "formattedPrice": "A$419",
+      "from": false,
+      "duration": "2 hours",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "9936999",
+      "freshaServiceId": "7248031"
+    },
+    {
+      "category": "Hair",
+      "group": "Blow-Dries & Haircut Packages",
+      "service": "Blow-Dries & Haircut Packages",
+      "variant": null,
+      "price": 50,
+      "formattedPrice": "from A$50",
+      "from": true,
+      "duration": "30min - 1h",
+      "minInSeconds": 1800,
+      "priceType": "STARTS_AT",
+      "freshaServiceId": "3100958"
+    },
+    {
+      "category": "Hair",
+      "group": "Blow-Dries & Haircut Packages",
+      "service": "Blow-Dries & Haircut Packages",
+      "variant": "Blow dry Short Hair",
+      "price": 50,
+      "formattedPrice": "A$50",
+      "from": false,
+      "duration": "30min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "3662204",
+      "freshaServiceId": "3100958"
+    },
+    {
+      "category": "Hair",
+      "group": "Blow-Dries & Haircut Packages",
+      "service": "Blow-Dries & Haircut Packages",
+      "variant": "Blow dry Mid-length Hair",
+      "price": 55,
+      "formattedPrice": "A$55",
+      "from": false,
+      "duration": "30min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "3662317",
+      "freshaServiceId": "3100958"
+    },
+    {
+      "category": "Hair",
+      "group": "Blow-Dries & Haircut Packages",
+      "service": "Blow-Dries & Haircut Packages",
+      "variant": "Blow dry Long Hair",
+      "price": 60,
+      "formattedPrice": "A$60",
+      "from": false,
+      "duration": "45min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "3662316",
+      "freshaServiceId": "3100958"
+    },
+    {
+      "category": "Hair",
+      "group": "Blow-Dries & Haircut Packages",
+      "service": "Blow-Dries & Haircut Packages",
+      "variant": "Short Hair Cut & Blowdry",
+      "price": 90,
+      "formattedPrice": "A$90",
+      "from": false,
+      "duration": "45min",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "25818755",
+      "freshaServiceId": "3100958"
+    },
+    {
+      "category": "Hair",
+      "group": "Blow-Dries & Haircut Packages",
+      "service": "Blow-Dries & Haircut Packages",
+      "variant": "Mid-Length Cut/Blowdry",
+      "price": 95,
+      "formattedPrice": "A$95",
+      "from": false,
+      "duration": "1 hour",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "25818754",
+      "freshaServiceId": "3100958"
+    },
+    {
+      "category": "Hair",
+      "group": "Blow-Dries & Haircut Packages",
+      "service": "Blow-Dries & Haircut Packages",
+      "variant": "Long Cut/Blow-dry",
+      "price": 105,
+      "formattedPrice": "A$105",
+      "from": false,
+      "duration": "1 hour",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "25818753",
+      "freshaServiceId": "3100958"
+    },
+    {
+      "category": "Hair",
+      "group": "Blow-Dries & Haircut Packages",
+      "service": "Blow-Dries & Haircut Packages",
+      "variant": "Kids Cut & Blow-dry Bundle",
+      "price": 70,
+      "formattedPrice": "A$70",
+      "from": false,
+      "duration": "1 hour",
+      "minInSeconds": null,
+      "priceType": "FIXED",
+      "freshaVariantId": "25818771",
+      "freshaServiceId": "3100958"
+    }
+  ]
+}
