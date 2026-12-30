@@ -8,7 +8,7 @@ const directoryPrices = new Map(
   ),
 );
 
-describe("Fresha salon service menu", () => {
+describe("Salon service menu", () => {
   it.each([
     ["Infrared Sauna", "from A$ 25"],
     ["Express Sauna", "A$ 25"],
@@ -21,22 +21,38 @@ describe("Fresha salon service menu", () => {
     ["Full head foils", "A$ 195"],
     ["Regrowth colour + up to 20 foils, short hair", "A$ 155"],
     ["Regrowth colour + up to 20 foils, mid-length or long hair", "A$ 185"],
-    ["Regrowth + Foils & cut/Blowdry for short/mid-length hair", "A$ 280"],
-    ["Full Head of Foils Package", "A$ 290"],
-    ["1/2 Head of Foils, Cut & Blow-dry", "A$ 265"],
-    ["1/4 Head Foils, Cut & Blow-dry", "A$ 240"],
-    ["Long Hair Colour Package", "A$ 225"],
-    ["Mid-Length Colour Package", "A$ 205"],
-    ["Short Hair Colour Package", "A$ 190"],
+    ["Regrowth + Foils & cut/Blowdry for short/mid-length hair", "from A$ 245"],
+    ["Regrowth + Foils & cut/blowdry for Long Hair", "A$ 290"],
+    ["Full Head of Foils Package", "from A$ 285"],
+    ["1/2 Head of Foils, Cut & Blow-dry", "from A$ 260"],
+    ["1/4 Head Foils, Cut & Blow-dry", "from A$ 235"],
+    ["Long Hair Colour Package", "from A$ 200"],
+    ["Mid-Length Colour Package", "from A$ 190"],
+    ["Short Hair Colour Package", "from A$ 185"],
     ["Full colour, short hair", "A$ 100"],
     ["Full colour, mid-length hair", "A$ 110"],
     ["Full colour, long hair", "A$ 120"],
     ["Regrowth tint", "A$ 95"],
     ["Men's colour", "A$ 65"],
     ["Toner", "from A$ 45"],
+    ["Long hair package, regrowth tint", "A$ 200"],
+    ["Long hair package, full colour", "A$ 225"],
+    ["Long hair package, quarter foils", "A$ 250"],
+    ["Long hair package, half head foils", "A$ 275"],
     ["Long hair package, full head foils", "A$ 300"],
+    ["Long hair package, regrowth + up to 20 foils", "A$ 290"],
+    ["Mid-length package, regrowth tint", "A$ 190"],
+    ["Mid-length package, full colour", "A$ 205"],
+    ["Mid-length package, quarter foils", "A$ 240"],
+    ["Mid-length package, half head foils", "A$ 265"],
     ["Mid-length package, full head foils", "A$ 290"],
+    ["Mid-length package, regrowth + up to 20 foils", "A$ 280"],
+    ["Short hair package, regrowth tint", "A$ 185"],
+    ["Short hair package, full colour", "A$ 190"],
+    ["Short hair package, quarter foils", "A$ 235"],
+    ["Short hair package, half head foils", "A$ 260"],
     ["Short hair package, full head foils", "A$ 285"],
+    ["Short hair package, regrowth + up to 20 foils", "A$ 245"],
     ["Long Cut/Blow-dry", "A$ 105"],
     ["Mid-Length Cut/Blowdry", "A$ 95"],
     ["Short Hair Cut & Blowdry", "A$ 90"],
@@ -83,6 +99,26 @@ describe("Fresha salon service menu", () => {
     }
   });
 
+  it("keeps January colour prices from Jena's list", () => {
+    for (const title of [
+      "Quarter head foils",
+      "Half head foils",
+      "Full head foils",
+      "Regrowth colour + up to 20 foils, short hair",
+      "Regrowth colour + up to 20 foils, mid-length or long hair",
+      "Full colour, short hair",
+      "Full colour, mid-length hair",
+      "Full colour, long hair",
+      "Regrowth tint",
+      "Men's colour",
+      "Toner",
+    ]) {
+      const service = serviceCategories.flatMap(category => category.services).find(item => item.title === title);
+      expect(service?.bookOnline, title).toBe(false);
+      expect(service?.description, title).toContain("These aren't bookable online. Text Jena to book.");
+    }
+  });
+
   it("keeps services that are still on the site but not on the Fresha menu", () => {
     for (const title of [
       "Quarter head foils",
@@ -115,11 +151,14 @@ describe("Fresha salon service menu", () => {
 describe("approved service menu clarifications", () => {
   const foilTitles = ["Full Head of Foils Package", "1/2 Head of Foils, Cut & Blow-dry", "1/4 Head Foils, Cut & Blow-dry"];
   const note = "Toner is not included. Pricing may vary with hair length.";
+  const lengthNote = "Prices vary with hair length. Jena will confirm your final price.";
   it.each(foilTitles)("states toner and length conditions for %s in directory and details", (title) => {
     const directory = serviceCategories.flatMap(category => category.services).find(service => service.title === title);
     const detail = serviceDetailData.flatMap(category => category.services).find(service => service.title === title);
     expect(directory?.description).toContain(note);
     expect(detail?.description).toContain(note);
+    expect(directory?.description).toContain(lengthNote);
+    expect(detail?.description).toContain(lengthNote);
     expect(detail?.whatsIncluded).not.toContain("Toner application if needed");
   });
   it("uses the approved express treatment name without changing its price", () => {

@@ -1051,5 +1051,32 @@
       "freshaVariantId": "25818771",
       "freshaServiceId": "3100958"
     }
-  ]
+  ],
+  "priceCheckNotes": {
+    "freshaSource": "Use the Fresha rows for every service except colour items listed below.",
+    "januaryColourSource": "Jena's January price list is the source for standalone colour services and per-length colour packages. Fresha shows one simplified bookable option per colour package, and standalone colour services are not bookable online.",
+    "standaloneColourServices": {
+      "Quarter head foils": "A$ 145",
+      "Half head foils": "A$ 170",
+      "Full head foils": "A$ 195",
+      "Regrowth colour + up to 20 foils, short hair": "A$ 155",
+      "Regrowth colour + up to 20 foils, mid-length or long hair": "A$ 185",
+      "Full colour, short hair": "A$ 100",
+      "Full colour, mid-length hair": "A$ 110",
+      "Full colour, long hair": "A$ 120",
+      "Regrowth tint": "A$ 95",
+      "Men's colour": "A$ 65",
+      "Toner": "from A$ 45"
+    },
+    "packageFromPrices": {
+      "Long Hair Colour Package": "from A$ 200",
+      "Mid-Length Colour Package": "from A$ 190",
+      "Short Hair Colour Package": "from A$ 185",
+      "1/4 Head Foils, Cut & Blow-dry": "from A$ 235",
+      "1/2 Head of Foils, Cut & Blow-dry": "from A$ 260",
+      "Full Head of Foils Package": "from A$ 285",
+      "Regrowth + Foils & cut/Blowdry for short/mid-length hair": "from A$ 245",
+      "Regrowth + Foils & cut/blowdry for Long Hair": "A$ 290"
+    }
+  }
 }
