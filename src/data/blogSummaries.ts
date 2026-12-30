@@ -56,6 +56,17 @@ export interface BlogSummary {
 
 export const blogSummaries: BlogSummary[] = [
   {
+    slug: "fine-flat-hair-sydney-humidity",
+    title: "Fine, Flat Hair in Sydney Humidity: How to Get Lift Without the Weight",
+    excerpt: "Jena from Hair Pinns in Bangor shares how to give fine, flat hair some lift in Sydney humidity, with a simple wash and styling routine.",
+    category: "Education",
+    date: "30 December 2026",
+    readTime: "4 min read",
+    image: "/blog-images/jena-working-1200.webp",
+    imageAlt: "Jena styling a section of a client's dark hair at Hair Pinns in Bangor",
+    author: "Jena Pinn",
+  },
+  {
     slug: "summer-hair-care-coloured-hair",
     title: "How to keep your freshly coloured hair looking good over summer",
     excerpt: "Keep your fresh colour looking good through Christmas parties, beach days and swimming pools with five simple summer hair care tips.",
