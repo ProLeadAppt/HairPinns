@@ -13,6 +13,7 @@ interface DirectoryService {
   serviceCount?: string;
   price: string;
   description?: string;
+  bookOnline?: boolean;
 }
 
 interface DirectoryCategory {
@@ -180,6 +181,11 @@ const ServiceDirectory = ({ categories, activeSection, totalServices, serviceSlu
                       </div>
                       <p className="whitespace-nowrap font-heading text-xl font-semibold tabular-nums text-[hsl(var(--hp-ink))] sm:text-right sm:text-2xl">{service.price}</p>
                     </div>
+                    {service.bookOnline === false && (
+                      <p className="mt-3 max-w-[62ch] text-sm leading-6 text-[hsl(var(--hp-ink)/0.76)]">
+                        These aren't bookable online. Text Jena on {BUSINESS_NAP.phone.display} to book.
+                      </p>
+                    )}
                     {(service.subtitle || service.description) && (
                       <details className="mt-3 border-t border-[hsl(var(--after-hours-plum)/0.14)] text-[hsl(var(--hp-ink))]">
                         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between py-2 text-xs font-semibold uppercase tracking-[0.08em]">
@@ -193,6 +199,26 @@ const ServiceDirectory = ({ categories, activeSection, totalServices, serviceSlu
                       </details>
                     )}
                     <div className="mt-3 flex flex-wrap gap-2">
+                      {service.bookOnline === false ? (
+                        <>
+                          <a
+                            href={BUSINESS_NAP.phone.tel}
+                            aria-label={`Call Jena on ${BUSINESS_NAP.phone.display} to book ${service.title}`}
+                            className="inline-flex min-h-11 items-center justify-between gap-4 bg-[hsl(var(--after-hours-plum))] px-3 py-2 text-sm font-semibold"
+                            style={{ color: "hsl(var(--after-hours-cream))" }}
+                          >
+                            Call Jena
+                          </a>
+                          <a
+                            href={BUSINESS_NAP.phone.sms}
+                            aria-label={`Text Jena on ${BUSINESS_NAP.phone.display} to book ${service.title}`}
+                            className="inline-flex min-h-11 items-center gap-2 border border-[hsl(var(--after-hours-plum)/0.28)] px-3 py-2 text-sm font-semibold"
+                            style={{ color: "hsl(var(--after-hours-plum))" }}
+                          >
+                            Text Jena
+                          </a>
+                        </>
+                      ) : (
                       <a
                         href={BOOK_URL}
                         target="_blank"
@@ -205,6 +231,7 @@ const ServiceDirectory = ({ categories, activeSection, totalServices, serviceSlu
                         Book now
                         <span aria-hidden="true">↗</span>
                       </a>
+                      )}
                       {serviceSlug && (
                         <Link
                           to={`/services/${category.id}/${serviceSlug}`}

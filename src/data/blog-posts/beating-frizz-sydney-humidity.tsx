@@ -35,7 +35,7 @@ const post = {
         },
         {
           heading: "The Salon Treatment That Changes Everything: Straight Up Smoothing",
-          content: "If humidity is making styling harder, ask Jena about Straight Up Smoothing. It simply grows out, with no harsh regrowth line. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types, and on curly hair it can tame the frizz and keep the curl. Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours. Read the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment) before you book."
+          content: "If humidity is making styling harder, ask Jena about Straight Up Smoothing. It simply grows out, with no harsh regrowth line. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types, and on curly hair it can tame the frizz and keep the curl. Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours 20 minutes. Read the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment) before you book."
         },
         {
           heading: "When to Book Smoothing for Best Results",

@@ -18,11 +18,11 @@ const post = {
         },
         {
           heading: "Price Ranges in Sydney (April 2026)",
-          content: "Budget salons: $150 to $250 for short hair, often using generic keratin formulas and shortcutting the wash, seal, and flat-iron steps. Results last 4 to 6 weeks. Mid-tier: $300 to $500, better products (Inoar, Cadiveu, QIQI), proper technique, 8 to 12 week results. Premium: $500 to $900 at boutique salons, using top-tier formulas with proper prep and aftercare. Results 3 to 4 months. At Hair Pinns, Straight Up is teens from A$289, mid length A$339 and long A$362. The visit is about 2 hours. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer."
+          content: "Budget salons: $150 to $250 for short hair, often using generic keratin formulas and shortcutting the wash, seal, and flat-iron steps. Results last 4 to 6 weeks. Mid-tier: $300 to $500, better products (Inoar, Cadiveu, QIQI), proper technique, 8 to 12 week results. Premium: $500 to $900 at boutique salons, using top-tier formulas with proper prep and aftercare. Results 3 to 4 months. At Hair Pinns, Straight Up is teens from A$289, mid length A$339 and long A$362. The visit is about 2 hours 20 minutes. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer."
         },
         {
           heading: "Straight Up Smoothing: What We Do at Hair Pinns",
-          content: "Straight Up Smoothing is the smoothing service at Hair Pinns. Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. On curly hair it can tame the frizz and keep the curl. See the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment)."
+          content: "Straight Up Smoothing is the smoothing service at Hair Pinns. Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours 20 minutes. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. On curly hair it can tame the frizz and keep the curl. See the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment)."
         },
         {
           heading: "QIQI Vega and Nanoplasty: What's the Difference?",
@@ -51,7 +51,7 @@ const post = {
       },
       quickAnswer: {
         question: "How much does keratin smoothing cost in Sydney?",
-        answer: "At Hair Pinns, Straight Up is teens from A$289, mid length A$339 and long A$362. The visit is about 2 hours. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. Other salons publish different prices."
+        answer: "At Hair Pinns, Straight Up is teens from A$289, mid length A$339 and long A$362. The visit is about 2 hours 20 minutes. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. Other salons publish different prices."
       },
       keyTakeaways: [
         "Sydney pricing: $150 (budget) to $900+ (premium), mid-range is the sweet spot",

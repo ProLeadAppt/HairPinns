@@ -2,9 +2,9 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 
 const post = {
     slug: "infrared-sauna-for-hair-scalp-health",
-    title: "Scalp care is done in the chair, not a sauna",
+    title: "Scalp care is done in the chair",
     seoTitle: "Scalp Care in the Chair | Hair Pinns",
-    excerpt: "Hair Pinns does not use a sauna for scalp or hair care. Build-up, itch, and dryness are handled in the chair with Jena.",
+    excerpt: "Build-up, itch, and dryness are handled in the chair with Jena.",
     category: "Salon",
     date: "April 20, 2025",
     readTime: "2 min read",
@@ -12,21 +12,21 @@ const post = {
     imageAlt: "The Hair Pinns salon in Bangor, with chairs, basins and the product wall",
     author: "Jena Pinn",
     content: {
-      introduction: "Hair Pinns does not offer a sauna, and Jena does not claim that infrared heat strengthens hair, clears toxins, or stops shedding.",
+      introduction: "Jena does not claim that infrared heat strengthens hair, clears toxins, or stops shedding.",
       sections: [
         {
           heading: "What actually helps a scalp",
           content: "If your scalp is itchy, flaky, or heavy with product, book a scalp detox or a gentle wash and blow-dry. Jena looks at the scalp in the chair and chooses the cleanse from there."
         },
         {
-          heading: "No heat-room add-on",
-          content: "A mask or treatment stays a hair service. It is not paired with a sauna, and Hair Pinns does not sell sauna passes."
+          heading: "Scalp treatments",
+          content: "A mask or treatment stays a hair service."
         }
       ],
       faqSection: [
         {
           question: "Does Hair Pinns treat the scalp with a sauna?",
-          answer: "No. Scalp care is done in the chair.",
+          answer: "Scalp care is done in the chair.",
         },
         {
           question: "Will a sauna make my hair grow faster?",

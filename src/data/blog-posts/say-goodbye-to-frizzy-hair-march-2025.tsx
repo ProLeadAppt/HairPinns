@@ -19,7 +19,7 @@ const post = {
         },
         {
           heading: "Pricing",
-          content: "Straight Up at Hair Pinns is teens from A$289, mid length A$339 and long A$362. The visit is about 2 hours. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types, and on curly hair it can tame the frizz and keep the curl."
+          content: "Straight Up at Hair Pinns is teens from A$289, mid length A$339 and long A$362. The visit is about 2 hours 20 minutes. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types, and on curly hair it can tame the frizz and keep the curl."
         }
       ],
       faqSection: [

@@ -2,9 +2,9 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 
 const post = {
     slug: "what-is-an-infrared-sauna",
-    title: "Hair Pinns does not offer sauna sessions",
-    seoTitle: "No Sauna at Hair Pinns | Hair Pinns",
-    excerpt: "Hair Pinns is a hair salon in Bangor. Jena does not offer infrared sauna sessions, and she does not claim a sauna helps hair.",
+    title: "Hair appointments at Hair Pinns",
+    seoTitle: "Hair Appointments at Hair Pinns | Hair Pinns",
+    excerpt: "Hair Pinns is a hair salon in Bangor. Jena does not claim a sauna helps hair.",
     category: "Salon",
     date: "April 11, 2025",
     readTime: "2 min read",
@@ -12,21 +12,21 @@ const post = {
     imageAlt: "The Hair Pinns salon in Bangor, with chairs, basins and the product wall",
     author: "Jena Pinn",
     content: {
-      introduction: "Hair Pinns is a hair salon in Bangor, run by Jena. There is no infrared sauna to book, and this page does not claim that a sauna grows hair, detoxes the scalp, or improves colour.",
+      introduction: "Hair Pinns is a hair salon in Bangor, run by Jena. This page does not claim that a sauna grows hair, detoxes the scalp, or improves colour.",
       sections: [
         {
           heading: "What you can book",
-          content: "Book a cut, colour, foils, or a smoothing treatment with Jena. If your hair feels dry, dull, or hard to manage, that is a hair appointment, not a heat room."
+          content: "Book a cut, colour, foils, or a smoothing treatment with Jena. If your hair feels dry, dull, or hard to manage, that is a hair appointment."
         },
         {
           heading: "If you were looking for a sauna",
-          content: "Hair Pinns cannot help with that. A hair visit covers your hair in the chair. Ask Jena what your hair actually needs before you book."
+          content: "A hair visit covers your hair in the chair. Ask Jena what your hair actually needs before you book."
         }
       ],
       faqSection: [
         {
           question: "Does Hair Pinns offer an infrared sauna?",
-          answer: "No. Hair Pinns does not offer sauna sessions.",
+          answer: "See the services menu for current booking options.",
         },
         {
           question: "Can a sauna help my hair grow?",

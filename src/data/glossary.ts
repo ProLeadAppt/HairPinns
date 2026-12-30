@@ -41,7 +41,7 @@ export const glossary: GlossaryTerm[] = [
     id: "straight-up-smoothing",
     term: "Straight Up Smoothing",
     definition:
-      "Straight Up with QIQI simply grows out naturally. Most clients have it redone every 6 to 9 months, and some go longer. The visit takes about 2 hours, it works on all hair types including curly hair, where it can tame the frizz and keep the curl, and it is suitable for all ages, including kids.",
+      "Straight Up with QIQI simply grows out naturally. Most clients have it redone every 6 to 9 months, and some go longer. The visit takes about 2 hours 20 minutes, it works on all hair types including curly hair, where it can tame the frizz and keep the curl, and it is suitable for all ages, including kids.",
     link: { label: "Straight Up Smoothing service", href: "/services/smoothing/mid-length-straight-up-smoothing" },
     category: "treatments",
   },
