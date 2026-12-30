@@ -49,7 +49,7 @@ const post = {
         ],
         bullets: [
           "Between washes, try [Juuce Dry Shampoo Volumiser](/products/juuce-dry-shampoo-volumiser/), a spray that absorbs excess oil while adding lift and texture.",
-          "Happy with how your hair looks as it is? Leave these off. There's more on amounts and placement in my post on [how to apply hair finishing products](/blog/how-to-apply-hair-finishing-products/).",
+          "Happy with how your hair looks as it is? Leave the volume sprays off. There's more on amounts and placement in my post on [how to apply hair finishing products](/blog/how-to-apply-hair-finishing-products/).",
         ],
       },
       {

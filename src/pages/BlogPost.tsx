@@ -189,15 +189,15 @@ export const BlogPostTemplate = ({ post }: { post: any }) => {
                   <div className="mt-3"><SectionBody text={item.content} /></div>
                 </div>
               ))}
-              {section.bullets?.length > 0 ? (
-                <ul className="my-5 list-disc space-y-2 pl-6 text-[1.125rem] leading-[1.7]">
-                  {section.bullets.map((item: string) => <li key={item}>{renderInlineLinks(item)}</li>)}
-                </ul>
-              ) : null}
               {section.steps?.length > 0 ? (
                 <ol className="my-5 list-decimal space-y-2 pl-6 text-[1.125rem] leading-[1.7]">
                   {section.steps.map((item: string) => <li key={item}>{renderInlineLinks(item)}</li>)}
                 </ol>
+              ) : null}
+              {section.bullets?.length > 0 ? (
+                <ul className="my-5 list-disc space-y-2 pl-6 text-[1.125rem] leading-[1.7]">
+                  {section.bullets.map((item: string) => <li key={item}>{renderInlineLinks(item)}</li>)}
+                </ul>
               ) : null}
               {section.figure ? <ArticleFigure figure={section.figure} /> : null}
               {section.callout ? (
