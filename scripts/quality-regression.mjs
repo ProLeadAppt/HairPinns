@@ -518,14 +518,15 @@ assert.match(servicesSource, /generateOrganizationSchema[\s\S]*generateEnhancedL
 assert.doesNotMatch(servicesSource, /GoogleReviewBadge|TrustStrip|ReviewStrip|StickyBooking/, 'Services directory must not restore stacked proof strips or overlapping booking controls');
 assert.match(serviceDirectorySource, /data-services-page=""[\s\S]*data-services-hero=""[\s\S]*data-services-nav=""[\s\S]*data-services-directory=""[\s\S]*data-services-close=""/, 'Services directory needs stable journey markers');
 assert.match(serviceDirectorySource, /categories\.map\([\s\S]*category\.services\.map\([\s\S]*aria-label=\{`Book now, \$\{service\.title\} on Fresha`\}/, 'Bookable services must retain a tracked Fresha action with visible text in its accessible name');
-assert.match(serviceDirectorySource, /service\.bookOnline === false[\s\S]*BUSINESS_NAP\.phone\.tel[\s\S]*BUSINESS_NAP\.phone\.sms/, 'Standalone colour services must offer call and text booking instead of Fresha');
+assert.match(serviceDirectorySource, /service\.bookUrl \|\| BOOK_URL/, 'Standalone colour and foil services must book through their Fresha offer links');
+assert.doesNotMatch(servicesSource, /bookOnline: false|aren't bookable online/, 'Standalone colour services must no longer be marked as offline bookings');
 assert.doesNotMatch(serviceDirectorySource, /after-hours-plum\)\/0\.(?:46|58|6)\)|opacity-60/, 'Small service-directory labels must retain AA contrast');
 assert.match(serviceDirectorySource, /serviceSlugMap\[service\.title\][\s\S]*to=\{`\/services\/\$\{category\.id\}\/\$\{serviceSlug\}`\}/, 'Mapped services must preserve their detail routes');
 assert.match(serviceDirectorySource, /<details[\s\S]*Service details[\s\S]*service\.description/, 'Optional service copy must remain available through native disclosure');
 assert.match(serviceDirectorySource, /BUSINESS_NAP\.phone\.tel[\s\S]*BUSINESS_NAP\.address\.full[\s\S]*to="\/areas"/, 'Services close must use canonical phone, address, and area routes');
 assert.doesNotMatch(serviceDirectorySource, /`tel:\$\{BUSINESS_NAP\.phone\.tel\}`/, 'Services close must not duplicate the tel protocol');
 assert.match(serviceDirectorySource, /min-h-11[\s\S]*Book now[\s\S]*min-h-11[\s\S]*Service guide/, 'Service actions must retain 44px targets');
-assert.match(serviceDirectorySource, /Call Jena[\s\S]*min-h-11[\s\S]*Text Jena/, 'Call and text actions must retain 44px targets');
+assert.match(servicesSource, /offerItemId=s:3101079[\s\S]*offerItemId=s:3599794/, 'Foil and colour Fresha offer links must stay on the services menu');
 assert.match(floatingActionsSource, /\[data-about-page\], \[data-services-page\], \[data-service-detail\]/, 'Scroll-to-top control must not cover editorial About, Services, or service-detail journeys');
 assert.equal((serviceDetailDataSource.match(/metaDescription:\s*"/g) || []).length, 15, 'Service-detail data must preserve all 15 dedicated service routes');
 assert.equal((serviceDetailDataSource.match(/\n\s+services: \[/g) || []).length, 5, 'Service-detail data must preserve all five routed categories');
