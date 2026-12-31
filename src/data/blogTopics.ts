@@ -85,6 +85,7 @@ export const blogTopics: BlogTopic[] = [
     imageAlt: "Juuce bottles on the Hair Pinns shelf",
     keywords: ["shampoo","conditioner","wash","juuce","routine"],
     slugs: [
+        "fine-flat-hair-sydney-humidity",
         "how-often-should-you-wash-your-hair",
         "how-often-should-you-replace-your-shampoo",
         "sulfate-free-shampoo-australia",
