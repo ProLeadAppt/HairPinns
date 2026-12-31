@@ -509,7 +509,7 @@ assert.match(aboutSource, /fallbackSrc: salonInteriorWebp[\s\S]*fallbackSrc: bob
 assert.match(floatingActionsSource, /\[data-about-page\]/, 'Scroll-to-top control must not cover the About founder journey');
 const servicesDataBlock = servicesSource.slice(servicesSource.indexOf('const serviceCategories'), servicesSource.indexOf('// Scroll spy'));
 assert.equal((servicesDataBlock.match(/\n\s+id: "/g) || []).length, 13, 'Services directory must keep the Fresha sections, including Infrared Sauna, plus services that remain from the previous list.');
-assert.equal((servicesDataBlock.match(/\n\s+price: /g) || []).length, 83, 'Services directory must keep the Fresha menu, including Infrared Sauna and services that remain from the previous list.');
+assert.equal((servicesDataBlock.match(/\n\s+price: /g) || []).length, 82, 'Services directory must keep the Fresha menu, including Infrared Sauna and services that remain from the previous list.');
 assert.match(servicesSource, /Infrared Sauna/, 'Services directory must publish the Fresha Infrared Sauna listing');
 const serviceMapBlock = servicesSource.slice(servicesSource.indexOf('const serviceSlugMap'), servicesSource.indexOf('export const serviceCategories'));
 assert.equal((serviceMapBlock.match(/: "/g) || []).length, 15, 'Services directory must preserve all 15 detail-page mappings');

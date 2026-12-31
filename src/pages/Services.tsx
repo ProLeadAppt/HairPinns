@@ -397,12 +397,6 @@ export const serviceCategories: ServiceCategory[] = [
       title: "Hair & Scalp Treatments",
       services: [
         {
-          title: "Hot Towel Express Treatment Add On",
-          duration: "10min",
-          description: "Add a hot towel treatment to any service to relax, unwind and get the best results from a hair mask.",
-          price: "A$ 15"
-        },
-        {
           title: "Malibu C Scalp Detox",
           duration: "1 hour",
           description: "Refresh your scalp with a gentle treatment designed to remove everyday buildup and impurities. Enjoy a soothing experience that leaves your hair feeling cleaner and your scalp revitalised. Perfect for anyone seeking a clean, balanced foundation for healthier hair.\nWe use a scope camera to check your scalp for impurities and build up then after the specialized cleanse and blowdry, we re-scope to show you the amazing results afterwards",

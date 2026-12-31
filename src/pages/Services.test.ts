@@ -79,7 +79,6 @@ describe("Salon service menu", () => {
     ["Wedding Hairstyles", "from A$ 120"],
     ["Superior Conditioning Treatment", "A$ 34"],
     ["Malibu C Scalp Detox", "A$ 79"],
-    ["Hot Towel Express Treatment Add On", "A$ 15"],
     ["Iron Straight Add On", "A$ 20"],
     ["Step 2- Rinse, dry/straighten", "A$ 419"],
     ["Short Hair", "A$ 50"],
@@ -131,7 +130,6 @@ describe("Salon service menu", () => {
       "Men's colour",
       "Toner",
       "Long hair package, regrowth tint",
-      "Hot Towel Express Treatment Add On",
       "Primary Formal Hairstyle",
       "High School Formal Hairstyle",
       "Superior Conditioning Treatment",
@@ -161,8 +159,8 @@ describe("approved service menu clarifications", () => {
     expect(detail?.description).toContain(lengthNote);
     expect(detail?.whatsIncluded).not.toContain("Toner application if needed");
   });
-  it("uses the approved express treatment name without changing its price", () => {
-    expect(directoryPrices.get("Hot Towel Express Treatment Add On")).toBe("A$ 15");
+  it("does not list the Hot Towel Express add-on on the service menu", () => {
+    expect(directoryPrices.has("Hot Towel Express Treatment Add On")).toBe(false);
     expect(directoryPrices.has("Hot Towel Treatment Add On")).toBe(false);
   });
   it("shows five minutes for the iron-straight add-on at the Fresha price", () => {
