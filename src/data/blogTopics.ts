@@ -154,6 +154,7 @@ export const blogTopics: BlogTopic[] = [
     title: "Gifts and product picks",
     description: "Christmas gifts, brushes and what to buy.",
     blurb: "Gifts, brushes and the products Jena actually sends people home with.",
+    metaDescription: "Gifts, brushes and the products Jena actually sends people home with. Hair gift guides and product picks written by Jena at Hair Pinns in Bangor.",
     serviceHub: {"label":"Gift sets","href":"/collections/haircare-bundles-gift-sets"},
     image: giftsImage,
     imageAlt: "Wet brushes from the Hair Pinns shelf",

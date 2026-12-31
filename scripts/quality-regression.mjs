@@ -470,6 +470,7 @@ assert.match(productDetailSource, /Shipping details/, 'Product detail must keep 
 assert.match(productDetailSource, /Standard<\/dt><dd>\$9\.95 · See destination estimates/, 'Product detail must use the published standard rate and regional policy estimates');
 assert.match(productDetailSource, /JenaExplainsVideo/, 'Product detail must reserve a hidden-when-empty Jena video slot');
 assert.match(productDetailSource, /Pairs well with|ProductRecommendations/, 'Product detail must keep a pairs-well-with recommendation strip');
+assert.match(productDetailSource, /prerenderReady=\{recommendationsReady\}/, 'Product detail prerender must wait for pairs-well-with links');
 assert.match(productDetailSource, /Express<\/dt><dd>\$14\.95 · Timing varies by destination/, 'Product detail must use the published express rate without a nationwide timing promise');
 assert.match(productDetailSource, /FREE_SHIPPING_THRESHOLD_DISPLAY/, 'Product detail must use the canonical free-shipping threshold');
 assert.match(productDetailSource, /visibleOptionNames[\s\S]*?Default Title/, 'Product detail must hide Shopify default-only option chrome');

@@ -23,4 +23,9 @@ describe("catalogue brand attribution", () => {
     ] } })).toBe("juuce");
     expect(recommendationCollection({ collections: { edges: [{ node: { handle: "sale" } }] } })).toBeUndefined();
   });
+  it("falls back to the brand range when catalogue collections are missing", () => {
+    expect(recommendationCollection({ title: "Wet Brush Original Detangler", vendor: "Wet Brush" })).toBe("wet-brush-detanglers");
+    expect(recommendationCollection({ handle: "hair-pinns-gift-card", title: "Hair Pinns Gift Card", vendor: "Hair Pinns" })).toBe("hair-pinns-accessories");
+    expect(recommendationCollection({ handle: "hydrate-bundle", title: "Hydrate Bundle", vendor: "Hair Pinns" })).toBe("haircare-bundles-gift-sets");
+  });
 });

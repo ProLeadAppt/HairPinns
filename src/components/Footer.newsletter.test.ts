@@ -20,4 +20,8 @@ describe("footer newsletter subscription", () => {
     expect(source).toContain('pathname.startsWith("/emails/")');
     expect(source).toContain("hideFooterNewsletter ? null");
   });
+
+  it("links past emails from the shop and learn footer list", () => {
+    expect(source).toContain('["Past emails", "/emails/"]');
+  });
 });

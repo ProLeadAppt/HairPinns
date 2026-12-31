@@ -33,8 +33,8 @@ const post = {
         title: "Shop Juuce Hydration Products",
         products: [
           {
-            name: "Hydration Bundle",
-            link: "/collections/juuce-botanicals",
+            name: "Hydrate Bundle",
+            link: "/products/hydrate-bundle/",
             description: "Complete moisture system"
           },
           {
@@ -69,7 +69,7 @@ const post = {
     },
     cta: {
       type: "product",
-      productPath: "https://hairpinns.com/collections/juuce-botanicals",
+      productPath: "/products/hydrate-bundle/",
       customText: "Shop the Hydration Bundle"
     }
   } as const;

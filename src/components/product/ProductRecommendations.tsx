@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { searchProducts, getCollectionByHandle } from "@/lib/shopify";
+import { searchProducts, getCollectionByHandle, getProductByHandle } from "@/lib/shopify";
 import { shopifyImage, shopifyImageWebp } from "@/lib/shopifyImage";
 import { formatPrice } from "@/lib/utils";
+import { extraCollectionProductHandles, selectPairsWellProducts } from "@/lib/productLinkPriority";
 
 interface ProductRecommendationsProps {
   currentProductId?: string;
+  currentProductHandle?: string;
   currentCollectionHandle?: string;
+  onReady?: () => void;
   pairsWith?: Array<{
     title: string;
     price: number;
@@ -18,7 +21,9 @@ type RecommendationContext = "collection" | "catalogue" | "curated";
 
 const ProductRecommendations = ({
   currentProductId,
+  currentProductHandle,
   currentCollectionHandle,
+  onReady,
   pairsWith,
 }: ProductRecommendationsProps) => {
   const [recommendations, setRecommendations] = useState<any[]>([]);
@@ -48,10 +53,18 @@ const ProductRecommendations = ({
         } else if (currentCollectionHandle) {
           const collection = await getCollectionByHandle(currentCollectionHandle);
           if (collection?.products?.edges) {
-            products = collection.products.edges
-              .map((edge: any) => edge.node)
+            const collectionProducts = collection.products.edges.map((edge: any) => edge.node);
+            const presentHandles = new Set(collectionProducts.map((product: any) => product.handle));
+            const extraHandles = extraCollectionProductHandles(currentCollectionHandle).filter((handle) => !presentHandles.has(handle));
+            const extraProducts = extraHandles.length > 0
+              ? (await Promise.all(extraHandles.map((handle) => getProductByHandle(handle)))).filter(Boolean)
+              : [];
+            products = selectPairsWellProducts(
+              [...collectionProducts, ...extraProducts],
+              currentProductHandle,
+              currentCollectionHandle,
+            )
               .filter((product: any) => product.id !== currentProductId && product.availableForSale && product.handle)
-              .slice(0, 3)
               .map((product: any) => {
                 const firstImage = product.images?.edges?.[0]?.node;
                 const price = parseFloat(product.priceRange?.minVariantPrice?.amount || "0");
@@ -106,7 +119,10 @@ const ProductRecommendations = ({
       } catch (error) {
         console.error("Failed to fetch recommendations:", error);
       } finally {
-        if (isMounted) setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+          onReady?.();
+        }
       }
     };
 
@@ -114,7 +130,7 @@ const ProductRecommendations = ({
     return () => {
       isMounted = false;
     };
-  }, [currentProductId, currentCollectionHandle, pairsWith]);
+  }, [currentProductId, currentProductHandle, currentCollectionHandle, pairsWith, onReady]);
 
   if (loading || recommendations.length === 0) return null;
 

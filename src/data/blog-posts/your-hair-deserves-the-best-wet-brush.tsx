@@ -34,6 +34,11 @@ const post = {
             description: "Gentle detangling for all ages"
           },
           {
+            name: "Wet Brush Mini Detangler",
+            link: "/products/wet-brush-mini-detangler/",
+            description: "Compact Wet Brush for bags and travel"
+          },
+          {
             name: "Browse Accessories",
             link: "/collections/hair-pinns-accessories",
             description: "Hair care essentials"

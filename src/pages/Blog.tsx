@@ -78,7 +78,7 @@ const Blog = () => {
   return (
     <div className="min-h-screen bg-[hsl(var(--after-hours-paper))] text-[hsl(var(--hp-ink))]">
       <SEOHead
-        title="Advice from Jena | Hair Pinns Bangor"
+        title="Hair Advice from Jena on Smoothing and Colour | Hair Pinns"
         description="Straight answers from the Bangor salon chair. Find Straight Up smoothing, colour care, gifts and everyday routines."
         canonical={canonical}
         ogType="website"

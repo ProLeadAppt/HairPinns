@@ -18,7 +18,7 @@ const TITLES: Record<string, string> = {
   repair: "Repair and heat protection guides | Hair Pinns",
   seasons: "Summer and winter hair guides | Hair Pinns",
   "kids-events": "Kids, formals and event hair | Hair Pinns",
-  "gifts-products": "Hair gift guides | Hair Pinns Bangor",
+  "gifts-products": "Hair Gift Guides and Product Picks from Jena | Hair Pinns",
   salon: "Bangor salon guides | Hair Pinns",
 };
 

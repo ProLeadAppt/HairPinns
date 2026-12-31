@@ -15,6 +15,7 @@ const shopLinks = [
   ["Shop products", "/collections"],
   ["Advice", "/blog"],
   ["Email updates", "/updates"],
+  ["Past emails", "/emails/"],
   ["Shipping", "/policies/shipping"],
   ["Returns", "/policies/returns"],
   ["FAQ", "/faq"],
