@@ -77,8 +77,9 @@ describe("Salon service menu", () => {
     ["Upstyle mid-length", "A$ 99"],
     ["Upstyle LONG", "A$ 110"],
     ["Wedding Hairstyles", "from A$ 120"],
-    ["Superior Conditioning Treatment", "A$ 34"],
-    ["Malibu C Scalp Detox", "A$ 79"],
+    ["Superior Conditioning Treatment", "A$ 40"],
+    ["Malibu C Scalp Detox", "A$ 80"],
+    ["Rinse-out Colour", "Free"],
     ["Iron Straight Add On", "A$ 20"],
     ["Step 2- Rinse, dry/straighten", "A$ 419"],
     ["Short Hair", "A$ 50"],
@@ -98,11 +99,11 @@ describe("Salon service menu", () => {
     }
   });
 
-  it("keeps January colour prices from Jena's list", () => {
-    for (const title of [
-      "Quarter head foils",
-      "Half head foils",
-      "Full head foils",
+  it("books the 11 standalone colour and foil services on Fresha", () => {
+    const foilUrl = "https://www.fresha.com/a/hair-pinns-bangor-studio-bangor-60-goorgool-road-eb7ff3lb/booking?offerItemId=s:3101079";
+    const colourUrl = "https://www.fresha.com/a/hair-pinns-bangor-studio-bangor-60-goorgool-road-eb7ff3lb/booking?offerItemId=s:3599794";
+    const foilTitles = ["Quarter head foils", "Half head foils", "Full head foils"];
+    const colourTitles = [
       "Regrowth colour + up to 20 foils, short hair",
       "Regrowth colour + up to 20 foils, mid-length or long hair",
       "Full colour, short hair",
@@ -111,11 +112,23 @@ describe("Salon service menu", () => {
       "Regrowth tint",
       "Men's colour",
       "Toner",
-    ]) {
+    ];
+    for (const title of foilTitles) {
       const service = serviceCategories.flatMap(category => category.services).find(item => item.title === title);
-      expect(service?.bookOnline, title).toBe(false);
-      expect(service?.description, title).toContain("These aren't bookable online. Text Jena to book.");
+      expect(service?.bookUrl, title).toBe(foilUrl);
+      expect(service?.description ?? "", title).not.toContain("bookable online");
     }
+    for (const title of colourTitles) {
+      const service = serviceCategories.flatMap(category => category.services).find(item => item.title === title);
+      expect(service?.bookUrl, title).toBe(colourUrl);
+      expect(service?.description ?? "", title).not.toContain("bookable online");
+    }
+  });
+
+  it("lists the free Rinse-out Colour add-on", () => {
+    const service = serviceCategories.flatMap(category => category.services).find(item => item.title === "Rinse-out Colour");
+    expect(service?.price).toBe("Free");
+    expect(service?.duration).toBe("10min");
   });
 
   it("keeps services that are still on the site but not on the Fresha menu", () => {

@@ -16,7 +16,7 @@ interface Service {
   serviceCount?: string;
   price: string;
   description?: string;
-  bookOnline?: boolean;
+  bookUrl?: string;
 }
 
 interface ServiceCategory {
@@ -43,10 +43,11 @@ const serviceSlugMap: Record<string, string> = {
   "High School Formal Hairstyle": "high-school-formal-hairstyle",
 };
 
-// Fresha is the source for bookable services, except colour prices.
-// Jena's January price list is the source for standalone colour services and per-length colour packages.
+// Fresha is the source for bookable services.
+// Package from-prices and per-length colour package lists stay on Jena's January list.
 const colourLengthNote = "Prices vary with hair length. Jena will confirm your final price.";
-const offlineColourNote = "These aren't bookable online. Text Jena to book.";
+const FRESHA_FOILS_BOOK_URL = "https://www.fresha.com/a/hair-pinns-bangor-studio-bangor-60-goorgool-road-eb7ff3lb/booking?offerItemId=s:3101079";
+const FRESHA_COLOURS_BOOK_URL = "https://www.fresha.com/a/hair-pinns-bangor-studio-bangor-60-goorgool-road-eb7ff3lb/booking?offerItemId=s:3599794";
 export const serviceCategories: ServiceCategory[] = [
     {
       id: "infrared-sauna",
@@ -104,33 +105,33 @@ export const serviceCategories: ServiceCategory[] = [
       services: [
         {
           title: "Quarter head foils",
-          description: `Foils only. Short hair colour packages that include a cut and blow-dry are listed under Colouring Packages. ${offlineColourNote}`,
+          description: "Foils only. Short hair colour packages that include a cut and blow-dry are listed under Colouring Packages.",
           price: "A$ 145",
-          bookOnline: false
+          bookUrl: FRESHA_FOILS_BOOK_URL
         },
         {
           title: "Half head foils",
-          description: `Foils only. Package prices that include a cut and blow-dry are listed under Colouring Packages. ${offlineColourNote}`,
+          description: "Foils only. Package prices that include a cut and blow-dry are listed under Colouring Packages.",
           price: "A$ 170",
-          bookOnline: false
+          bookUrl: FRESHA_FOILS_BOOK_URL
         },
         {
           title: "Full head foils",
-          description: `Foils only. Package prices that include a cut and blow-dry are listed under Colouring Packages. ${offlineColourNote}`,
+          description: "Foils only. Package prices that include a cut and blow-dry are listed under Colouring Packages.",
           price: "A$ 195",
-          bookOnline: false
+          bookUrl: FRESHA_FOILS_BOOK_URL
         },
         {
           title: "Regrowth colour + up to 20 foils, short hair",
-          description: `Regrowth colour with up to 20 foils for short hair. ${offlineColourNote}`,
+          description: "Regrowth colour with up to 20 foils for short hair.",
           price: "A$ 155",
-          bookOnline: false
+          bookUrl: FRESHA_COLOURS_BOOK_URL
         },
         {
           title: "Regrowth colour + up to 20 foils, mid-length or long hair",
-          description: `Regrowth colour with up to 20 foils for mid-length or long hair. ${offlineColourNote}`,
+          description: "Regrowth colour with up to 20 foils for mid-length or long hair.",
           price: "A$ 185",
-          bookOnline: false
+          bookUrl: FRESHA_COLOURS_BOOK_URL
         },
         {
           title: "Regrowth + Foils & cut/Blowdry for short/mid-length hair",
@@ -196,39 +197,41 @@ export const serviceCategories: ServiceCategory[] = [
         },
         {
           title: "Full colour, short hair",
-          description: `Full colour only. Toner is extra from A$45. ${offlineColourNote}`,
+          description: "Full colour only. Toner is extra from A$45.",
           price: "A$ 100",
-          bookOnline: false
+          bookUrl: FRESHA_COLOURS_BOOK_URL
         },
         {
           title: "Full colour, mid-length hair",
-          description: `Full colour only. Toner is extra from A$45. ${offlineColourNote}`,
+          description: "Full colour only. Toner is extra from A$45.",
           price: "A$ 110",
-          bookOnline: false
+          bookUrl: FRESHA_COLOURS_BOOK_URL
         },
         {
           title: "Full colour, long hair",
-          description: `Full colour only. Toner is extra from A$45. ${offlineColourNote}`,
+          description: "Full colour only. Toner is extra from A$45.",
           price: "A$ 120",
-          bookOnline: false
+          bookUrl: FRESHA_COLOURS_BOOK_URL
         },
         {
           title: "Regrowth tint",
-          description: offlineColourNote,
           price: "A$ 95",
-          bookOnline: false
+          bookUrl: FRESHA_COLOURS_BOOK_URL
         },
         {
           title: "Men's colour",
-          description: offlineColourNote,
           price: "A$ 65",
-          bookOnline: false
+          bookUrl: FRESHA_COLOURS_BOOK_URL
         },
         {
           title: "Toner",
-          description: offlineColourNote,
           price: "from A$ 45",
-          bookOnline: false
+          bookUrl: FRESHA_COLOURS_BOOK_URL
+        },
+        {
+          title: "Rinse-out Colour",
+          duration: "10min",
+          price: "Free"
         },
         {
           title: "Long hair package, regrowth tint",
@@ -400,7 +403,7 @@ export const serviceCategories: ServiceCategory[] = [
           title: "Malibu C Scalp Detox",
           duration: "1 hour",
           description: "Refresh your scalp with a gentle treatment designed to remove everyday buildup and impurities. Enjoy a soothing experience that leaves your hair feeling cleaner and your scalp revitalised. Perfect for anyone seeking a clean, balanced foundation for healthier hair.\nWe use a scope camera to check your scalp for impurities and build up then after the specialized cleanse and blowdry, we re-scope to show you the amazing results afterwards",
-          price: "A$ 79"
+          price: "A$ 80"
         },
       ]
     },
@@ -535,7 +538,7 @@ export const serviceCategories: ServiceCategory[] = [
           title: "Superior Conditioning Treatment",
           duration: "20min",
           description: "Enjoy a deep scalp cleanse & a superior conditioning masque under heat for deep hydration and long-lasting shine and smoothness.\nCan be added to any hair treatment",
-          price: "A$ 34"
+          price: "A$ 40"
         }
       ]
     },
@@ -630,7 +633,7 @@ const Services = () => {
           name: svc.title,
           url: detailSlug ? `/services/${category.id}/${detailSlug}` : `/services#${category.id}`,
           description: svc.description,
-          price: svc.price?.replace(/[^\d.]/g, "") || undefined,
+          price: svc.price === "Free" ? "0" : svc.price?.replace(/[^\d.]/g, "") || undefined,
         };
       })
     )
