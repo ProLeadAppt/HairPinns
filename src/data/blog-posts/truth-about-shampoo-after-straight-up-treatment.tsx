@@ -41,7 +41,7 @@ const post = {
         },
         {
           heading: "Not Sure What's Safe? Just Ask Me!",
-          content: "If you're unsure whether a shampoo is 'Straight Up Treatment' safe, send me a photo of the ingredients or bring it to your next appointment. I'm more than happy to check. It's not about pushing products, it's about making sure you get the full value out of what you've already invested in.\n\nLet's keep your hair smooth, shiny, and manageable for as long as possible. You deserve it.\n\nHave a Happy Hair Day\n\nJena at Hair Pinns 💜"
+          content: "If you're unsure whether a shampoo is 'Straight Up Treatment' safe, send me a photo of the ingredients or bring it to your next appointment. I'm more than happy to check. It's not about pushing products, it's about making sure you get the full value out of what you've already invested in.\n\nYou can also check my [sulphate free shampoo and conditioner guide](/blog/sulfate-free-shampoo-australia/), then show me the exact product label to confirm it suits your smoothing treatment.\n\nLet's keep your hair smooth, shiny, and manageable for as long as possible. You deserve it.\n\nHave a Happy Hair Day\n\nJena at Hair Pinns 💜"
         }
       ],
       productModule: {

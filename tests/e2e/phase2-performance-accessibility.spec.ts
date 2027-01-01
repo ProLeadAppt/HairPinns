@@ -612,11 +612,11 @@ test('journal search finds advice by topic and recovers from no results', async 
 
 test('refreshed sulfate-free guide uses current verified product evidence', async ({ page }) => {
   await page.goto('/blog/sulfate-free-shampoo-australia', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading', { level: 1, name: /What ‘Sulphate Free’ Really Means/ })).toBeVisible();
-  await expect(page.getByText(/current Hair Pinns option Jena has checked/)).toBeVisible();
-  await expect(page.getByRole('link', { name: /Aromaganic P’Mint Hair Scalp Renewal Shampoo/ })).toHaveAttribute(
+  await expect(page.getByRole('heading', { level: 1, name: 'Sulphate Free Shampoo in Australia: How to Choose' })).toBeVisible();
+  await expect(page.getByText(/Hair Pinns has sulphate free shampoos from Juuce, Pure and Aromaganic/)).toBeVisible();
+  await expect(page.getByRole('link', { name: /Aromaganic Curly Curl Hair Shampoo/ })).toHaveAttribute(
     'href',
-    '/products/aromaganic-pmint-hair-scalp-renewal-shampoo',
+    '/products/aromaganic-curly-curl-hair-curly-hair-shampoo/',
   );
   await expect(page.locator('main article').first()).not.toContainText(/QIQI Shampoo|most-sold|\$\d+(?:\.\d{2})?/);
 

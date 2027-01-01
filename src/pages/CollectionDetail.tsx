@@ -592,6 +592,49 @@ const CollectionDetail = () => {
           </div>
         </section>}
 
+        {handle === "shampoo-conditioners" && (
+          <section className="border-t border-[hsl(var(--after-hours-plum)/0.18)] bg-[hsl(var(--after-hours-paper))] py-10 md:py-14">
+            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+              <h2 className="font-heading text-3xl leading-tight text-[hsl(var(--hp-ink))]">Not sure which shampoo to choose?</h2>
+              <p className="mt-4 text-base leading-7 text-[hsl(var(--hp-ink)/0.78)]">
+                This collection includes different kinds of shampoo and conditioner. If you're looking for one without sulphates, use my{" "}
+                <Link to="/blog/sulfate-free-shampoo-australia/" className="underline">sulphate free shampoo guide</Link>
+                {" "}to compare options for coloured, blonde, dry, curly or fine hair.
+              </p>
+            </div>
+          </section>
+        )}
+        {handle === "colour-treated-hair" && (
+          <section className="border-t border-[hsl(var(--after-hours-plum)/0.18)] bg-[hsl(var(--after-hours-paper))] py-10 md:py-14">
+            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+              <p className="text-base leading-7 text-[hsl(var(--hp-ink)/0.78)]">
+                Want to avoid sulphates in your wash routine? Compare{" "}
+                <Link to="/blog/sulfate-free-shampoo-australia/" className="underline">sulphate free shampoo and conditioner options</Link>.
+              </p>
+            </div>
+          </section>
+        )}
+        {handle === "pump-up-the-volume" && (
+          <section className="border-t border-[hsl(var(--after-hours-plum)/0.18)] bg-[hsl(var(--after-hours-paper))] py-10 md:py-14">
+            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+              <p className="text-base leading-7 text-[hsl(var(--hp-ink)/0.78)]">
+                If you prefer sulphate free shampoo, read my comparison of{" "}
+                <Link to="/blog/sulfate-free-shampoo-australia/" className="underline">sulphate free shampoos for different hair types</Link>.
+              </p>
+            </div>
+          </section>
+        )}
+        {handle === "juuce-botanicals" && (
+          <section className="border-t border-[hsl(var(--after-hours-plum)/0.18)] bg-[hsl(var(--after-hours-paper))] py-10 md:py-14">
+            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+              <p className="text-base leading-7 text-[hsl(var(--hp-ink)/0.78)]">
+                Choosing between Juuce, Pure and Aromaganic? Use my{" "}
+                <Link to="/blog/sulfate-free-shampoo-australia/" className="underline">guide to choosing sulphate free shampoo</Link>.
+              </p>
+            </div>
+          </section>
+        )}
+
         {faqs.length > 0 && (
           <section className="border-t border-[hsl(var(--after-hours-plum)/0.18)] bg-[hsl(var(--after-hours-paper))] py-12 md:py-16" aria-labelledby="collection-faq-heading">
             <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:px-8">

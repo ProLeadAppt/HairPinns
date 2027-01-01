@@ -60,7 +60,7 @@ const post = {
       },
       {
         "heading": "Coloured, smoothed or chemically treated hair?",
-        "content": "Check your specific aftercare before switching shampoos. Different colours, smoothing systems and extension methods have their own aftercare. Check yours before adding a deep cleanse. The best question to ask your hairdresser is: “Can I use this exact shampoo with the treatment I’ve had, and how would it fit into my routine?” Show them the label, rather than relying only on terms such as “salon shampoo” or “sulphate free”. For a broader look at caring for colour between appointments, read our [coloured-hair care routine](https://hairpinns.com/blog/coloured-hair-care-routine/)."
+        "content": "Check your specific aftercare before switching shampoos. Different colours, smoothing systems and extension methods have their own aftercare. Check yours before adding a deep cleanse. The best question to ask your hairdresser is: “Can I use this exact shampoo with the treatment I’ve had, and how would it fit into my routine?” Show them the label, rather than relying only on terms such as “salon shampoo” or “sulphate free”. For a broader look at caring for colour between appointments, read our [coloured-hair care routine](https://hairpinns.com/blog/coloured-hair-care-routine/).\n\nYou can compare [sulphate free options by hair type](/blog/sulfate-free-shampoo-australia/) before bringing me a label to check."
       },
       {
         "heading": "What if your scalp is itchy or flaky?",
