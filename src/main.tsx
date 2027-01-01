@@ -2,6 +2,19 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 
+const PRELOAD_RELOAD_KEY = "vite-preload-reload";
+
+window.addEventListener("vite:preloadError", (event) => {
+  event.preventDefault();
+  try {
+    if (sessionStorage.getItem(PRELOAD_RELOAD_KEY)) return;
+    sessionStorage.setItem(PRELOAD_RELOAD_KEY, "1");
+  } catch {
+    return;
+  }
+  window.location.reload();
+});
+
 // Unregister any leftover service worker from a previous deploy.
 //
 // We used to ship a cache-first SW, but it served stale JS chunks across

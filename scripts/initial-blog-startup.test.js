@@ -20,7 +20,7 @@ function start(pathname = '/blog/example/', prerendered = true) {
   const result = { mounts: 0, articleLoads: 0, unrelatedLoads: 0 };
   const root = { hasChildNodes: () => prerendered };
   vm.runInNewContext(code, {
-    navigator: {}, window: { location: { pathname } },
+    navigator: {}, window: { location: { pathname }, addEventListener() {}, sessionStorage: { getItem() { return null; }, setItem() {} } },
     document: { getElementById: () => root }, console,
     createRoot: () => { result.mounts++; return { render() {} }; },
     App: {}, renderElement() {}, routePromise: route.promise,
