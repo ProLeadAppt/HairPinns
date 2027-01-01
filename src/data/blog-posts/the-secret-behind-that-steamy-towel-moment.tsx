@@ -3,6 +3,8 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "the-secret-behind-that-steamy-towel-moment",
     title: "The Secret Behind That Steamy Towel Moment 🔥💆",
+    seoTitle: "Hot Towel Treatment for Hair | Hair Pinns",
+    metaDescription: "What is a hot towel treatment for hair? Hair Pinns explains the steamy towel step used in the salon, and what the warmth is there to do.",
     excerpt: "Why hot towel treatments deserve a spot in your hair routine. Beyond the spa-like feels, there's real hair and scalp science happening.",
     category: "Treatments",
     date: "August 04, 2025",

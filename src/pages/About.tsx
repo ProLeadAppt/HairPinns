@@ -5,9 +5,10 @@ import ImageGallery from "@/components/gallery/ImageGallery";
 import SEOHead from "@/components/SEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getOGImage } from "@/lib/sitemap";
-import { generateFAQPageSchema, generateBreadcrumbSchema, generateAuthorSchema } from "@/lib/schema";
+import { generateFAQPageSchema, generateBreadcrumbSchema, generateAuthorSchema, generateLocalBusinessSchema } from "@/lib/schema";
 import { BOOK_CTA_LABEL, BOOK_URL, trackBookingClick } from "@/config/bookingConfig";
 import { BUSINESS_NAP, SITE_URL } from "@/config/businessConfig";
+import { ENTITY_REGISTRY } from "@/config/entityRegistry";
 
 import jenaFounderAvif540 from "@/assets/images/jena-founder-540w.avif";
 import jenaFounderAvif1080 from "@/assets/images/jena-founder-1080w.avif";
@@ -104,9 +105,11 @@ const About = () => {
     { name: "About", url: `${SITE_URL}/about` },
   ]);
   const faqSchema = generateFAQPageSchema(aboutFaqs);
+  const { priceRange: _priceRange, ...salonSchema } = generateLocalBusinessSchema(`${SITE_URL}/about`);
   const jenaPersonSchema = {
     ...generateAuthorSchema(),
     jobTitle: "Founder and Hairdresser",
+    worksFor: { "@id": ENTITY_REGISTRY.ids.hairSalon },
     description: "Founder of Hair Pinns boutique salon in Bangor, NSW. Behind the chair at Hair Pinns since 2009, with a focus on colour, blonding, smoothing treatments, cutting, and styling.",
     image: `${SITE_URL}${jenaFounderWebp1080}`,
     url: `${SITE_URL}/about`,
@@ -122,7 +125,7 @@ const About = () => {
         canonical={`${SITE_URL}/about`}
         ogImage={getOGImage("default")}
         ogType="website"
-        schemaJson={[jenaPersonSchema, breadcrumbSchema, faqSchema]}
+        schemaJson={[jenaPersonSchema, breadcrumbSchema, faqSchema, salonSchema]}
       />
       <Header />
 

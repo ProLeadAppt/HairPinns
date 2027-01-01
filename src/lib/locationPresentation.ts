@@ -67,10 +67,54 @@ export const getLocationMetaDescription = (location: LocationPageData): string =
       : `Hair salon near ${location.name} for colour, blonding, smoothing, cuts and styling at Hair Pinns in Bangor. Book online or call ${BUSINESS_NAP.phone.display}.`
   );
 
+const SUPPORTING_LOCAL_GUIDES: Record<string, { slug: string; label: string }> = {
+  "bangor-2234": {
+    slug: "best-hair-salon-bangor",
+    label: "What to check before you book in Bangor",
+  },
+  "menai-2234": {
+    slug: "best-hair-salon-near-menai",
+    label: "Plan a hair appointment from Menai",
+  },
+  "sutherland-2232": {
+    slug: "best-hair-salon-near-sutherland",
+    label: "Plan a hair appointment from Sutherland",
+  },
+  "cronulla-2230": {
+    slug: "best-hair-salon-near-cronulla",
+    label: "Plan a hair appointment from Cronulla",
+  },
+  "miranda-2228": {
+    slug: "best-hair-salon-near-miranda",
+    label: "Plan a hair appointment from Miranda",
+  },
+  "illawong-2234": {
+    slug: "best-hair-salon-near-illawong",
+    label: "Plan a hair appointment from Illawong",
+  },
+  "engadine-2233": {
+    slug: "best-hair-salon-near-engadine",
+    label: "Plan a hair appointment from Engadine",
+  },
+  "como-2226": {
+    slug: "best-hair-salon-near-como",
+    label: "Plan a hair appointment from Como",
+  },
+};
+
 /** Area pages should not promote the same-suburb local guide as a competing URL. */
 export const competingLocalBlogSlug = (areaSlug: string): string => {
   const suburb = areaSlug.replace(/-\d{4}$/, "");
   return suburb === "bangor"
     ? "best-hair-salon-bangor"
     : `best-hair-salon-near-${suburb}`;
+};
+
+/** Advice guides support the area page. They are not a second salon landing page. */
+export const supportingLocalGuide = (
+  areaSlug: string,
+): { slug: string; path: string; label: string } | null => {
+  const guide = SUPPORTING_LOCAL_GUIDES[areaSlug];
+  if (!guide) return null;
+  return { ...guide, path: `/blog/${guide.slug}` };
 };

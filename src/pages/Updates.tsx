@@ -10,7 +10,7 @@ import {
   publicExcerpt,
   type ShopifyPublicBlog,
 } from "@/lib/shopifyContent";
-import { generateBreadcrumbSchema, generateWebPageSchema, listItemReference } from "@/lib/schema";
+import { generateBlogPostSchema, generateBreadcrumbSchema, generateJenaPersonSchema, generateWebPageSchema, listItemReference } from "@/lib/schema";
 
 const UPDATES_URL = "https://hairpinns.com/updates";
 /** Page introduced in the repo. Used only when Shopify has not published an article yet. */
@@ -62,6 +62,16 @@ const Updates = () => {
   const schemas = useMemo(() => {
     const dates = listingDates(articles.map((article) => article.publishedAt));
     return [
+    generateBlogPostSchema({
+      title: "Notes from Jena, ready to share.",
+      description: "The public versions of Hair Pinns emails, salon news, useful hair advice and product updates, without customer details.",
+      author: "Jena Pinn",
+      datePublished: dates.datePublished,
+      dateModified: dates.dateModified,
+      image: getOGImage("blog"),
+      url: UPDATES_URL,
+    }),
+    generateJenaPersonSchema(),
     generateWebPageSchema({
       name: "Updates from Jena | Hair Pinns",
       description: "Read Jena’s public Hair Pinns email editions, salon news, practical hair advice and product updates from her salon in Bangor, NSW.",

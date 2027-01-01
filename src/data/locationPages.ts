@@ -1,4 +1,5 @@
 import { BUSINESS_NAP } from "../config/businessConfig";
+import { getLocationAeoBlocks, type LocationAeoBlock } from "./locationAeo";
 import { PRIORITY_LOCATION_COPY } from "./locationPageCopy";
 
 export type LocationEvidenceStatus =
@@ -15,6 +16,7 @@ export interface LocationPageData {
   localIntro: string;
   popularServices: string[];
   faqs: Array<{ question: string; answer: string }>;
+  aeoBlocks: LocationAeoBlock[];
   nearbyLocations: string[];
   /** Exact title for priority suburb pages. Falls back when omitted. */
   seoTitle?: string;
@@ -181,6 +183,7 @@ const buildLocationPage = (definition: LocationDefinition): LocationPageData => 
     ),
     popularServices: [...POPULAR_SERVICES],
     faqs: priorityCopy?.faqs ?? [],
+    aeoBlocks: getLocationAeoBlocks(definition.slug),
     seoTitle: priorityCopy?.seoTitle,
     metaDescription: priorityCopy?.metaDescription,
   };

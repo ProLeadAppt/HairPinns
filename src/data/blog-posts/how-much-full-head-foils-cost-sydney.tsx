@@ -3,7 +3,7 @@ import { BlogPostTemplate } from "@/pages/BlogPost";
 const post = {
     slug: "how-much-full-head-foils-cost-sydney",
     title: "How Much Does a Full Head of Foils Cost in Sydney?",
-    seoTitle: "Full Head Foils Cost in Sydney | Hair Pinns Bangor",
+    seoTitle: "How Much Do Full Head Foils Cost in Sydney? | Hair Pinns",
     metaDescription: "What affects full head foils pricing in Sydney? Compare inclusions, toner and hair length, and check the current Hair Pinns Bangor booking menu.",
     excerpt: "What affects the cost of full head foils in Sydney, what to ask about toner and hair length, and where to check current Hair Pinns pricing.",
     category: "Colour",

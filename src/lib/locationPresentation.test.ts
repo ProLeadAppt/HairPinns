@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildLocationFaqSchema,
   competingLocalBlogSlug,
+  supportingLocalGuide,
   getLocationHeading,
   getLocationJourneyHeading,
   getLocationMetaDescription,
@@ -63,6 +64,17 @@ describe("location page presentation policy", () => {
     expect(competingLocalBlogSlug("bangor-2234")).toBe("best-hair-salon-bangor");
     expect(competingLocalBlogSlug("menai-2234")).toBe("best-hair-salon-near-menai");
     expect(competingLocalBlogSlug("engadine-2233")).toBe("best-hair-salon-near-engadine");
+  });
+
+  it("links area pages to appointment-planning guides instead of competing salon titles", () => {
+    expect(supportingLocalGuide("menai-2234")).toEqual({
+      slug: "best-hair-salon-near-menai",
+      path: "/blog/best-hair-salon-near-menai",
+      label: "Plan a hair appointment from Menai",
+    });
+    expect(supportingLocalGuide("como-2226")?.label).toBe("Plan a hair appointment from Como");
+    expect(supportingLocalGuide("bangor-2234")?.label).toBe("What to check before you book in Bangor");
+    expect(supportingLocalGuide("kirrawee-2232")).toBeNull();
   });
 
   it("keeps every location meta description concise and evidence-safe", () => {

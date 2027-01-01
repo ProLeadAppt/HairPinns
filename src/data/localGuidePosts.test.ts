@@ -8,8 +8,8 @@ const posts: Record<string, { seoTitle: string; metaDescription: string; areaPat
     areaPath: "/areas/bangor-2234",
   },
   "best-hair-salon-near-cronulla.tsx": {
-    seoTitle: "Hair Salon Near Cronulla: Local Guide | Hair Pinns",
-    metaDescription: "Looking for a hairdresser near Cronulla? See why Shire locals drive to Hair Pinns in Bangor for one-on-one colour, smoothing, cuts and easy parking.",
+    seoTitle: "Planning Your Hair Appointment from Cronulla | Hair Pinns",
+    metaDescription: "Planning a salon visit from Cronulla? See why some locals leave the beach strip for Jena's one-on-one colour, smoothing and cuts in Bangor.",
     areaPath: "/areas/cronulla-2230",
   },
   "best-hair-salon-near-menai.tsx": {
@@ -19,7 +19,7 @@ const posts: Record<string, { seoTitle: string; metaDescription: string; areaPat
   },
   "best-hair-salon-near-engadine.tsx": {
     seoTitle: "Planning Your Hair Appointment from Engadine | Hair Pinns",
-    metaDescription: "Searching for a hair salon near Engadine? Discover one-on-one colour, smoothing and cuts with Jena at Hair Pinns in Bangor with easy street parking.",
+    metaDescription: "Planning a salon visit from Engadine? Discover one-on-one colour, smoothing and cuts with Jena at Hair Pinns in Bangor with easy street parking.",
     areaPath: "/areas/engadine-2233",
   },
   "best-hair-salon-near-miranda.tsx": {
@@ -28,18 +28,18 @@ const posts: Record<string, { seoTitle: string; metaDescription: string; areaPat
     areaPath: "/areas/miranda-2228",
   },
   "best-hair-salon-near-illawong.tsx": {
-    seoTitle: "Hair Salon Near Illawong: Local Guide | Hair Pinns",
-    metaDescription: "Looking for a hair salon near Illawong? Visit Jena at Hair Pinns in nearby Bangor for one-on-one colour, smoothing, cuts and free parking.",
+    seoTitle: "Planning Your Hair Appointment from Illawong | Hair Pinns",
+    metaDescription: "Planning a salon visit from Illawong? See how Jena plans one-on-one colour, smoothing and cuts at Hair Pinns in nearby Bangor.",
     areaPath: "/areas/illawong-2234",
   },
   "best-hair-salon-near-sutherland.tsx": {
-    seoTitle: "Hair Salon Near Sutherland Guide | Hair Pinns",
-    metaDescription: "Looking for a hairdresser near Sutherland? See why locals head 10 minutes up to Bangor for Jena's one-on-one colour, smoothing and cuts at Hair Pinns.",
+    seoTitle: "Planning Your Hair Appointment from Sutherland | Hair Pinns",
+    metaDescription: "Planning a salon visit from Sutherland? See why locals head up to Bangor for Jena's one-on-one colour, smoothing and cuts at Hair Pinns.",
     areaPath: "/areas/sutherland-2232",
   },
   "best-hair-salon-near-como.tsx": {
-    seoTitle: "Hair Salon Near Como: Local Guide | Hair Pinns",
-    metaDescription: "Looking for a hairdresser near Como? Discover one-on-one colour, smoothing and cuts with Jena at Hair Pinns in Bangor, with free parking out front.",
+    seoTitle: "Planning Your Hair Appointment from Como | Hair Pinns",
+    metaDescription: "Planning a salon visit from Como? See how Jena plans one-on-one colour, smoothing and cuts at Hair Pinns in Bangor, plus booking tips.",
     areaPath: "/areas/como-2226",
   },
   "sutherland-shire-hair-salon-guide.tsx": {

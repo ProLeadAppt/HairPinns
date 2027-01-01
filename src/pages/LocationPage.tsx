@@ -17,6 +17,7 @@ import { generateLocalBusinessSchema } from "@/lib/schema";
 import {
   buildLocationFaqSchema,
   competingLocalBlogSlug,
+  supportingLocalGuide,
   getLocationHeading,
   getLocationJourneyHeading,
   getLocationMetaDescription,
@@ -43,6 +44,7 @@ const LocationPage = () => {
   };
   const faqSchema = buildLocationFaqSchema(locationData.faqs);
   const travelCopy = getLocationTravelCopy(locationData);
+  const localGuide = supportingLocalGuide(locationData.slug);
   const venueReviewProof = resolveVenueReviewProof({
     entityType: "location",
     entitySlug: locationData.slug,
@@ -129,6 +131,31 @@ const LocationPage = () => {
               ) : null}
             </div>
           </section>
+
+          {locationData.aeoBlocks.length > 0 ? (
+            <section className="border-y border-[hsl(var(--after-hours-plum)/0.16)] py-16 md:py-24" data-location-aeo="">
+              <div className="container-custom px-4 sm:px-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[hsl(var(--after-hours-copper))]">Direct answers</p>
+                <div className="mt-8 grid gap-10">
+                  {locationData.aeoBlocks.map((block) => (
+                    <article key={block.question} className="max-w-3xl">
+                      <h2 className="font-heading text-h2">{block.question}</h2>
+                      <p className="mt-4 text-lg leading-relaxed text-[hsl(var(--hp-ink)/0.82)]">{block.answer}</p>
+                    </article>
+                  ))}
+                </div>
+                {localGuide ? (
+                  <p className="mt-10 max-w-3xl leading-relaxed text-[hsl(var(--hp-ink)/0.78)]">
+                    This page is the visit guide for {locationData.name}. For appointment planning, read{" "}
+                    <Link to={localGuide.path} className="font-semibold underline decoration-[hsl(var(--after-hours-copper))] underline-offset-4">
+                      {localGuide.label}
+                    </Link>
+                    .
+                  </p>
+                ) : null}
+              </div>
+            </section>
+          ) : null}
 
           <section className="border-y border-[hsl(var(--after-hours-plum)/0.16)] bg-[hsl(var(--after-hours-cream))] py-16 md:py-24" data-location-services="">
             <div className="container-custom px-4 sm:px-6">
