@@ -85,7 +85,7 @@ const routeMetadata = () => {
     });
   }
 
-  for (const handle of ["brushworx-mystique-round-brush", "island-vibes-self-tanning-foam"]) {
+  for (const handle of ["brushworx-mystique-round-brush", "island-vibes-self-tanning-foam", "qiqi-masque", "toner-masks", "qiqi-shampoo", "hydrate-bundle", "qiqi-conditioner"]) {
     const seo = getProductSeoOverride(handle);
     if (!seo) continue;
     routes.push({ route: `/products/${handle}`, title: seo.title, description: seo.description });

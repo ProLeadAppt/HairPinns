@@ -22,7 +22,7 @@ export const comprehensiveFAQs: FAQ[] = [
   {
     id: 'keratin-vs-smoothing',
     question: "What's the difference between keratin and smoothing?",
-    answer: "At Hair Pinns, smoothing is Straight Up with QIQI. It simply grows out naturally. Most clients have it redone every 6 to 9 months, and some go longer. It works on all hair types, including curly hair, where it can tame the frizz and keep the curl, and it is suitable for all ages, including kids. The visit is about 2 hours. Teens from A$289, mid length A$339, long A$362. Other treatment names are not the same service.",
+    answer: "At Hair Pinns, smoothing is Straight Up with QIQI. It simply grows out naturally. Most clients have it redone every 6 to 9 months, and some go longer. It works on all hair types, including curly hair, where it can tame the frizz and keep the curl, and it is suitable for all ages, including kids. The visit is about 2 hours 20 minutes. Teens from A$289, mid length A$339, long A$362. Other treatment names are not the same service.",
     category: 'treatments',
     relatedLinks: [
       { text: 'View Straight Up Smoothing', url: '/services#smoothing' },
@@ -32,7 +32,7 @@ export const comprehensiveFAQs: FAQ[] = [
   {
     id: 'smoothing-duration',
     question: "How long do smoothing results last?",
-    answer: "Straight Up with QIQI simply grows out naturally. Most clients have it redone every 6 to 9 months, and some go longer. It works on all hair types, including curly hair, and it is suitable for all ages, including kids. The visit is about 2 hours. Teens from A$289, mid length A$339, long A$362. Use sulphate-free aftercare and a heat protectant, and skip salt and chlorine, so the hair stays in good condition between visits.",
+    answer: "Straight Up with QIQI simply grows out naturally. Most clients have it redone every 6 to 9 months, and some go longer. It works on all hair types, including curly hair, and it is suitable for all ages, including kids. The visit is about 2 hours 20 minutes. Teens from A$289, mid length A$339, long A$362. Use sulphate-free aftercare and a heat protectant, and skip salt and chlorine, so the hair stays in good condition between visits.",
     category: 'treatments',
     relatedLinks: [
       { text: 'View Smoothing Services', url: '/services#smoothing' },

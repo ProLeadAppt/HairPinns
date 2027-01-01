@@ -1,5 +1,5 @@
 import { auditImageUrl } from '../../shared/auditImageUrl.js';
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ShoppingBag, Zap } from "lucide-react";
 import Header from "@/components/Header";
@@ -75,6 +75,8 @@ const ProductDetail = () => {
   const [addingToCart, setAddingToCart] = useState(false);
   const [buyingNow, setBuyingNow] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [recommendationsReady, setRecommendationsReady] = useState(false);
+  const handleRecommendationsReady = useCallback(() => setRecommendationsReady(true), []);
   const zoomButtonRef = useRef<HTMLButtonElement>(null);
 
   // Cancel the actual request on navigation. The reader bounds each attempt
@@ -218,6 +220,22 @@ const ProductDetail = () => {
 
     return () => window.clearTimeout(fallbackTimer);
   }, [loading]);
+
+  useEffect(() => {
+    setRecommendationsReady(false);
+  }, [handle]);
+
+  // Keep the prerender snapshot waiting until Pairs well with links are in the HTML.
+  useEffect(() => {
+    const ua = navigator.userAgent || "";
+    if (loading || recommendationsReady || ua.indexOf("HairPinnsPrerender") === -1) return;
+
+    const fallbackTimer = window.setTimeout(() => {
+      setRecommendationsReady(true);
+    }, 8000);
+
+    return () => window.clearTimeout(fallbackTimer);
+  }, [loading, recommendationsReady]);
 
   // Handle option selection
   const handleOptionChange = (optionName: string, value: string) => {
@@ -553,6 +571,7 @@ const ProductDetail = () => {
         ogType="product"
         hrefLang="en-AU"
         schemaJson={productSchemas}
+        prerenderReady={recommendationsReady}
       />
 
       <Header />
@@ -931,7 +950,9 @@ const ProductDetail = () => {
           <SilentErrorBoundary>
             <ProductRecommendations
               currentProductId={product.id}
+              currentProductHandle={product.handle}
               currentCollectionHandle={recommendationCollection(product)}
+              onReady={handleRecommendationsReady}
             />
           </SilentErrorBoundary>
         )}

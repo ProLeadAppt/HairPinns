@@ -11,7 +11,7 @@ const post = {
   imageAlt: "Long brunette hair from behind after Straight Up smoothing at Hair Pinns",
     author: "Jena Pinn",
     content: {
-      introduction: "Sydney humidity turns smooth hair into frizz within minutes of stepping outside, and a lot of the advice online doesn't work, or works for 20 minutes then falls apart. Since opening Hair Pinns in 2009, I've tested many approaches behind the chair. Here are the causes, at-home options, and signs it may be time to consider a salon treatment.",
+      introduction: "Sydney humidity turns smooth hair into frizz within minutes of stepping outside, and a lot of the advice online doesn't work, or works for 20 minutes then falls apart. Since opening Hair Pinns in 2009, I've tested many approaches behind the chair. Here are the causes, at-home options, and signs it may be time to consider a salon treatment. If your hair is fine and sitting flat, rather than frizzy, read [how to get lift in fine hair in Sydney humidity](/blog/fine-flat-hair-sydney-humidity/).",
       sections: [
         {
           heading: "Why Hair Frizzes in Humidity",
@@ -35,7 +35,7 @@ const post = {
         },
         {
           heading: "The Salon Treatment That Changes Everything: Straight Up Smoothing",
-          content: "If humidity is making styling harder, ask Jena about Straight Up Smoothing. It simply grows out, with no harsh regrowth line. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types, and on curly hair it can tame the frizz and keep the curl. Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours. Read the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment) before you book."
+          content: "If humidity is making styling harder, ask Jena about Straight Up Smoothing. It simply grows out, with no harsh regrowth line. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types, and on curly hair it can tame the frizz and keep the curl. Teens from A$289, mid length A$339, long A$362. The visit is about 2 hours 20 minutes. Read the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment) before you book."
         },
         {
           heading: "When to Book Smoothing for Best Results",

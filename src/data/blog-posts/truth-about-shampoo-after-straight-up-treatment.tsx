@@ -62,7 +62,7 @@ const post = {
       faqSection: [
         {
           question: "What is a Straight Up Smoothing treatment?",
-          answer: "A QIQI smoothing service at Hair Pinns. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. Teens from A$289, mid length A$339, long A$362. About 2 hours. Read the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment).",
+          answer: "A QIQI smoothing service at Hair Pinns. It simply grows out. Most clients have it redone every 6 to 9 months, and some go longer. It is fine on all hair types. Teens from A$289, mid length A$339, long A$362. About 2 hours 20 minutes. Read the [Straight Up guide](/blog/whats-a-straight-up-smoothing-treatment).",
         },
         {
           question: "What shampoo should I use after Straight Up Smoothing?",

@@ -30,4 +30,8 @@ describe("Netlify function runtime contract", () => {
   it("loads the Shopify catalogue sync background function in Node", () => {
     expect(() => importInNodeRuntime("shopify-catalog-sync-background.js")).not.toThrow();
   });
+
+  it("loads the missing hashed asset function in Node", () => {
+    expect(() => importInNodeRuntime("missing-asset.js", "default")).not.toThrow();
+  });
 });

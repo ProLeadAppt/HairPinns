@@ -13,6 +13,7 @@ interface DirectoryService {
   serviceCount?: string;
   price: string;
   description?: string;
+  bookUrl?: string;
 }
 
 interface DirectoryCategory {
@@ -194,7 +195,7 @@ const ServiceDirectory = ({ categories, activeSection, totalServices, serviceSlu
                     )}
                     <div className="mt-3 flex flex-wrap gap-2">
                       <a
-                        href={BOOK_URL}
+                        href={service.bookUrl || BOOK_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackBookingClick(`services_${category.id}_card`, "/services")}

@@ -7,6 +7,8 @@ export function trackContactLead(): void {
   try {
     if (typeof window.gtag !== 'function') {
       window.dataLayer = window.dataLayer || [];
+      // The official gtag snippet forwards the Arguments object to dataLayer.
+      // eslint-disable-next-line prefer-rest-params
       window.gtag = function () { window.dataLayer?.push(arguments); };
     }
     window.gtag('event', 'generate_lead', { method: 'contact_form' });

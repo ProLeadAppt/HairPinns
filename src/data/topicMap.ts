@@ -122,6 +122,7 @@ export const topics: Topic[] = [
     hub: { kind: 'service', path: 'cut-packages/mid-length-wash-cut-blowdry', label: 'Cut Packages' },
     blogSlugs: [
       'when-should-you-get-a-haircut',
+      'fine-flat-hair-sydney-humidity',
       'best-hair-salon-near-menai',
       'sutherland-shire-hair-salon-guide',
       'whats-the-best-hairspray-to-use',

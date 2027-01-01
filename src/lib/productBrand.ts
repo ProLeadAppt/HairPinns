@@ -21,7 +21,21 @@ export function productBrand(product: { vendor?: string; title?: string }): stri
   return prefix ? ({ juuce: "Juuce", "wet brush": "Wet Brush", aromaganic: "Aromaganic", qiqi: "QIQI", pure: "Pure" }[prefix.toLowerCase()]) : undefined;
 }
 
-export function recommendationCollection(product: { vendor?: string; title?: string; collections?: { edges?: { node: { handle: string; title?: string } }[] } }): string | undefined {
+const BRAND_COLLECTION_HANDLES: Record<string, string> = {
+  juuce: "juuce-botanicals",
+  pure: "pure-certified-organic-hair-care",
+  qiqi: "qiqi",
+  aromaganic: "aromaganic",
+  "wet brush": "wet-brush-detanglers",
+  "island vibes": "island-vibes-tanning",
+};
+
+const HANDLE_COLLECTION_HANDLES: Record<string, string> = {
+  "hair-pinns-gift-card": "hair-pinns-accessories",
+  "hydrate-bundle": "haircare-bundles-gift-sets",
+};
+
+export function recommendationCollection(product: { handle?: string; vendor?: string; title?: string; collections?: { edges?: { node: { handle: string; title?: string } }[] } }): string | undefined {
   const alias = vendorBrandAlias(product.vendor);
   if (alias) return alias.collectionHandle;
   const collections = product.collections?.edges?.map(edge => edge.node) || [];
@@ -30,5 +44,8 @@ export function recommendationCollection(product: { vendor?: string; title?: str
     collection.handle.toLowerCase() === brand.replace(/\s+/g, "-") ||
     collection.title?.toLowerCase().startsWith(`${brand} `));
   if (branded) return branded.handle;
-  return collections.find(collection => !/(?:^|[-\s])(?:all|sale|gifts?|clearance|new|frontpage|featured)(?:$|[-\s])/i.test(collection.handle))?.handle;
+  const fromCollections = collections.find(collection => !/(?:^|[-\s])(?:all|sale|gifts?|clearance|new|frontpage|featured)(?:$|[-\s])/i.test(collection.handle))?.handle;
+  if (fromCollections) return fromCollections;
+  if (brand && BRAND_COLLECTION_HANDLES[brand]) return BRAND_COLLECTION_HANDLES[brand];
+  return product.handle ? HANDLE_COLLECTION_HANDLES[product.handle] : undefined;
 }

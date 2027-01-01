@@ -56,6 +56,17 @@ export interface BlogSummary {
 
 export const blogSummaries: BlogSummary[] = [
   {
+    slug: "fine-flat-hair-sydney-humidity",
+    title: "Fine, Flat Hair in Sydney Humidity: How to Get Lift Without the Weight",
+    excerpt: "Jena from Hair Pinns in Bangor shares how to give fine, flat hair some lift in Sydney humidity, with a simple wash and styling routine.",
+    category: "Education",
+    date: "30 December 2026",
+    readTime: "4 min read",
+    image: "/blog-images/jena-working-1200.webp",
+    imageAlt: "Jena styling a section of a client's dark hair at Hair Pinns in Bangor",
+    author: "Jena Pinn",
+  },
+  {
     slug: "summer-hair-care-coloured-hair",
     title: "How to keep your freshly coloured hair looking good over summer",
     excerpt: "Keep your fresh colour looking good through Christmas parties, beach days and swimming pools with five simple summer hair care tips.",
@@ -128,8 +139,8 @@ export const blogSummaries: BlogSummary[] = [
   },
   {
     slug: 'what-is-an-infrared-sauna',
-    title: "Hair Pinns does not offer sauna sessions",
-    excerpt: "Hair Pinns is a hair salon in Bangor. Jena does not offer infrared sauna sessions, and she does not claim a sauna helps hair.",
+    title: "Hair appointments at Hair Pinns",
+    excerpt: "Hair Pinns is a hair salon in Bangor. Jena does not claim a sauna helps hair.",
     category: 'Wellness',
     date: 'April 11, 2025',
     readTime: '4 min read',
@@ -161,7 +172,7 @@ export const blogSummaries: BlogSummary[] = [
   {
     slug: 'whats-a-straight-up-smoothing-treatment',
     title: "What's a Straight Up Smoothing Treatment?",
-    excerpt: 'Straight Up with QIQI simply grows out. Most clients redo it every 6 to 9 months. Teens from A$289, mid length A$339, long A$362. About 2 hours.',
+    excerpt: 'Straight Up with QIQI simply grows out. Most clients redo it every 6 to 9 months. Teens from A$289, mid length A$339, long A$362. About 2 hours 20 minutes.',
     category: 'Treatments',
     date: 'September 02, 2025',
     readTime: '2 min read',
@@ -182,8 +193,8 @@ export const blogSummaries: BlogSummary[] = [
   },
   {
     slug: '5-ways-infrared-sauna-boosts-hair-skin-glow',
-    title: "A hair visit at Hair Pinns is not a sauna session",
-    excerpt: "Hair Pinns does not offer infrared sauna sessions. A visit with Jena is a hair appointment: cut, colour, foils, or smoothing.",
+    title: "A hair visit at Hair Pinns",
+    excerpt: "A visit with Jena is a hair appointment: cut, colour, foils, or smoothing.",
     category: 'Wellness',
     date: 'August 12, 2025',
     readTime: '5 min read',
@@ -336,8 +347,8 @@ export const blogSummaries: BlogSummary[] = [
   },
   {
     slug: 'infrared-sauna-for-hair-scalp-health',
-    title: "Scalp care is done in the chair, not a sauna",
-    excerpt: "Hair Pinns does not use a sauna for scalp or hair care. Build-up, itch, and dryness are handled in the chair with Jena.",
+    title: "Scalp care is done in the chair",
+    excerpt: "Build-up, itch, and dryness are handled in the chair with Jena.",
     category: 'Wellness',
     date: 'April 20, 2025',
     readTime: '4 min read',

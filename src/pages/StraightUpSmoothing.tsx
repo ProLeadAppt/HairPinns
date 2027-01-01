@@ -84,7 +84,7 @@ const StraightUpSmoothing = () => {
                 <li aria-hidden="true">·</li>
                 <li>Long A$362</li>
                 <li aria-hidden="true">·</li>
-                <li>About 2 hours</li>
+                <li>About 2 hours 20 minutes</li>
                 <li aria-hidden="true">·</li>
                 <li>Grows out cleanly with no harsh regrowth line</li>
               </ul>
@@ -125,7 +125,7 @@ const StraightUpSmoothing = () => {
               Straight Up prices
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-7 text-[#1f1629]/80">
-              Choose the listing that matches length. Each visit is about 2 hours, and Straight Up grows out cleanly with no harsh regrowth line.
+              Choose the listing that matches length. Each visit is 2h 20min, and Straight Up grows out cleanly with no harsh regrowth line.
             </p>
             <ul className="mt-8 grid gap-4 md:grid-cols-3">
               {straightUpPricingTiers.map((tier) => (
