@@ -203,6 +203,7 @@ export async function collectRoutes() {
     '/', '/about', '/blog', '/updates', '/emails', '/contact', '/services', '/straight-up-smoothing', '/booking',
     '/faq', '/glossary', '/reviews', '/areas', '/collections', '/search',
     '/offers/free-extra',
+    '/back-to-school',
     '/privacy', '/terms', '/policies/shipping', '/policies/returns',
     '/sitemap', '/404', '/collections/jenas-daily-trio',
   ];

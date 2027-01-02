@@ -55,6 +55,7 @@ const ReviewFeedback = lazy(() => import("./pages/ReviewFeedback"));
 const ReviewGoogle = lazy(() => import("./pages/ReviewGoogle"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
 const OfferFreeExtra = lazy(() => import("./pages/OfferFreeExtra"));
+const BackToSchool = lazy(() => import("./pages/BackToSchool"));
 const ServerError = lazy(() => import("./pages/ServerError"));
 const EmailsIndex = lazy(() => import("./pages/EmailsIndex"));
 const EmailPage = lazy(() => import("./pages/EmailPage"));
@@ -153,6 +154,7 @@ const AppContent = () => {
               <Route path="/search" element={<SearchResults />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/offers/free-extra" element={<OfferFreeExtra />} />
+              <Route path="/back-to-school" element={<BackToSchool />} />
               <Route path="/order-confirmation" element={<OrderConfirmation />} />
               <Route path="/suburbs/:suburb" element={<SuburbRedirect />} />
               <Route path="/areas" element={<AreasIndex />} />

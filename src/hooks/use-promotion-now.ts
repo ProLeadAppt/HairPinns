@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { FREE_EXTRA_PROMOTION } from "@/config/promotions";
+import { BACK_TO_SCHOOL_START } from "@/config/backToSchool";
 
 const MAX_TIMER_DELAY_MS = 2_147_000_000;
 
@@ -18,6 +19,7 @@ export function usePromotionNow() {
       const nextBoundary = [
         new Date(FREE_EXTRA_PROMOTION.startsAt).getTime(),
         new Date(FREE_EXTRA_PROMOTION.endsAt).getTime(),
+        new Date(BACK_TO_SCHOOL_START).getTime(),
       ]
         .filter((boundary) => boundary > current)
         .sort((a, b) => a - b)[0];

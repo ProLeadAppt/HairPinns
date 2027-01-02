@@ -7,6 +7,7 @@ import { generateWebPageSchema, generateBreadcrumbSchema } from "@/lib/schema";
 import { SHOP_TAXONOMY } from "@/config/commerceNavigation";
 import { UNCATEGORISED_PRODUCTS } from "@/data/uncategorisedProducts.generated.js";
 import { getAllLocationSlugs, getLocationData } from "@/data/locationPages";
+import { useBackToSchoolVisible } from "@/hooks/use-back-to-school-visible";
 
 const serviceAreaLinks = [
   { title: "All Service Areas", url: "/areas" },
@@ -18,6 +19,7 @@ const serviceAreaLinks = [
 ];
 
 const Sitemap = () => {
+  const backToSchoolVisible = useBackToSchoolVisible();
   const sitemapSections = [
     {
       title: "Main Pages",
@@ -39,6 +41,7 @@ const Sitemap = () => {
       icon: ShoppingBag,
       links: [
         { title: "Choose how to shop", url: "/collections" },
+        ...(backToSchoolVisible ? [{ title: "Back to school", url: "/back-to-school" }] : []),
         ...SHOP_TAXONOMY.flatMap((group) =>
           [...group.destinations, ...(group.secondaryDestinations || [])].map((destination) => ({
             title: `${group.label}: ${destination.name}`,

@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import HeroHome from "@/components/home/HeroHome";
 import HeroSocialProofBar from "@/components/home/HeroSocialProofBar";
 import BoxingDaySale from "@/components/home/BoxingDaySale";
+import BackToSchoolPreview from "@/components/home/BackToSchoolPreview";
 import HomeFaq from "@/components/home/HomeFaq";
 import StraightUpShowcase from "@/components/home/StraightUpShowcase";
 import ReviewProofWall from "@/components/home/ReviewProofWall";
@@ -199,6 +200,7 @@ const Index = () => {
         </DeferredSection>
 
         <BoxingDaySale />
+        <BackToSchoolPreview />
         <StraightUpShowcase />
 
         <DeferredSection
