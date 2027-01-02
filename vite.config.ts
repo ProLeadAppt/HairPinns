@@ -31,6 +31,7 @@ export default defineConfig(({ mode }) => {
   return {
     define: {
       "import.meta.env.VITE_SF_STOREFRONT_TOKEN": JSON.stringify(storefrontToken),
+      "import.meta.env.VITE_NETLIFY_CONTEXT": JSON.stringify(process.env.CONTEXT || ""),
     },
     server: {
       host: "::",

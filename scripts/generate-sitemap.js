@@ -300,6 +300,11 @@ async function main() {
   urls.push(url(`${BASE}/booking`, 'weekly', 0.9, bookMod));
   urls.push(url(`${BASE}/contact`, 'monthly', 0.8, contactMod));
   urls.push(url(`${BASE}/collections`, 'weekly', 0.9, colMod));
+  const backToSchoolLive = Date.now() >= Date.parse('2027-01-05T00:00:00+11:00');
+  const backToSchoolPreviewBuild = process.env.CONTEXT === 'deploy-preview' || process.env.CONTEXT === 'branch-deploy';
+  if (backToSchoolLive || backToSchoolPreviewBuild) {
+    urls.push(url(`${BASE}/back-to-school`, 'weekly', 0.7, gitLastMod('src/pages/BackToSchool.tsx')));
+  }
   urls.push(url(`${BASE}/blog`, 'weekly', 0.8, blogIdxMod));
   const topicNav = readFileSync(resolve(root, 'src/data/blogTopics.ts'), 'utf8');
   const topicBlock = topicNav.match(/export const blogTopicNav = \[([\s\S]*?)\];/);

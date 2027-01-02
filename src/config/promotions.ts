@@ -1,3 +1,5 @@
+import { BACK_TO_SCHOOL_HEADER, isBackToSchoolVisible } from "./backToSchool";
+
 export type PromotionGift = {
   title: string;
   handle: string;
@@ -179,9 +181,31 @@ export function getActiveBoxingDayPromotion(now = new Date()) {
   return timestamp >= startsAt && timestamp < endsAt ? BOXING_DAY_PROMOTION : null;
 }
 
-export function getHeaderPromotion(now = new Date()): HeaderPromotion {
+function isBackToSchoolHeaderVisible(now: Date, preview = false) {
+  if (preview) return true;
+  // Keep unit tests independent of Netlify CONTEXT=deploy-preview.
+  const buildContext =
+    import.meta.env.MODE === "test" ? "" : String(import.meta.env.VITE_NETLIFY_CONTEXT || "");
+  if (typeof window === "undefined") {
+    return isBackToSchoolVisible({ now, buildContext });
+  }
+  return isBackToSchoolVisible({
+    now,
+    search: window.location.search,
+    hostname: window.location.hostname,
+    buildContext,
+  });
+}
+
+export function getHeaderPromotion(
+  now = new Date(),
+  options: { backToSchoolPreview?: boolean } = {},
+): HeaderPromotion {
   const boxingDay = getActiveBoxingDayPromotion(now);
   if (boxingDay) return BOXING_DAY_HEADER_PROMOTION;
+  if (isBackToSchoolHeaderVisible(now, options.backToSchoolPreview)) {
+    return BACK_TO_SCHOOL_HEADER;
+  }
   const activeSitewidePromotion = getActiveSitewidePromotion(now);
   if (activeSitewidePromotion) {
     return {
