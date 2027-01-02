@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
+import { displayTitleWithoutLongDashes } from "@/lib/displayTitle";
 import { formatPrice } from "@/lib/utils";
 import { shopifyImage, shopifyImageWebp } from "@/lib/shopifyImage";
 import type { BackToSchoolProduct } from "@/hooks/use-back-to-school-products";
 
 const BackToSchoolProductCard = ({ product }: { product: BackToSchoolProduct }) => {
   const priceText = `${product.pricePrefix || ""}${formatPrice(product.price, product.currency || "AUD")}`;
+  const displayTitle = displayTitleWithoutLongDashes(product.title);
 
   return (
     <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-[1.25rem] bg-[hsl(var(--hp-lavender))]">
@@ -20,7 +22,7 @@ const BackToSchoolProductCard = ({ product }: { product: BackToSchoolProduct }) 
           />
           <img
             src={shopifyImage(product.image, 800)}
-            alt={product.title}
+            alt={displayTitle}
             width="600"
             height="600"
             loading="lazy"
@@ -32,7 +34,7 @@ const BackToSchoolProductCard = ({ product }: { product: BackToSchoolProduct }) 
       <div className="flex flex-1 flex-col p-3 sm:p-4">
         <h3 className="font-heading text-sm font-semibold leading-tight text-[#1f1629] sm:text-lg">
           <Link to={`/products/${product.handle}`} className="text-[#1f1629] hover:text-[hsl(var(--hp-purple))]">
-            {product.title}
+            {displayTitle}
           </Link>
         </h3>
         {priceText ? (
