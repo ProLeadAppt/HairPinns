@@ -176,17 +176,17 @@ export function getActiveBoxingDayPromotion(now = new Date()) {
 
 function isBackToSchoolHeaderVisible(now: Date, preview = false) {
   if (preview) return true;
+  // Keep unit tests independent of Netlify CONTEXT=deploy-preview.
+  const buildContext =
+    import.meta.env.MODE === "test" ? "" : String(import.meta.env.VITE_NETLIFY_CONTEXT || "");
   if (typeof window === "undefined") {
-    return isBackToSchoolVisible({
-      now,
-      buildContext: String(import.meta.env.VITE_NETLIFY_CONTEXT || ""),
-    });
+    return isBackToSchoolVisible({ now, buildContext });
   }
   return isBackToSchoolVisible({
     now,
     search: window.location.search,
     hostname: window.location.hostname,
-    buildContext: String(import.meta.env.VITE_NETLIFY_CONTEXT || ""),
+    buildContext,
   });
 }
 

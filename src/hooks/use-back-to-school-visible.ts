@@ -1,7 +1,8 @@
 import { usePromotionNow } from "@/hooks/use-promotion-now";
 import { isBackToSchoolVisible } from "@/config/backToSchool";
 
-const buildContext = String(import.meta.env.VITE_NETLIFY_CONTEXT || "");
+const buildContext =
+  import.meta.env.MODE === "test" ? "" : String(import.meta.env.VITE_NETLIFY_CONTEXT || "");
 
 export function useBackToSchoolVisible() {
   const now = usePromotionNow();
