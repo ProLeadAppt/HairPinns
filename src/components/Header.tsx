@@ -64,12 +64,17 @@ const Header = () => {
   return (
     <>
       {showPromo && (
-        <div className="relative min-h-11 border-b border-[hsl(var(--hp-lilac))] bg-[hsl(var(--hp-lavender))] text-[#1f1629]">
+        <div
+          className="relative min-h-11 border-b border-[hsl(var(--hp-lilac))] bg-[hsl(var(--hp-lavender))] text-[#1f1629]"
+          data-header-promo=""
+          data-header-promo-id={headerPromotion.id}
+        >
           <Link
             to={headerPromotion.href}
             data-cta="header-promo-strip"
             data-cta-placement="header_promo_strip"
             data-cta-offer={headerPromotion.id}
+            data-header-promo-message=""
             onClick={() =>
               trackPromoClick("header_promo_strip", typeof window !== "undefined" ? window.location.pathname : "/")
             }

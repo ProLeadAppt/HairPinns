@@ -60,6 +60,9 @@ export const DEFAULT_HEADER_PROMOTION: HeaderPromotion = {
   href: "/collections",
 };
 
+/** Shared Boxing Day cutoff. Sale copy is visible only while now is before this instant. */
+export const SALE_END = "2027-01-04T23:59:00+11:00";
+
 export const BOXING_DAY_HEADER_PROMOTION: HeaderPromotion = {
   id: "boxing_day_buy_three_get_one_2026",
   message: "Boxing Day: Buy 3, Get 1 Free · Automatic at checkout · Free shipping over $150",
@@ -70,9 +73,13 @@ export const BOXING_DAY_PROMOTION = {
   id: BOXING_DAY_HEADER_PROMOTION.id,
   enabled: true,
   startsAt: "2026-12-26T00:00:00+11:00",
-  endsAt: "2027-01-03T00:00:00+11:00",
+  endsAt: SALE_END,
   timeZone: "Australia/Sydney" as const,
 };
+
+export function isBoxingDaySaleActive(now = new Date()) {
+  return getActiveBoxingDayPromotion(now) !== null;
+}
 
 export const SITEWIDE_B2G1_PROMOTION: SitewidePromotion = {
   id: "sitewide_buy_two_get_one_2026_08",

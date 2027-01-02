@@ -38,6 +38,7 @@ const BoxingDaySale = () => {
   return (
     <section
       id="boxing-day-sale"
+      data-boxing-day-sale=""
       ref={targetRef}
       aria-labelledby="boxing-day-sale-title"
       className="bg-[hsl(var(--hp-lavender))] py-14 sm:py-16 lg:py-20"
