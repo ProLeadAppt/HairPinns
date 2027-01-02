@@ -5,7 +5,7 @@ import {
   BACK_TO_SCHOOL_START,
   isBackToSchoolVisible,
 } from "./backToSchool";
-import { DEFAULT_HEADER_PROMOTION, getHeaderPromotion } from "./promotions";
+import { BOXING_DAY_HEADER_PROMOTION, DEFAULT_HEADER_PROMOTION, getHeaderPromotion } from "./promotions";
 
 describe("back to school preview gate", () => {
   it("stays hidden on production before 5 January unless a preview flag is present", () => {
@@ -50,10 +50,11 @@ describe("back to school preview gate", () => {
     ).toBe(true);
   });
 
-  it("keeps the shipping bar until 5 January unless preview is requested", () => {
-    expect(getHeaderPromotion(new Date("2027-01-04T12:00:00+11:00"))).toEqual(DEFAULT_HEADER_PROMOTION);
+  it("keeps Boxing Day first, then shipping, then the back to school bar", () => {
+    expect(getHeaderPromotion(new Date("2027-01-04T12:00:00+11:00"))).toEqual(BOXING_DAY_HEADER_PROMOTION);
+    expect(getHeaderPromotion(new Date("2027-01-04T23:59:00+11:00"))).toEqual(DEFAULT_HEADER_PROMOTION);
     expect(
-      getHeaderPromotion(new Date("2027-01-04T12:00:00+11:00"), { backToSchoolPreview: true }),
+      getHeaderPromotion(new Date("2027-01-04T23:59:00+11:00"), { backToSchoolPreview: true }),
     ).toEqual(BACK_TO_SCHOOL_HEADER);
     expect(getHeaderPromotion(new Date("2027-01-05T00:00:00+11:00"))).toEqual(BACK_TO_SCHOOL_HEADER);
   });

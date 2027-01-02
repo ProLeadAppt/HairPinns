@@ -46,3 +46,11 @@ export const getOnlineEmail = (slug: string | undefined) =>
 export const emailPagePath = (slug: string) => `/emails/${slug}/`;
 
 export const emailPageUrl = (slug: string) => `https://hairpinns.com/emails/${slug}/`;
+
+export const BOXING_DAY_EMAIL_SLUG = "kids-sale-still-on";
+
+export const BOXING_DAY_EMAIL_ENDED_TITLE = "Kids hair care email from 30 December 2026";
+export const BOXING_DAY_EMAIL_ENDED_DESCRIPTION =
+  "Read the Hair Pinns email Jena sent on 30 December 2026 about kids hair care in the summer holidays.";
+export const BOXING_DAY_EMAIL_ENDED_SUMMARY =
+  "Summer holidays mean knots and tangles. This email is kept as a past Hair Pinns note.";
