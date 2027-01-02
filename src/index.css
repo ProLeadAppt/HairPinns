@@ -770,10 +770,6 @@ html[data-mobile-action-dock-visible="true"] body {
 
 /* Shared palette shell for editorial utility and SEO routes. Route markup owns
    its geometry directly; this class must not mask gradients, radii, or shadows. */
-html[data-sale-ended="true"] [data-boxing-day-sale] {
-  display: none !important;
-}
-
 .editorial-route {
   background: hsl(var(--after-hours-paper));
   color: hsl(var(--hp-ink));

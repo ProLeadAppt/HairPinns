@@ -3,32 +3,13 @@ import { describe, expect, it } from "vitest";
 import { ENTITY_REGISTRY } from "./entityRegistry";
 
 const read = (path: string) => readFileSync(new URL("../../" + path, import.meta.url), "utf8");
-describe("homepage Boxing Day sale and salon QR navigation", () => {
-  it("exposes the Boxing Day sale collections before the general shop shelf", () => {
+describe("homepage shop shelf and salon QR navigation", () => {
+  it("keeps the ended Boxing Day sale shelf off the homepage", () => {
     const home = read("src/pages/Index.tsx");
     const hero = read("src/components/home/HeroHome.tsx");
-    const shelf = read("src/components/home/BoxingDaySale.tsx");
-    expect(home.indexOf("<BoxingDaySale />")).toBeGreaterThan(home.indexOf("<HeroHome />"));
-    expect(home.indexOf("<ShopByConcern />")).toBeLessThan(home.indexOf("<BoxingDaySale />"));
+    expect(home).not.toContain("BoxingDaySale");
     expect(home).not.toContain("SeasonalShopEdit");
-    expect(shelf).toContain("Boxing Day Sale");
-    expect(shelf).toContain("Buy 3, Get 1 Free.");
-    expect(shelf).toContain("Mix any 4 eligible hair care favourites and the lowest-priced item is automatically free at checkout.");
-    expect(shelf).toContain("See exclusions");
-    expect(shelf).toContain("Includes single products, Poppet Locks and hair accessories. Excludes gift cards, Perfect Pony Duo and haircare packs, bundles and sets.");
-    expect(shelf).toContain("Shop the Boxing Day sale");
-    expect(shelf).toContain('to="/collections"');
-    for (const href of [
-      "/collections/juuce-botanicals",
-      "/collections/pure-certified-organic-hair-care",
-      "/collections/wet-brush-detanglers",
-    ]) {
-      expect(shelf).toContain(href);
-    }
-    expect(shelf).toContain("useViewportImageGate");
-    expect(shelf).not.toMatch(/christmas|december shop|sold out|Bond Blonde|christmas-tote/i);
-    expect(shelf).not.toContain("/products/christmas-packs");
-    expect(shelf).not.toContain("/blog/christmas-hair-gifts-2026");
+    expect(home.indexOf("<ShopByConcern />")).toBeGreaterThan(home.indexOf("<HeroHome />"));
     expect(hero).not.toMatch(/Bond Blonde tote|What's left|limited stock|christmas-tote|christmas-hair-gifts/i);
     expect(hero).toContain("Shop hair care");
     expect(hero).toContain("Book Bangor salon");

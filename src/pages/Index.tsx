@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Header from "@/components/Header";
 import HeroHome from "@/components/home/HeroHome";
 import HeroSocialProofBar from "@/components/home/HeroSocialProofBar";
-import BoxingDaySale from "@/components/home/BoxingDaySale";
 import HomeFaq from "@/components/home/HomeFaq";
 import StraightUpShowcase from "@/components/home/StraightUpShowcase";
 import ReviewProofWall from "@/components/home/ReviewProofWall";
@@ -198,7 +197,6 @@ const Index = () => {
           </Suspense>
         </DeferredSection>
 
-        <BoxingDaySale />
         <StraightUpShowcase />
 
         <DeferredSection
