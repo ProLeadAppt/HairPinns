@@ -193,7 +193,7 @@ const MobileMenuSheet = ({
         </div>
 
         {boxingDay ? (
-          <div className="px-5 pb-2">
+          <div className="px-5 pb-2" data-boxing-day-sale="">
             <Link
               to="/collections"
               onClick={() => {

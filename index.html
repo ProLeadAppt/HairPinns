@@ -11,6 +11,30 @@
     
     <!-- Critical images are prioritised by each route's actual LCP element.
          A global hero preload wastes bandwidth on product and article pages. -->
+    <script>
+      (function () {
+        var SALE_END = Date.parse("2027-01-04T23:59:00+11:00");
+        if (!Number.isFinite(SALE_END) || Date.now() < SALE_END) return;
+        document.documentElement.setAttribute("data-sale-ended", "true");
+        var apply = function () {
+          document.querySelectorAll("[data-boxing-day-sale]").forEach(function (node) {
+            node.setAttribute("hidden", "");
+          });
+          var promo = document.querySelector("[data-header-promo]");
+          if (!promo || promo.getAttribute("data-header-promo-id") !== "boxing_day_buy_three_get_one_2026") return;
+          promo.setAttribute("data-header-promo-id", "free_shipping_150");
+          var message = promo.querySelector("[data-header-promo-message]");
+          if (message) {
+            message.textContent = "Free Australian shipping on orders over $150";
+            message.setAttribute("href", "/collections");
+            message.setAttribute("aria-label", "Shop the current Hair Pinns offer: Free Australian shipping on orders over $150");
+            message.setAttribute("data-cta-offer", "free_shipping_150");
+          }
+        };
+        apply();
+        document.addEventListener("DOMContentLoaded", apply);
+      })();
+    </script>
     <link rel="preload" as="font" href="/src/assets/fonts/inter-latin.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="/src/assets/fonts/playfair-display-latin.woff2" type="font/woff2" crossorigin>
 
