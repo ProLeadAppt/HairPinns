@@ -8,8 +8,6 @@ import {
   getCheckoutDiscountCodes,
   getHeaderPromotion,
   getPromotionCartState,
-  SALE_END,
-  BOXING_DAY_HEADER_PROMOTION,
 } from "./promotions";
 
 describe("free-extra promotion configuration", () => {
@@ -50,14 +48,6 @@ describe("free-extra promotion configuration", () => {
       message: "Free Australian shipping on orders over $150",
       href: "/collections",
     });
-  });
-});
-
-describe("Boxing Day header promotion", () => {
-  it("shows the Boxing Day bar before SALE_END and the standing shipping bar after it", () => {
-    expect(SALE_END).toBe("2027-01-04T23:59:00+11:00");
-    expect(getHeaderPromotion(new Date("2027-01-04T23:58:59+11:00"))).toEqual(BOXING_DAY_HEADER_PROMOTION);
-    expect(getHeaderPromotion(new Date(SALE_END))).toEqual(DEFAULT_HEADER_PROMOTION);
   });
 });
 

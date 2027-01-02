@@ -6,7 +6,6 @@ import Header from "@/components/Header";
 import SEOHead from "@/components/SEOHead";
 import { emailPagePath, listSentOnlineEmails } from "@/data/emails";
 import { getPublicEmailSummary, getPublicEmailTitle } from "@/lib/saleEmail";
-import { usePromotionNow } from "@/hooks/use-promotion-now";
 import { generateBreadcrumbSchema, generateWebPageSchema, listItemReference } from "@/lib/schema";
 import { getOGImage } from "@/lib/sitemap";
 
@@ -25,7 +24,6 @@ const formatDate = (value: string) =>
 
 const EmailsIndex = () => {
   const emails = listSentOnlineEmails();
-  const now = usePromotionNow();
   const schemas = [
     generateWebPageSchema({
       name: PAGE_TITLE,
@@ -49,9 +47,9 @@ const EmailsIndex = () => {
               return {
                 "@type": "ListItem",
                 position: index + 1,
-                name: getPublicEmailTitle(email, now),
+                name: getPublicEmailTitle(email),
                 url,
-                item: listItemReference(url, getPublicEmailTitle(email, now)),
+                item: listItemReference(url, getPublicEmailTitle(email)),
               };
             }),
           },
@@ -106,10 +104,10 @@ const EmailsIndex = () => {
                   </p>
                   <h2 className="mt-3 font-heading text-3xl leading-tight">
                     <Link to={emailPagePath(email.slug)} className="text-[hsl(var(--hp-ink))] hover:text-[hsl(var(--hp-purple))]">
-                      {getPublicEmailTitle(email, now)}
+                      {getPublicEmailTitle(email)}
                     </Link>
                   </h2>
-                  <p className="mt-3 max-w-2xl text-sm leading-6 text-[hsl(var(--hp-ink)/0.72)]">{getPublicEmailSummary(email, now)}</p>
+                  <p className="mt-3 max-w-2xl text-sm leading-6 text-[hsl(var(--hp-ink)/0.72)]">{getPublicEmailSummary(email)}</p>
                   <Link
                     to={emailPagePath(email.slug)}
                     className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-[hsl(var(--hp-purple))]"

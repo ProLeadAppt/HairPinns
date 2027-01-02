@@ -60,27 +60,6 @@ export const DEFAULT_HEADER_PROMOTION: HeaderPromotion = {
   href: "/collections",
 };
 
-/** Shared Boxing Day cutoff. Sale copy is visible only while now is before this instant. */
-export const SALE_END = "2027-01-04T23:59:00+11:00";
-
-export const BOXING_DAY_HEADER_PROMOTION: HeaderPromotion = {
-  id: "boxing_day_buy_three_get_one_2026",
-  message: "Boxing Day: Buy 3, Get 1 Free · Automatic at checkout · Free shipping over $150",
-  href: "/collections",
-};
-
-export const BOXING_DAY_PROMOTION = {
-  id: BOXING_DAY_HEADER_PROMOTION.id,
-  enabled: true,
-  startsAt: "2026-12-26T00:00:00+11:00",
-  endsAt: SALE_END,
-  timeZone: "Australia/Sydney" as const,
-};
-
-export function isBoxingDaySaleActive(now = new Date()) {
-  return getActiveBoxingDayPromotion(now) !== null;
-}
-
 export const SITEWIDE_B2G1_PROMOTION: SitewidePromotion = {
   id: "sitewide_buy_two_get_one_2026_08",
   enabled: false,
@@ -171,17 +150,7 @@ export function getActiveSitewidePromotion(now = new Date()): SitewidePromotion 
   return timestamp >= startsAt && timestamp < endsAt ? SITEWIDE_B2G1_PROMOTION : null;
 }
 
-export function getActiveBoxingDayPromotion(now = new Date()) {
-  if (!BOXING_DAY_PROMOTION.enabled) return null;
-  const timestamp = now.getTime();
-  const startsAt = new Date(BOXING_DAY_PROMOTION.startsAt).getTime();
-  const endsAt = new Date(BOXING_DAY_PROMOTION.endsAt).getTime();
-  return timestamp >= startsAt && timestamp < endsAt ? BOXING_DAY_PROMOTION : null;
-}
-
 export function getHeaderPromotion(now = new Date()): HeaderPromotion {
-  const boxingDay = getActiveBoxingDayPromotion(now);
-  if (boxingDay) return BOXING_DAY_HEADER_PROMOTION;
   const activeSitewidePromotion = getActiveSitewidePromotion(now);
   if (activeSitewidePromotion) {
     return {

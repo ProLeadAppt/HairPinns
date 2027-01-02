@@ -14,7 +14,6 @@ import {
   shouldShowBoxingDaySaleEmailBody,
 } from "@/lib/saleEmail";
 import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
-import { usePromotionNow } from "@/hooks/use-promotion-now";
 import "@/styles/onlineEmail.css";
 
 const PLAYFAIR_ITALIC_HREF =
@@ -23,8 +22,7 @@ const PLAYFAIR_ITALIC_HREF =
 const EmailPage = () => {
   const { slug } = useParams();
   const email = getOnlineEmail(slug);
-  const now = usePromotionNow();
-  const showSaleBody = email ? shouldShowBoxingDaySaleEmailBody(email, now) : false;
+  const showSaleBody = email ? shouldShowBoxingDaySaleEmailBody(email) : false;
   const html = useMemo(
     () => (email && showSaleBody ? prepareOnlineEmailHtml(email.html) : ""),
     [email, showSaleBody],
@@ -47,9 +45,9 @@ const EmailPage = () => {
   if (!email) return <Navigate to="/404" replace />;
 
   const canonical = emailPageUrl(email.slug);
-  const pageTitle = getPublicEmailPageTitle(email, now);
-  const pageDescription = getPublicEmailDescription(email, now);
-  const crumbTitle = getPublicEmailTitle(email, now);
+  const pageTitle = getPublicEmailPageTitle(email);
+  const pageDescription = getPublicEmailDescription(email);
+  const crumbTitle = getPublicEmailTitle(email);
   const schemas = [
     generateWebPageSchema({
       name: pageTitle,

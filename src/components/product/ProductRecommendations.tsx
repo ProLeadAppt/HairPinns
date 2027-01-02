@@ -4,8 +4,6 @@ import { searchProducts, getCollectionByHandle, getProductByHandle } from "@/lib
 import { shopifyImage, shopifyImageWebp } from "@/lib/shopifyImage";
 import { formatPrice } from "@/lib/utils";
 import { extraCollectionProductHandles, selectPairsWellProducts } from "@/lib/productLinkPriority";
-import { isBoxingDaySaleActive } from "@/config/promotions";
-import { usePromotionNow } from "@/hooks/use-promotion-now";
 
 interface ProductRecommendationsProps {
   currentProductId?: string;
@@ -30,8 +28,6 @@ const ProductRecommendations = ({
 }: ProductRecommendationsProps) => {
   const [recommendations, setRecommendations] = useState<any[]>([]);
   const [context, setContext] = useState<RecommendationContext>("catalogue");
-  const promotionNow = usePromotionNow();
-  const boxingDaySaleActive = isBoxingDaySaleActive(promotionNow);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -140,9 +136,7 @@ const ProductRecommendations = ({
 
   const heading = "Pairs well with";
   const note = context === "collection"
-    ? boxingDaySaleActive
-      ? "Available products from the same range, useful when you are building a Boxing Day basket."
-      : "Available products from the same range."
+    ? "Available products from the same range."
     : context === "curated"
       ? "A considered continuation for this product."
       : "Available products from across the Hair Pinns catalogue.";

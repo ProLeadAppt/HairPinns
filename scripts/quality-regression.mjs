@@ -621,19 +621,19 @@ assert.match(homeSource, /reserveClassName="min-h-\[/, 'Deferred homepage sectio
 assert.doesNotMatch(homeSource, /"@type":\s*"VideoObject"/, 'Homepage schema must not advertise a video that is no longer embedded');
 assert.doesNotMatch(homeSource, /<DeferredSection className="reveal" fallback=\{null\}>\s*<Suspense fallback=\{null\}>\s*<JenaPromise/, 'Deferred founder proof must not depend on a reveal observer that ran before it mounted');
 assert.doesNotMatch(homeSource, /<SectionNumber index="04"|<DeferredSection className="reveal py-12 bg-muted\/30"/, 'Advice desk must not retain a duplicate divider or reveal-dependent wrapper');
-for (const component of ['ShopByConcern', 'BestSellers', 'JenaPromise', 'BookingBanner', 'HomeFaq', 'StraightUpShowcase', 'ReviewProofWall', 'AskJenaHub', 'BoxingDaySale']) {
+for (const component of ['ShopByConcern', 'BestSellers', 'JenaPromise', 'BookingBanner', 'HomeFaq', 'StraightUpShowcase', 'ReviewProofWall', 'AskJenaHub']) {
   assert.match(homeSource, new RegExp(`<${component}\\s*\\/>`), `Product-first homepage is missing ${component}`);
 }
+assert.doesNotMatch(homeSource, /BoxingDaySale/, 'Ended Boxing Day sale shelf must stay off the homepage');
 assert.ok(
-  homeSource.indexOf('<ShopByConcern />') < homeSource.indexOf('<BoxingDaySale />') &&
-  homeSource.indexOf('<BoxingDaySale />') < homeSource.indexOf('<StraightUpShowcase />') &&
+  homeSource.indexOf('<ShopByConcern />') < homeSource.indexOf('<StraightUpShowcase />') &&
   homeSource.indexOf('<StraightUpShowcase />') < homeSource.indexOf('<BestSellers />') &&
   homeSource.indexOf('<BestSellers />') < homeSource.indexOf('<ReviewProofWall />') &&
   homeSource.indexOf('<ReviewProofWall />') < homeSource.indexOf('<AskJenaHub />') &&
   homeSource.indexOf('<AskJenaHub />') < homeSource.indexOf('<JenaPromise />') &&
   homeSource.indexOf('<JenaPromise />') < homeSource.indexOf('<BookingBanner />') &&
   homeSource.indexOf('<BookingBanner />') < homeSource.indexOf('<HomeFaq />'),
-  'Homepage must route hair goals, Boxing Day, Straight Up, bestsellers, proof, advice, founder, salon, and FAQ in that order',
+  'Homepage must route hair goals, Straight Up, bestsellers, proof, advice, founder, salon, and FAQ in that order',
 );
 assert.doesNotMatch(homeSource, /<BeforeAfterShowcase\s*\/>|<ReviewsShowcase\s*\/>|<BlogTrio\s*\/>/, 'Retired homepage showcases must stay off the redesigned homepage');
 

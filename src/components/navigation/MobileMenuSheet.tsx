@@ -2,11 +2,9 @@ import { ChevronDown, ChevronRight, Search, ShoppingCart, X } from "lucide-react
 import { FormEvent, useState, type RefObject } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { BOOK_URL, trackBookingClick, trackPromoClick } from "@/config/bookingConfig";
+import { BOOK_URL, trackBookingClick } from "@/config/bookingConfig";
 import { ENTITY_REGISTRY } from "@/config/entityRegistry";
 import { getPublishableProofById } from "@/config/proofRegistry";
-import { getActiveBoxingDayPromotion } from "@/config/promotions";
-import { usePromotionNow } from "@/hooks/use-promotion-now";
 import hairPinnsLogoCompact from "@/assets/images/hair-pinns-logo-compact.webp";
 
 interface MobileMenuSheetProps {
@@ -46,8 +44,6 @@ const MobileMenuSheet = ({
   onCloseAutoFocus,
 }: MobileMenuSheetProps) => {
   const navigate = useNavigate();
-  const promotionNow = usePromotionNow();
-  const boxingDay = getActiveBoxingDayPromotion(promotionNow);
   const [shopOpen, setShopOpen] = useState(false);
   const [searchDraft, setSearchDraft] = useState("");
 
@@ -191,21 +187,6 @@ const MobileMenuSheet = ({
             </nav>
           </div>
         </div>
-
-        {boxingDay ? (
-          <div className="px-5 pb-2" data-boxing-day-sale="">
-            <Link
-              to="/collections"
-              onClick={() => {
-                trackPromoClick("mobile_drawer_boxing_day", typeof window !== "undefined" ? window.location.pathname : "/");
-                closeMenu();
-              }}
-              className="flex min-h-11 w-full items-center justify-center whitespace-nowrap bg-[hsl(var(--hp-lavender))] px-3 py-2 text-center text-[0.68rem] font-semibold leading-4 tracking-[0.01em] text-[#1f1629] transition-colors hover:text-[hsl(var(--hp-purple))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--hp-purple))] sm:text-[0.74rem]"
-            >
-              Boxing Day: Buy 3, Get 1 Free · Automatic at checkout
-            </Link>
-          </div>
-        ) : null}
 
         <footer className="mt-auto border-t border-[#1f1629]/10 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
           <a
